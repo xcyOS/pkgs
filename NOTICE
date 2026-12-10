@@ -33,5 +33,5 @@ Templates adapted from others
 Not in this repository
 ----------------------
 
-The `xcy` toolchain. Its package is distributed as a binary under its own
-terms; the template here names them.
+The source of the `xcy` toolchain (GPL-3.0-or-later). Its package is
+distributed as a binary.

@@ -3,14 +3,14 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `17e01a52c55418f583b99a321e50613dfed16320`
+* source commit: `6a7dc1ffff2915f55f17a52ccff67174f7dc5e71`
 * files: 255
 
 ## SHA-256 of every file
 
 ```text
 6572129f4bcd6a9c5f5b6f1c1c5be9964d9104f7d06fedbef68d7af600adbc4b  LICENSE
-11e8ba9891453494ab3988ed468f416247160ce504db43a0b5daf4396cb86148  NOTICE
+024d9c33e786f49f0e884c2af419cebfafe58baaf0b90f5ff9aae8d232152946  NOTICE
 8049f66435b87e93d21603cfabfa89dc7647b6acd911ba8f82fb54a33799675a  README.md
 9b0a33c5f23ce5281cdf9f04c9d42d3910b6b9d07ad46d730304438c1b3ae433  common/shlibs
 c26c15c0c17fd9018c653867132807af4311e06655e0f422ce347947bf647a18  srcpkgs/aquamarine-devel
@@ -61,7 +61,7 @@ c9b14e6ad20c917bcf94f40b115c623add1c3dbb83915f1872d6b820ec39bf21  srcpkgs/python
 4e2c7e3f6e2b421c9674f3b54f8563b1d5535487fbffd2b9690fd069a547f365  srcpkgs/qt6-m3shapes/template
 bb58af97363d426be48fce3cabffb15a31faef035ce1f78430d2e68d1d9edf50  srcpkgs/walker/template
 3cb32b0e8e3aef82aa381c3740682a7673f86ded75a9b241f8443bca83048c91  srcpkgs/xcy/files/xcy.1
-052ab8f132864d2b5c8c0153e2d28072c36ca5380212108846d5298b13342ef4  srcpkgs/xcy/template
+98880f80e35e2f23f35e2c6ce6ee7a97f06ee8a0aa616a427585edf28abb8b27  srcpkgs/xcy/template
 20399a1073763506cde59b1b546303b49aee3560dc9e4b244cfac714e4f0832e  srcpkgs/xcyos-base-system/template
 7d874f24e0e2eccbf0fed9ae1547f8d17f55286533a2d54483c99ef3756245fe  srcpkgs/xcyos-defaults/INSTALL
 196746480899d118b376dcd02db5d39915419e7821b7265e8476e3548a72447a  srcpkgs/xcyos-defaults/files/60-xcyos-ddc.rules
