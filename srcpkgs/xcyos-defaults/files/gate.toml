@@ -38,17 +38,28 @@ actions = [
 ]
 
 [rule.20-wheel-admin]
-# changes to disks, encrypted volumes and running programs as root ask for
+# changes to disks, encrypted volumes and the system (through xcy) ask for
 # the administrator's password once, then remember it for a few minutes
 result = "auth_admin_keep"
 group = "wheel"
 session = "active"
 actions = [
-    "org.freedesktop.policykit.exec",
+    # `pkexec xcy ...` (its own action: /usr/share/polkit-1/actions/cx.xcy.os.policy)
+    "cx.xcy.os.run",
     "org.freedesktop.udisks2.modify-device",
     "org.freedesktop.udisks2.encrypted-unlock",
     "org.freedesktop.Flatpak.*",
     # firmware updates (fwupd, ADR-X27): the same answer under polkitd
     # and under xcyos-gate, which does not run fwupd's own rules file
     "org.freedesktop.fwupd.*",
+]
+
+[rule.30-wheel-exec]
+# any other program as root (`pkexec PROGRAM`) asks every time: a password
+# remembered here would be remembered for every command there is
+result = "auth_admin"
+group = "wheel"
+session = "active"
+actions = [
+    "org.freedesktop.policykit.exec",
 ]

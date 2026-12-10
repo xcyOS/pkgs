@@ -19,7 +19,7 @@ hostmakedepends="hatchling hatch-vcs"
 depends="python3 python3-Pillow python3-materialyoucolor libnotify swappy grim
  slurp wl-clipboard cliphist fuzzel dconf gpu-screen-recorder"
 short_desc="Caelestia: the command line of the Caelestia shell"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-3.0-only"
 homepage="https://github.com/caelestia-dots/cli"
 changelog="https://github.com/caelestia-dots/cli/releases/tag/v${version}"

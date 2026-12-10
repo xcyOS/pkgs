@@ -20,7 +20,7 @@ depends="labwc labwc-menu-generator Waybar hyprlock swayidle swaybg fuzzel foot
  qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
  xcyos-defaults>=0.11_27 xcy>=0.9.0"
 short_desc="xcyOS labwc desktop flavor (light stacking Wayland, software-rendering fallback)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
 homepage="https://os.xcy.cx"
 # The audio stack (pipewire, wireplumber, alsa-pipewire) is listed in the

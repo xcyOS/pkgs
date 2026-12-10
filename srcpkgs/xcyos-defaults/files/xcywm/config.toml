@@ -1,0 +1,37 @@
+# xcywm system config -- the xcyOS desktop (SYSTEM TIER)
+#
+# Installed as /usr/share/xcyos/defaults/xcywm/config.toml; /etc/xdg/xcywm/
+# config.toml is a symlink to it (replace the link with a file to change it
+# for every user). xcywm reads this file only while ~/.config/xcywm/
+# config.toml does not exist: a user config replaces it whole, so copy this
+# file there and keep the autostart list when you start your own.
+# Every other setting is xcywm's default: /usr/share/xcywm/config.reference.toml
+# documents them all.
+#
+# The session model of every xcyOS desktop: the LAUNCHER (xcyos-session
+# xcywm) owns the seat and the D-Bus session; the COMPOSITOR owns its user
+# daemons. xcywm itself hands WAYLAND_DISPLAY, XDG_CURRENT_DESKTOP and
+# XDG_SESSION_TYPE to D-Bus activation and to Turnstile's user services.
+autostart = [
+    # the desktop is up: boot QA and the boot guard read this marker
+    "xcyos-session --ready",
+    # audio and the update check are Turnstile user services
+    "xcy usvc ensure",
+    # the desktop shell (`xcy shell use` chooses which). Until xcyshell
+    # speaks to xcywm (plan Phase 3) this is the xcyOS Quickshell shell.
+    "xcy shell launch xcywm",
+    "xcy wallpaper restore",
+    # idle: dim, lock, suspend (timeouts: `xcy power idle`)
+    "xcy power idle run xcywm",
+    # the password prompt of auth_* actions (xcy gate)
+    "xcy shell polkit-agent",
+    "wl-paste --watch cliphist store",
+    "xcy nightlight session",
+    # the keyboard, pointer and monitors the settings pages kept
+    "xcy input apply",
+    "xcy display watch",
+    # the packages' XDG autostart entries, once
+    "xcy session autostart",
+    # first login: the welcome guide, once per user
+    "xcy welcome --autostart",
+]

@@ -1,0 +1,58 @@
+# Template file for 'xcywm'
+# =============================================================================
+# xcywm: the xcyOS compositor, a fork of driftwm (Klim Kostiuk, GPL-3.0-or-later)
+# kept at github.com/xcyOS/xcywm. The fork is runit-native: a system config
+# tier in $XDG_CONFIG_DIRS (xcyos-defaults ships /etc/xdg/xcywm/config.toml),
+# session variables handed to Turnstile's user services, and the systemd user
+# units left out (`make install SYSTEMD=1` is for systemd distributions).
+#
+#   * NO xcywm.desktop: xcyos-defaults ships the one login entry,
+#     xcyos-xcywm.desktop -> `xcyos-session xcywm`, like niri's.
+#     xcywm-session stays installed for a plain Void system.
+#   * xcywm-portals.conf is installed where upstream puts it
+#     (/usr/share/xdg-desktop-portal); the xcyOS choice is xcyos-defaults'
+#     copy in /etc/xdg, read first (the mango lesson: never the same path).
+#   * smithay is a pinned git dependency: Cargo.lock holds the revision, and
+#     --locked builds exactly that.
+#   * distfiles pin a commit until the fork tags its own releases.
+pkgname=xcywm
+version=0.22.1.1
+revision=1
+_commit=dfb9d92b66eca1d736e603a0a5c1695db4d5bf2d
+build_style=cargo
+build_helper="qemu"
+hostmakedepends="pkg-config"
+makedepends="eudev-libudev-devel libxkbcommon-devel libinput-devel libgbm-devel
+ libdisplay-info-devel libseat-devel pixman-devel wayland-devel"
+depends="dbus xwayland-satellite"
+short_desc="Trackpad-first infinite canvas Wayland compositor (the xcyOS desktop)"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/xcyOS/xcywm"
+wrksrc="xcywm-${_commit}"
+distfiles="https://github.com/xcyOS/xcywm/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
+checksum=9794b0df1b04ba625aa9aa2078451dda8b18bc40da4e928ac63f8bb004e53e9c
+# ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/xcywm/template
+
+pre_check() {
+	export XDG_RUNTIME_DIR=$(mktemp -d "$wrksrc/runtime.XXXXXX")
+}
+
+do_install() {
+	vbin target/${RUST_TARGET}/release/xcywm
+	vbin resources/xcywm-session
+	vinstall resources/xcywm-portals.conf 644 usr/share/xdg-desktop-portal
+	vinstall config.reference.toml 644 usr/share/xcywm
+	local f rel dir
+	for f in extras/wallpapers/*.glsl extras/wallpapers/*/*.glsl; do
+		[ -e "$f" ] || continue
+		rel=${f#extras/wallpapers/}
+		case "$rel" in
+		*/*) dir="/${rel%/*}" ;;
+		*) dir= ;;
+		esac
+		vinstall "$f" 644 "usr/share/xcywm/wallpapers${dir}"
+	done
+	vlicense LICENSE
+	vdoc NOTICE
+}

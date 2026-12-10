@@ -18,11 +18,14 @@ var R = [
         {"id": "org.freedesktop.login1.hibernate", "prefix": false}
     ]},
     {"name": "20-wheel-admin", "result": "AUTH_ADMIN_KEEP", "group": "wheel", "active": true, "actions": [
-        {"id": "org.freedesktop.policykit.exec", "prefix": false},
+        {"id": "cx.xcy.os.run", "prefix": false},
         {"id": "org.freedesktop.udisks2.modify-device", "prefix": false},
         {"id": "org.freedesktop.udisks2.encrypted-unlock", "prefix": false},
         {"id": "org.freedesktop.Flatpak.", "prefix": true},
         {"id": "org.freedesktop.fwupd.", "prefix": true}
+    ]},
+    {"name": "30-wheel-exec", "result": "AUTH_ADMIN", "group": "wheel", "active": true, "actions": [
+        {"id": "org.freedesktop.policykit.exec", "prefix": false}
     ]},
 ];
 

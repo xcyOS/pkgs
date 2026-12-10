@@ -18,7 +18,7 @@ makedepends="hyprland-protocols hyprutils-devel hyprlang-devel libglvnd-devel li
 # no depends on hyprland: hyprland depends on the portal, and the pair
 # formed a cycle xbps-src refuses (first Void build)
 short_desc="xdg-desktop-portal backend for Hyprland"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-3-Clause"
 homepage="https://github.com/hyprwm/xdg-desktop-portal-hyprland"
 distfiles="https://github.com/hyprwm/xdg-desktop-portal-hyprland/archive/refs/tags/v${version}.tar.gz"

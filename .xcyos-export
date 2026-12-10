@@ -50,6 +50,12 @@ srcpkgs/noctalia/template
 srcpkgs/python3-materialyoucolor/template
 srcpkgs/qt6-m3shapes/template
 srcpkgs/walker/template
+srcpkgs/xcy-apps/template
+srcpkgs/xcy-files
+srcpkgs/xcy-login/template
+srcpkgs/xcy-play
+srcpkgs/xcy-shot
+srcpkgs/xcy-view
 srcpkgs/xcy/files/xcy.1
 srcpkgs/xcy/template
 srcpkgs/xcyos-base-system/template
@@ -114,6 +120,7 @@ srcpkgs/xcyos-defaults/files/os-info.json
 srcpkgs/xcyos-defaults/files/os-release
 srcpkgs/xcyos-defaults/files/pam-login
 srcpkgs/xcyos-defaults/files/pam-xcyos-lock
+srcpkgs/xcyos-defaults/files/polkit-actions/cx.xcy.os.policy
 srcpkgs/xcyos-defaults/files/polkit-actions/org.freedesktop.timedate1.policy
 srcpkgs/xcyos-defaults/files/polkit/49-xcy-gate.rules
 srcpkgs/xcyos-defaults/files/profile.d/xcyos-migrate.sh
@@ -215,6 +222,9 @@ srcpkgs/xcyos-defaults/files/xcyos-niri.desktop
 srcpkgs/xcyos-defaults/files/xcyos-session.desktop
 srcpkgs/xcyos-defaults/files/xcyos-settings.desktop
 srcpkgs/xcyos-defaults/files/xcyos-terminal.desktop
+srcpkgs/xcyos-defaults/files/xcyos-xcywm.desktop
+srcpkgs/xcyos-defaults/files/xcywm-portals.conf
+srcpkgs/xcyos-defaults/files/xcywm/config.toml
 srcpkgs/xcyos-defaults/files/xdg-terminals.list
 srcpkgs/xcyos-defaults/template
 srcpkgs/xcyos-greetd/files/greetd.conf
@@ -252,5 +262,8 @@ srcpkgs/xcyos-keyring/template
 srcpkgs/xcyos-labwc/template
 srcpkgs/xcyos-mango/template
 srcpkgs/xcyos-niri/template
+srcpkgs/xcyos-xcywm/template
+srcpkgs/xcyshell/template
+srcpkgs/xcywm/template
 srcpkgs/xdg-desktop-portal-hyprland/template
 srcpkgs/zig0.17/template

@@ -13,14 +13,17 @@ revision=1
 build_style=cargo
 # the Cargo workspace lives in xcy/ of the repository tarball
 build_wrksrc=xcy
+# without the developer commands (the lab harness, selftest, sync, build,
+# export, the repository factory): they need a source checkout
+configure_args="--no-default-features"
 make_install_args="--path crates/xcy"
 hostmakedepends="cargo rust"
 depends=""
 short_desc="xcyOS toolchain - the Rust operating plane (std-only, multi-call)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-3.0-or-later"
 homepage="https://os.xcy.cx"
-distfiles="https://github.com/xcycx/xcyOS-toolchain/archive/refs/tags/v${version}.tar.gz"
+distfiles="https://github.com/xcyOS/toolchain/archive/refs/tags/v${version}.tar.gz"
 checksum=0000000000000000000000000000000000000000000000000000000000000000
 # ^ PLACEHOLDER -- the xcy release tag does not exist yet; refresh with
 #   xgensum -i srcpkgs/xcy/template when the repository is published.

@@ -34,7 +34,7 @@ go_ldflags="-X main.Version=${version}"
 # audio visualiser; matugen is DMS's own wallpaper theming
 depends="quickshell accountsservice matugen dbus elogind mesa-dri"
 short_desc="DankMaterialShell: Material 3 desktop shell for Wayland (Quickshell)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-shell"
 changelog="https://github.com/duxlabs-dev/dux-shell/releases/tag/v${version}"

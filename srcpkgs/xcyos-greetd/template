@@ -17,7 +17,7 @@ _greeter_homedir="/var/lib/greeter"
 make_dirs="/var/lib/greeter 0755 _greeter _greeter"
 conf_files="/etc/greetd/config.toml /etc/sv/greetd/conf"
 short_desc="xcyOS greetd login stack (Rust: greetd + tuigreet, runit service)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
 homepage="https://os.xcy.cx"
 

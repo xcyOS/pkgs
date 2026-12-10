@@ -17,7 +17,7 @@ depends="mango Waybar hyprlock swayidle swaybg fuzzel foot dunst grim slurp
  qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
  xcyos-defaults>=0.11_27 xcy>=0.9.0"
 short_desc="xcyOS mango desktop flavor (MangoWC + Waybar session stack)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
 homepage="https://os.xcy.cx"
 # The audio stack (pipewire, wireplumber, alsa-pipewire) is listed in the

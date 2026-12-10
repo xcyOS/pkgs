@@ -1,4 +1,4 @@
-# xcyOS-pkgs
+# xcyOS/pkgs
 
 The xbps-src templates of every package [xcyOS](https://os.xcy.cx) adds to
 Void Linux, with their files. They lay over a checkout of
@@ -6,7 +6,7 @@ Void Linux, with their files. They lay over a checkout of
 
 ```sh
 git clone https://github.com/void-linux/void-packages
-cp -a xcyOS-pkgs/srcpkgs/. void-packages/srcpkgs/
+cp -a pkgs/srcpkgs/. void-packages/srcpkgs/
 cd void-packages && ./xbps-src binary-bootstrap && ./xbps-src pkg xcyos-kernel
 ```
 

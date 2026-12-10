@@ -24,7 +24,7 @@ makedepends="wlroots0.20-devel scenefx-devel cJSON-devel pcre2-devel
  wayland-protocols libglvnd-devel libxcb-devel xcb-util-wm-devel"
 depends="xorg-server-xwayland"
 short_desc="Wayland compositor in the dwl lineage, with scenefx effects (MangoWC)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/mangowm/mango"
 distfiles="https://github.com/mangowm/mango/archive/refs/tags/${version}.tar.gz"

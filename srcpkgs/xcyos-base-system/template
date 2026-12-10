@@ -14,7 +14,7 @@ version=1.2
 revision=2
 metapackage=yes
 short_desc="xcyOS base system metapackage (kernel + runtime defaults)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
 homepage="https://os.xcy.cx"
 

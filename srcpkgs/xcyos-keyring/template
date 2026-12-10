@@ -3,7 +3,7 @@ pkgname=xcyos-keyring
 version=1
 revision=1
 short_desc="xcyOS repository signing keys (xbps trusts the xcyOS repository through this package)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
 homepage="https://os.xcy.cx"
 

@@ -18,7 +18,7 @@ configure_args="-DCMAKE_BUILD_TYPE=Release -Dglaze_DEVELOPER_MODE=OFF -DBUILD_TE
 hostmakedepends="cmake ninja"
 makedepends=""
 short_desc="Fast JSON/interface library (headers)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT"
 homepage="https://github.com/stephenberry/glaze"
 distfiles="https://github.com/stephenberry/glaze/archive/refs/tags/v${version}.tar.gz"

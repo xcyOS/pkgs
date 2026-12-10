@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- `pkexec xcy ...`: the desktop's own way to change the system (the
+     welcome screen, the settings pages, the app list). pkexec takes this
+     action for /usr/bin/xcy and its own org.freedesktop.policykit.exec
+     for every other program, so /etc/xcyos/gate.toml can remember the
+     administrator's password for xcy without remembering it for any
+     command at all. -->
+<policyconfig>
+  <vendor>xcyOS</vendor>
+  <vendor_url>https://os.xcy.cx</vendor_url>
+  <action id="cx.xcy.os.run">
+    <description>Change the system with xcy</description>
+    <message>Authentication is required to change the system with xcy.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/xcy</annotate>
+  </action>
+</policyconfig>

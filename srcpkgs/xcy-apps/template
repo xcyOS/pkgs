@@ -1,0 +1,89 @@
+# Template file for 'xcy-apps'
+# =============================================================================
+# The apps of the xcyOS desktop, one Cargo workspace at github.com/xcyOS/apps
+# (a fork of the neri apps by Hamza Akram, which grew from yami's by Trendorin,
+# all MIT): xcy-files (file manager and the file chooser portal), xcy-view
+# (images), xcy-play (video and music on libmpv), xcy-shot (screenshots).
+# Each app is its own subpackage, so `xbps-install xcy-files` takes one; the
+# main package is a metapackage that pulls all four.
+#   * package-managed: the apps never update themselves.
+#   * distfiles pin a commit until the fork tags its own releases.
+pkgname=xcy-apps
+version=3.4.3.1
+revision=2
+_commit=b46c558d372e78951aec89708b1e4c871ec10342
+build_style=cargo
+build_helper="qemu"
+configure_args="--workspace"
+hostmakedepends="pkg-config"
+makedepends="libxkbcommon-devel"
+depends="xcy-files-${version}_${revision} xcy-view-${version}_${revision}
+ xcy-play-${version}_${revision} xcy-shot-${version}_${revision}"
+short_desc="Apps of the xcyOS desktop (files, images, player, screenshots)"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
+license="MIT"
+homepage="https://github.com/xcyOS/apps"
+wrksrc="apps-${_commit}"
+distfiles="https://github.com/xcyOS/apps/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
+checksum=6e3b3ec40b29d86b80728ba10de7bedfba154b4108f45f8db8afb5a9569e2a1e
+
+do_install() {
+	local b
+	for b in xcy-files xcy-view xcy-play xcy-shot; do
+		vbin target/${RUST_TARGET}/release/$b
+	done
+	vinstall files/config/xcy-files.desktop 644 usr/share/applications
+	vinstall view/config/xcy-view.desktop 644 usr/share/applications
+	vinstall play/config/xcy-play.desktop 644 usr/share/applications
+	# the file chooser portal and "show in folder"
+	vinstall files/config/xcy-files.portal 644 usr/share/xdg-desktop-portal/portals
+	vmkdir usr/share/dbus-1/services
+	local s
+	for s in org.freedesktop.impl.portal.desktop.xcyfiles org.freedesktop.FileManager1; do
+		sed 's|@BIN@|/usr/bin/xcy-files|' files/config/$s.service \
+			> ${DESTDIR}/usr/share/dbus-1/services/$s.service
+	done
+	vlicense LICENSE
+	vdoc NOTICE
+}
+
+xcy-files_package() {
+	short_desc="File manager and file chooser portal of the xcyOS desktop"
+	depends="xdg-desktop-portal bsdtar gvfs udisks2"
+	pkg_install() {
+		vmove usr/bin/xcy-files
+		vmove usr/share/applications/xcy-files.desktop
+		vmove usr/share/xdg-desktop-portal
+		vmove usr/share/dbus-1
+		vlicense LICENSE
+	}
+}
+
+xcy-view_package() {
+	short_desc="Image viewer and quick editor of the xcyOS desktop"
+	pkg_install() {
+		vmove usr/bin/xcy-view
+		vmove usr/share/applications/xcy-view.desktop
+		vlicense LICENSE
+	}
+}
+
+xcy-play_package() {
+	short_desc="Video and music player of the xcyOS desktop (libmpv)"
+	# libmpv is opened at run time (dlopen), so the shlib scan cannot see it
+	depends="mpv"
+	pkg_install() {
+		vmove usr/bin/xcy-play
+		vmove usr/share/applications/xcy-play.desktop
+		vlicense LICENSE
+	}
+}
+
+xcy-shot_package() {
+	short_desc="Screenshots, marks, colour picker, OCR and QR for the xcyOS desktop"
+	depends="wl-clipboard"
+	pkg_install() {
+		vmove usr/bin/xcy-shot
+		vlicense LICENSE
+	}
+}

@@ -29,7 +29,7 @@ makedepends="cairo-devel fontconfig-devel freetype-devel harfbuzz-devel json-c++
 # logind (elogind on Void)
 depends="git libheif sound-theme-freedesktop elogind virtual?font:sans-serif"
 short_desc="Noctalia: native desktop shell for Wayland compositors"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT"
 homepage="https://noctalia.dev"
 changelog="https://github.com/noctalia-dev/noctalia/releases/tag/v${version}"

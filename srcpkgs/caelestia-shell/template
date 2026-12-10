@@ -30,7 +30,7 @@ depends="quickshell caelestia-cli qt6-m3shapes qt6-imageformats
  font-material-symbols-ttf font-rubik-ttf ddcutil brightnessctl
  power-profiles-daemon NetworkManager swappy fish-shell"
 short_desc="Caelestia: animated Quickshell desktop shell for Hyprland"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-3.0-only"
 homepage="https://github.com/caelestia-dots/shell"
 changelog="https://github.com/caelestia-dots/shell/releases/tag/v${version}"

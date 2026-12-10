@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS (xcywm)
+Comment=The xcyOS desktop — xcywm (infinite canvas) and xcyshell via the native session wrapper
+Exec=xcyos-session xcywm
+Type=Application
+DesktopNames=xcywm

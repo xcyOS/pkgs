@@ -1,0 +1,70 @@
+# Template file for 'xcyshell'
+# =============================================================================
+# xcyshell: the xcyOS desktop shell (bar, launcher, dock, lock screen,
+# notifications, widgets, settings), a fork of neri (Hamza Akram, MIT), which
+# carries all of yami (Trendorin, MIT). Kept at github.com/xcyOS/xcyshell.
+#
+#   * runit-native: power through elogind's loginctl, health and reports read
+#     runit and Turnstile instead of systemctl and journalctl, updates through
+#     xbps (xbps-install -Mun to read, a terminal to install: Void has no
+#     offline updates), the systemd unit mode refused without systemd.
+#   * built with the package-managed feature (the default): the self-updater
+#     is off, xbps owns updates. The marker file says the same to a binary
+#     that was built without it.
+#   * NO XDG autostart entry: on xcyOS the session tier starts the shell
+#     (`xcy shell launch`), so it never starts beside another chosen shell.
+#   * fonts go to /usr/share/fonts/xcyshell, where the shell looks after the
+#     home copy (OFL texts beside the MIT licence).
+#   * distfiles pin a commit until the fork tags its own releases.
+pkgname=xcyshell
+version=3.4.3.1
+revision=3
+_commit=ddb0b023c9acbdccf3a8ad7073b521b01990dc77
+build_style=cargo
+build_wrksrc=shell
+build_helper="qemu"
+configure_args="--workspace --exclude xcyshell-dev"
+hostmakedepends="pkg-config"
+makedepends="pam-devel libxkbcommon-devel"
+depends="elogind libxkbcommon dbus"
+checkdepends="openssh"
+short_desc="Desktop shell for xcyOS: bar, launcher, dock, lock screen, notifications"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
+license="MIT"
+homepage="https://github.com/xcyOS/xcyshell"
+wrksrc="xcyshell-${_commit}"
+distfiles="https://github.com/xcyOS/xcyshell/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
+checksum=209cf58bd341d805410204bf484fe21025d8f17825a64724ab3b0db9dbb93f73
+# ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/xcyshell/template
+
+do_check() {
+	# the pixel-font test reads the fonts from the source tree
+	XCYSHELL_FONTS="$wrksrc/fonts" cargo test --target ${RUST_TARGET} --workspace --exclude xcyshell-dev --locked
+}
+
+do_install() {
+	local b
+	for b in xcyshelld xcyshell-agents xcyshell-updates xcyshell-game; do
+		vbin target/${RUST_TARGET}/release/$b
+	done
+	# the CLI: the same binary, which answers as `xcyshell`
+	ln -s xcyshelld ${DESTDIR}/usr/bin/xcyshell
+	vmkdir usr/share/xcyshell
+	touch ${DESTDIR}/usr/share/xcyshell/package-managed
+	# the shell's services: polkit window, screen-share portal, automount
+	vinstall agents/config/xcyshell-agents.portal 644 usr/share/xdg-desktop-portal/portals
+	vmkdir usr/share/dbus-1/services
+	sed 's|@BIN@|/usr/bin/xcyshell-agents|' \
+		agents/config/org.freedesktop.impl.portal.desktop.xcyshellagents.service \
+		> ${DESTDIR}/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.xcyshellagents.service
+	local f
+	for f in ../fonts/*.ttf; do
+		vinstall "$f" 644 usr/share/fonts/xcyshell
+	done
+	vinstall ../config/fontconfig/50-xcyshell-pixel.conf 644 usr/share/xcyshell
+	for f in ../fonts/OFL-*.txt; do
+		vlicense "$f"
+	done
+	vlicense ../LICENSE
+	vdoc ../NOTICE
+}

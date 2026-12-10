@@ -53,7 +53,7 @@ revision=2
 _flavor="znver5"
 _kernver="${version}-xcyos${_flavor:+-${_flavor}}_${revision}"
 short_desc="xcyOS Linux kernel and modules (${version}, znver5-locked, BORE + Clang ThinLTO)"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-2.0-only"
 homepage="https://www.kernel.org"
 

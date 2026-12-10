@@ -21,7 +21,7 @@ pre_build() {
 }
 depends=""
 short_desc="Multi-purpose Wayland launcher (GTK4, Rust) for the niri flavor"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT"
 homepage="https://github.com/abenz1267/walker"
 distfiles="https://github.com/abenz1267/walker/archive/refs/tags/v${version}.tar.gz"

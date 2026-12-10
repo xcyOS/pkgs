@@ -15,7 +15,7 @@ makedepends="libdrm-devel pixman-devel cairo-devel pango-devel hyprutils-devel l
  libjpeg-turbo-devel libwebp-devel file-devel libpng-devel librsvg-devel
  libjxl-devel libheif-devel"
 short_desc="Hyprland graphics utility library"
-maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-3-Clause"
 homepage="https://github.com/hyprwm/hyprgraphics"
 distfiles="https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v${version}.tar.gz"
