@@ -1,0 +1,23 @@
+# titanium-dawn — the xcyOS light alternative (curated palette, ADR-031)
+[palette]
+accent     = "#0969da"
+background = "#f6f8fa"
+foreground = "#1f2328"
+muted      = "#656d76"
+selection  = "#ddf4ff"
+border     = "#d0d7de"
+success    = "#1a7f37"
+warning    = "#9a6700"
+error      = "#cf222e"
+
+[meta]
+name  = "titanium-dawn"
+dark  = false
+# toolkit names (ADR-X22): GTK, Qt, icons, the cursor and fonts follow
+# the theme; a theme without these keys gets the defaults of its mode
+gtk         = "Adwaita"
+icons       = "Papirus"
+cursor      = "Adwaita"
+cursor_size = 24
+font        = "Noto Sans 11"
+font_mono   = "DejaVu Sans Mono 10"

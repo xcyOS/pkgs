@@ -1,0 +1,18 @@
+#%PAM-1.0
+# /etc/pam.d/login on xcyOS (a symlink to /usr/share/xcyos/pam.d/login,
+# made by xcyos-defaults' INSTALL; Void's copy stays out through
+# /usr/share/xbps.d/17-xcyos-pam.conf). The stack is the one Void's greetd
+# PAM file uses, plus gnome-keyring (P0-5 of the 2026-12-06 synergy
+# review): the login password unlocks the keyring and the session starts
+# its daemon, so the Secret Service works on the TTY-autostart desktop too.
+# The `-` prefix skips the module when gnome-keyring is not installed.
+
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+-auth      optional     pam_gnome_keyring.so
+account    include      system-local-login
+password   include      system-local-login
+-password  optional     pam_gnome_keyring.so use_authtok
+session    include      system-local-login
+-session   optional     pam_gnome_keyring.so auto_start

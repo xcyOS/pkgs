@@ -1,0 +1,5 @@
+# xdg-terminal-exec: the terminal desktop entries to try, in order.
+# xcyos-terminal.desktop runs `xcy term`, which opens the terminal role of
+# `xcy apps` (or the first one that works here). Put your own entry above
+# it in ~/.config/xdg-terminals.list.
+xcyos-terminal.desktop

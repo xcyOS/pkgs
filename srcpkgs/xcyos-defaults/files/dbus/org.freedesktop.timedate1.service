@@ -1,0 +1,7 @@
+# D-Bus activation of `xcy timedated` (org.freedesktop.timedate1 on
+# runit): the date and time settings of the desktops start it on demand;
+# it exits after a quiet minute.
+[D-BUS Service]
+Name=org.freedesktop.timedate1
+Exec=/usr/bin/xcy timedated
+User=root

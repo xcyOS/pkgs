@@ -1,0 +1,13 @@
+# /etc/udev/rules.d/60-xcyos-iosched.rules — I/O scheduler policy
+# ADIOS is compiled in by the CachyOS base layer. If a kernel build lacks it,
+# udev silently ignores the write and the kernel default (usually mq-deadline
+# for NVMe) stays — replace "adios" with "kyber" for such builds.
+#
+# Whole disks only (DEVTYPE): a partition has no queue of its own. Without
+# it the NVMe rule also matched nvme0n1p1, and udev logged "error opening
+# ATTR{.../nvme0n1p1/queue/scheduler} for writing" for every partition at
+# every boot (first seen on the lab's NVMe machine, 2026-12-10).
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="adios"
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="adios"
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+# Keep rotational disks on BFQ; everything flash-backed goes to ADIOS.

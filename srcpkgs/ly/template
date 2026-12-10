@@ -1,0 +1,64 @@
+# Template file for 'ly'
+# =============================================================================
+# ADR-X16: Ly, the opt-in TUI login manager. greetd + tuigreet stays the
+# default; Ly is fully supported alongside it (`xcy install --login ly`,
+# `xcy svc enable ly`, doctor checks).
+#
+# BUILD NOTES (verified 2026-12-05 in the lab VM, network unshared):
+#   * Zig 0.17 (zig0.17, our repackaged release build); Void's zig is 0.13
+#   * offline: upstream publishes vendor.tar.zst with every Zig dependency
+#     (clap, zlua with its Lua sources, zigini, translate_c); extracted into
+#     the source tree, `zig build` resolves them from ./zig-pkg and never
+#     touches the network
+#   * Wayland only (-Denable_x11_support=false): xcyOS sessions are the
+#     /usr/share/wayland-sessions entries, which exec xcyos-session
+#   * runit: `installexe -Dinit_system=runit` writes /etc/sv/ly (agetty
+#     running ly on tty1, the supervise link to /run/runit/supervise.ly)
+#     and /etc/pam.d/ly (login stack + optional pam_elogind)
+#   * tty1, like greetd: `xcy svc enable ly` turns agetty-tty1 and greetd
+#     off first (all three claim vt 1)
+pkgname=ly
+version=1.5.0
+revision=2
+archs="x86_64"
+hostmakedepends="zig0.17 pkg-config zstd"
+makedepends="pam-devel"
+depends="pam util-linux"
+conf_files="/etc/ly/config.ini /etc/sv/ly/conf"
+short_desc="TUI display manager (opt-in login manager of xcyOS, Wayland sessions)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="WTFPL"
+homepage="https://codeberg.org/fairyglade/ly"
+distfiles="https://codeberg.org/fairyglade/ly/archive/v${version}.tar.gz
+ https://codeberg.org/fairyglade/ly/releases/download/v${version}/vendor.tar.zst"
+checksum="115a7f7fb281803ca7f9e0ddbdf76834a53f7fa6bc702d766d03772ce1976dc3
+ cdf04c3d5cd0e4ae4eaf37cba0627b708558f779f36ba4512140f2b573e64217"
+skip_extraction="vendor.tar.zst"
+wrksrc="ly"
+# zig links a non-PIE executable; xbps-src refuses one in a PIE build
+nopie=yes
+
+_zig_flags="-Doptimize=ReleaseSafe -Denable_x11_support=false
+ -Dinit_system=runit -Ddefault_tty=1 -Dfallback_tty=1"
+
+post_extract() {
+	# the build root has bsdtar (libarchive, reads zstd), not GNU tar
+	bsdtar -xf ${XBPS_SRCDISTDIR}/${pkgname}-${version}/vendor.tar.zst
+}
+
+do_build() {
+	export ZIG_GLOBAL_CACHE_DIR="${wrksrc}/.zig-global-cache"
+	zig0.17 build ${_zig_flags}
+}
+
+do_install() {
+	export ZIG_GLOBAL_CACHE_DIR="${wrksrc}/.zig-global-cache"
+	zig0.17 build installexe ${_zig_flags} -Ddest_directory=${DESTDIR}
+	# Wayland only: no xinitrc entry in the session list
+	vsed -i ${DESTDIR}/etc/ly/config.ini -e 's|^xinitrc = .*|xinitrc = null|'
+	# the keyring at login (P0-5): upstream's PAM file (res/pam.d/ly-linux)
+	# unlocks and starts gnome-keyring; stop the build if that ever goes
+	grep -q 'pam_gnome_keyring.so auto_start' ${DESTDIR}/etc/pam.d/ly ||
+		msg_error "ly: /etc/pam.d/ly no longer starts gnome-keyring\n"
+	vlicense license.md
+}

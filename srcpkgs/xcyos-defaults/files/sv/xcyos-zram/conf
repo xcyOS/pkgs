@@ -1,0 +1,6 @@
+# xcyos-zram options (v3+). The run/finish scripts are symlinks to
+# /usr/bin/xcy (the zram applet, v6) — the service logic is native Rust.
+# SIZE: a percentage of RAM ("50%") or a fixed zramctl size ("16G")
+SIZE=50%
+# STREAMS defaults to the CPU count (std::thread::available_parallelism)
+PRIORITY=100

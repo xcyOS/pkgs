@@ -1,0 +1,32 @@
+// 40-spawn.kdl -- session daemons (SYSTEM TIER)
+//
+// The v6/v7 session model: the LAUNCHER (xcyos-session) owns the seat
+// and D-Bus plane; the COMPOSITOR owns its user daemons. This is niri's
+// equivalent of the Hyprland tier's 10-daemons.lua -- the same daemons
+// where they are compositor-agnostic, the Rust-native stack where the
+// flavors differ; the one desktop shell (`xcy shell launch`) everywhere.
+
+// audio and the update check are Turnstile user services (`xcy usvc`);
+// ensure installs them, and runs the audio stack itself without Turnstile
+// the desktop is up: boot QA and the boot guard read this marker
+spawn-at-startup "xcyos-session" "--ready"
+spawn-at-startup "xcy" "usvc" "ensure"
+// the desktop shell: bar, launcher, notifications, lock, OSD, settings
+// (ADR-X20; `xcy shell use` chooses which; ironbar + dunst are the
+// classic fallback, installed but no longer started here)
+spawn-at-startup "xcy" "shell" "launch" "niri"
+spawn-at-startup "xcy" "wallpaper" "restore"  // the user's wallpaper (default: the theme's gradient)
+// idle: dim, lock, screens off, suspend (timeouts: `xcy power idle`)
+spawn-at-startup "xcy" "power" "idle" "run" "niri"
+spawn-at-startup "xcy" "shell" "polkit-agent"   // the shell draws the prompt; else polkit-gnome
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"   // clipboard history
+spawn-at-startup "xcy" "nightlight" "session"   // night light (`xcy nightlight`)
+spawn-at-startup "xcy" "input" "apply"     // the keyboard and pointer of Settings (ADR-X26)
+spawn-at-startup "xcy" "display" "watch"   // the monitors Settings kept, then a profile per monitor set (ADR-X30)
+spawn-at-startup "xwayland-satellite"         // explicit is robust; niri also auto-spawns
+// the packages' XDG autostart entries (/etc/xdg/autostart, ~/.config/
+// autostart), once; what this tier starts itself is refused (ADR-X21)
+spawn-at-startup "xcy" "session" "autostart"
+// first login: the welcome guide, once per user (opt out:
+// ~/.config/xcyos/no-welcome)
+spawn-at-startup "xcy" "welcome" "--autostart"

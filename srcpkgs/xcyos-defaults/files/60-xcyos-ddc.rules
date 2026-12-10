@@ -1,0 +1,3 @@
+# xcyOS: external monitor brightness over DDC/CI (ddcutil, xcy display):
+# the i2c buses belong to the i2c group, which installed people join.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"

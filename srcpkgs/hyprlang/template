@@ -1,0 +1,34 @@
+# Template file for 'hyprlang'
+# =============================================================================
+# The Hyprland configuration language and parser
+# C++23. Requires hyprutils >= 0.7.1 (ours: 0.14.4).
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.6.8, sha256 verified against the release tarball).
+pkgname=hyprlang
+version=0.6.8
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config"
+makedepends="hyprutils-devel"
+short_desc="Hyprland configuration language"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="LGPL-3.0-only"
+homepage="https://github.com/hyprwm/hyprlang"
+distfiles="https://github.com/hyprwm/hyprlang/archive/refs/tags/v${version}.tar.gz"
+checksum=d10a0778b646e04d83e8b90cc0f764fb96958c01a15c3c0678d95a40fc647ed5
+
+hyprlang-devel_package() {
+        # the .pc files require every library the package links (Void idiom)
+        depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+        short_desc+=" - development files"
+        pkg_install() {
+                vmove usr/include
+                # not every release installs a CMake package config
+                if [ -d "${DESTDIR}/usr/lib/cmake" ]; then
+                        vmove usr/lib/cmake
+                fi
+                vmove "usr/lib/*.so"
+                vmove usr/lib/pkgconfig
+        }
+}

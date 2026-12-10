@@ -1,0 +1,10 @@
+# 61-xcyos-udisks-loop.rules -- loop devices are not desktop drives
+#
+# Image tools (xcy iso, void-mklive, xbps-src, losetup by hand) attach
+# loop devices; without this hint udiskie and the file managers race them
+# for the filesystems inside (mounts that make the tool's umount fail with
+# EBUSY, dirty images). UDISKS_IGNORE is a hint for user interfaces only:
+# udisks still manages the device, so `udisksctl loop-setup` followed by
+# `udisksctl mount` keeps working by hand. (After d77void's
+# 90-udisks-ignore-loop.rules, MIT; the d77void review, ADR-X28.)
+SUBSYSTEM=="block", KERNEL=="loop*", ENV{UDISKS_IGNORE}="1"

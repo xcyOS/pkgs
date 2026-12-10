@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  rc.xml - the labwc desktop (SYSTEM TIER, ADR-X24)
+
+  Installed to /usr/share/xcyos/defaults/labwc/rc.xml; /etc/xdg/labwc/rc.xml
+  is a symlink to it, so labwc finds it in its system config directory.
+  xcyos-session starts labwc with merge-config, so the tiers layer:
+    1. this file (system; replace the /etc/xdg/labwc symlink with a file
+       to change it for every user)
+    2. the theme: `xcy theme set` renders ~/.local/share/themes/xcyos/
+       labwc/themerc, named below
+    3. YOUR ~/.config/labwc/rc.xml (and themerc-override), read last:
+       a keybind with the same key replaces the one here
+  No colour lives here (the theme reach selftest checks it).
+
+  One keybind table for every xcyOS desktop (xcy_common::keys TABLE; the
+  selftest checks this file against the niri, Hyprland and mango files;
+  `xcy keys` prints it). Apps only through `xcy open ROLE` and `xcy term`,
+  the shell only through `xcy shell ipc` (ADR-X20/X21). labwc runs an
+  Execute command without a shell: pipes go through sh -c.
+-->
+<labwc_config>
+
+  <core>
+    <gap>6</gap>
+  </core>
+
+  <theme>
+    <name>xcyos</name>
+    <cornerRadius>8</cornerRadius>
+    <dropShadows>no</dropShadows>
+  </theme>
+
+  <placement>
+    <policy>cascade</policy>
+  </placement>
+
+  <focus>
+    <followMouse>no</followMouse>
+    <raiseOnFocus>no</raiseOnFocus>
+  </focus>
+
+  <snapping>
+    <range>10</range>
+    <topMaximize>yes</topMaximize>
+  </snapping>
+
+  <desktops number="4" />
+
+  <keyboard>
+    <repeatRate>30</repeatRate>
+    <repeatDelay>400</repeatDelay>
+
+    <!-- essentials (the one table) -->
+    <keybind key="W-Return"><action name="Execute" command="xcy term" /></keybind>
+    <keybind key="W-t"><action name="Execute" command="xcy term" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="xcy open files" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="xcy open browser" /></keybind>
+    <keybind key="W-space"><action name="Execute" command="xcy shell ipc launcher" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="xcy shell ipc launcher" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="xcy shell ipc lock" /></keybind>
+    <keybind key="W-comma"><action name="Execute" command="xcy shell ipc settings" /></keybind>
+    <keybind key="W-S-n"><action name="Execute" command="xcy shell ipc notifications" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="xcy shell ipc clipboard" /></keybind>
+    <keybind key="W-S-c"><action name="Execute" command="xcy capture color" /></keybind>
+    <keybind key="W-slash"><action name="Execute" command="xcy shell ipc keys" /></keybind>
+    <keybind key="W-A-r"><action name="Execute" command="xcy capture record toggle" /></keybind>
+    <keybind key="W-S-d"><action name="Execute" command="sh -c &quot;xcy menu dmenu | fuzzel --dmenu --log-level=none | xargs -r -d '\n' xcy menu run&quot;" /></keybind>
+    <keybind key="W-S-e"><action name="Exit" /></keybind>
+    <keybind key="W-S-Escape"><action name="Execute" command="xcy shell ipc power" /></keybind>
+    <!-- ADR-X30: the next display layout; Alt+Tab stays labwc's own
+         switcher below (exempt from the keybinding parity check) -->
+    <keybind key="W-p"><action name="Execute" command="xcy display profile cycle" /></keybind>
+    <keybind key="W-A-i"><action name="Execute" command="xcy power inhibit toggle" /></keybind>
+    <keybind key="C-A-Delete"><action name="Execute" command="xcy open monitor" /></keybind>
+
+    <!-- screenshots: `xcy capture`, the same keys on every desktop -->
+    <keybind key="Print"><action name="Execute" command="xcy capture region" /></keybind>
+    <keybind key="S-Print"><action name="Execute" command="xcy capture screen" /></keybind>
+    <keybind key="C-Print"><action name="Execute" command="xcy capture window" /></keybind>
+    <keybind key="W-S-s"><action name="Execute" command="xcy capture region" /></keybind>
+
+    <!-- audio, brightness, media: the change through xcy, then the OSD -->
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="xcy shell key volume-up" /></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="xcy shell key volume-down" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="xcy shell key mute" /></keybind>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="xcy shell key brightness-up" /></keybind>
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="xcy shell key brightness-down" /></keybind>
+    <keybind key="XF86AudioPlay"><action name="Execute" command="xcy shell key play" /></keybind>
+    <keybind key="XF86AudioNext"><action name="Execute" command="xcy shell key next" /></keybind>
+    <keybind key="XF86AudioPrev"><action name="Execute" command="xcy shell key prev" /></keybind>
+
+    <!-- the stacking desktop's own keys (extras, like the other desktops') -->
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow" /></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-Down"><action name="UnMaximize" /></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right" /></keybind>
+    <keybind key="W-S-f"><action name="ToggleFullscreen" /></keybind>
+    <keybind key="W-S-r"><action name="Reconfigure" /></keybind>
+    <keybind key="W-Escape"><action name="ShowMenu" menu="root-menu" /></keybind>
+    <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4" /></keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" /></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" /></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" /></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4" /></keybind>
+  </keyboard>
+
+</labwc_config>

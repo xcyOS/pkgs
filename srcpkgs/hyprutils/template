@@ -1,0 +1,38 @@
+# Template file for 'hyprutils'
+# =============================================================================
+# Hyprland ecosystem utility library (memory, string, math, concurrency)
+# SHADOWS Void's own hyprutils (0.11.0): the ecosystem now requires newer
+# (Hyprland requires hyprutils>=0.14.3); Void's binary would also break against our hyprutils
+# soname. Upstream name kept (ADR-012) -- drop ours the day Void catches up.
+# C++26 (CMakeLists: CMAKE_CXX_STANDARD 26) -- built with clang 21;
+# Void gcc 14.2 is not a C++26 toolchain. Also ships hyprutils-bin helpers.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.14.4, sha256 verified against the release tarball).
+pkgname=hyprutils
+version=0.14.4
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++"
+hostmakedepends="cmake ninja pkg-config clang"
+makedepends="pixman-devel"
+short_desc="Hyprland utility library"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprutils"
+distfiles="https://github.com/hyprwm/hyprutils/archive/refs/tags/v${version}.tar.gz"
+checksum=f8097938eee51ef82db73ff884f5b0780c251ef1a3c3ea28da0c19d2408013db
+
+hyprutils-devel_package() {
+        # the .pc files require every library the package links (Void idiom)
+        depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+        short_desc+=" - development files"
+        pkg_install() {
+                vmove usr/include
+                # not every release installs a CMake package config
+                if [ -d "${DESTDIR}/usr/lib/cmake" ]; then
+                        vmove usr/lib/cmake
+                fi
+                vmove "usr/lib/*.so"
+                vmove usr/lib/pkgconfig
+        }
+}

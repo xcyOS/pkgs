@@ -1,0 +1,35 @@
+# Template file for 'hyprcursor'
+# =============================================================================
+# The Hyprland cursor format, library and toolkit
+# C++23. Deps verified from CMakeLists: hyprlang>=0.4.2, libzip,
+# cairo, librsvg-2.0, tomlplusplus.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.1.14, sha256 verified against the release tarball).
+pkgname=hyprcursor
+version=0.1.14
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config"
+makedepends="hyprlang-devel hyprutils-devel libzip-devel cairo-devel librsvg-devel tomlplusplus-devel"
+short_desc="Hyprland cursor format library"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprcursor"
+distfiles="https://github.com/hyprwm/hyprcursor/archive/refs/tags/v${version}.tar.gz"
+checksum=f835995a1225ab169723d5e4e7510e31231dbb3048c4da6de6f6a51794e4cb38
+
+hyprcursor-devel_package() {
+        # the .pc files require every library the package links (Void idiom)
+        depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+        short_desc+=" - development files"
+        pkg_install() {
+                vmove usr/include
+                # not every release installs a CMake package config
+                if [ -d "${DESTDIR}/usr/lib/cmake" ]; then
+                        vmove usr/lib/cmake
+                fi
+                vmove "usr/lib/*.so"
+                vmove usr/lib/pkgconfig
+        }
+}

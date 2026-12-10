@@ -1,0 +1,54 @@
+# Template file for 'hyprtoolkit'
+# =============================================================================
+# Hyprland shared widget/toolkit library (NEW in the 0.57-era stack)
+# C++23. NEW package (pass 3): hard dep of hyprpaper, hyprpolkitagent
+# and xdg-desktop-portal-hyprland's pickers. Deps verified from
+# CMakeLists: PUBLIC aquamarine>=0.10.0, hyprgraphics>=0.3.0,
+# hyprutils>=0.14.2; PRIVATE wayland-client, wayland-protocols, egl,
+# hyprlang>=0.6.0, pixman-1, libdrm, gbm, xkbcommon, pango, cairo,
+# pangocairo, iniparser, absl_flat_hash_map (abseil-cpp).
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.7.0, sha256 verified against the release tarball).
+pkgname=hyprtoolkit
+version=0.7.0
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config hyprwayland-scanner"
+makedepends="aquamarine-devel hyprgraphics-devel hyprutils-devel wayland-devel wayland-protocols libglvnd-devel libgbm-devel hyprlang-devel pixman-devel libdrm-devel libxkbcommon-devel pango-devel cairo-devel iniparser-devel abseil-cpp-devel"
+short_desc="Hyprland toolkit library"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="GPL-2.0-only"
+homepage="https://github.com/hyprwm/hyprtoolkit"
+distfiles="https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v${version}.tar.gz"
+checksum=7dc82a531537fd068f51110fa49c4cab01f3419d9e2cb8c2c2f2e8c49e26bcde
+
+hyprtoolkit-devel_package() {
+        # the .pc files require every library the package links (Void idiom)
+        depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+        short_desc+=" - development files"
+        pkg_install() {
+                vmove usr/include
+                # not every release installs a CMake package config
+                if [ -d "${DESTDIR}/usr/lib/cmake" ]; then
+                        vmove usr/lib/cmake
+                fi
+                vmove "usr/lib/*.so"
+                vmove usr/lib/pkgconfig
+        }
+}
+
+post_patch() {
+	# `optional<Vector2D>::value_or({ 0, 0 })` needs C++26's defaulted
+	# template argument (P2218), which Void's libstdc++ 14 lacks; naming
+	# the type is the same call on every standard (first Void build)
+	vsed -i -e 's/value_or({ 0, 0 })/value_or(Vector2D{ 0, 0 })/' \
+		src/element/rowLayout/RowLayout.cpp \
+		src/element/columnLayout/ColumnLayout.cpp
+	# two trace logs format a vector<string> (C++23 range formatting,
+	# libstdc++ 15); log the count instead
+	vsed -i \
+		-e 's/Found {} as default fallback", themeDir.value()/Found {} theme dirs as default fallback", themeDir->size()/' \
+		-e 's/parsing inherited theme {}", \*inheritTheme/parsing an inherited theme ({} dirs)", inheritTheme->size()/' \
+		src/system/Icons.cpp
+}

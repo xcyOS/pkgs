@@ -1,0 +1,21 @@
+# Template file for 'xcyos-keyring'
+pkgname=xcyos-keyring
+version=1
+revision=1
+short_desc="xcyOS repository signing keys (xbps trusts the xcyOS repository through this package)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+
+# The public half of the key that signs the xcyOS repository index and the
+# offline repository on the image (signature-by: xcyOS). xbps reads trusted
+# keys from /var/db/xbps/keys/<fingerprint>.plist. Shipping them as a
+# package (Ryoku's ryoku-keyring) means a key rotation reaches installed
+# systems as an ordinary update, signed by the old key, instead of a manual
+# import. The file is stored as xcyos.plist because the fingerprint name has
+# colons, which not every checkout can hold.
+_fingerprint="5a:e3:66:17:05:de:e5:16:aa:27:3c:0b:56:4a:22:38"
+
+do_install() {
+	vinstall ${FILESDIR}/xcyos.plist 644 var/db/xbps/keys "${_fingerprint}.plist"
+}

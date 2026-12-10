@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS (labwc)
+Comment=The xcyOS labwc desktop — light, stacking, pure Wayland (draws without a GPU too) via the native session wrapper
+Exec=xcyos-session labwc
+Type=Application
+DesktopNames=labwc;wlroots

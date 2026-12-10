@@ -1,0 +1,32 @@
+# Template file for 'font-material-symbols-ttf'
+# =============================================================================
+# Material Symbols Rounded, the variable icon font caelestia-shell draws
+# every icon with (appearanceconfig.hpp: "Material Symbols Rounded";
+# ADR-X29). Void's font-material-design-icons-ttf is the older, different
+# icon set. google/material-design-icons tags stopped at 4.0.0 (2020) while
+# the variable fonts keep changing, so this pins a commit of master
+# (10ecc147 of 2026-10-23) and fetches the font and the licence from it.
+pkgname=font-material-symbols-ttf
+version=0.20261023
+revision=1
+_commit=10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7
+_raw="https://raw.githubusercontent.com/google/material-design-icons/${_commit}"
+create_wrksrc=yes
+depends="font-util"
+short_desc="Material Symbols Rounded variable icon font"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="Apache-2.0"
+homepage="https://github.com/google/material-design-icons"
+distfiles="${_raw}/variablefont/MaterialSymbolsRounded%5BFILL,GRAD,opsz,wght%5D.ttf>MaterialSymbolsRounded-${version}.ttf
+ ${_raw}/LICENSE>material-design-icons-LICENSE-${version}"
+checksum="7e74e36533ccee12c2b81e75bfcf3ccf123d3bb7e7e46d65d94445f23db0c97c
+ 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+# ^ verified 2026-12-08 against commit 10ecc147
+skip_extraction="MaterialSymbolsRounded-${version}.ttf material-design-icons-LICENSE-${version}"
+font_dirs="/usr/share/fonts/TTF"
+
+do_install() {
+	vinstall "${XBPS_SRCDISTDIR}/${pkgname}-${version}/MaterialSymbolsRounded-${version}.ttf" \
+		644 usr/share/fonts/TTF MaterialSymbolsRounded.ttf
+	vlicense "${XBPS_SRCDISTDIR}/${pkgname}-${version}/material-design-icons-LICENSE-${version}" LICENSE
+}

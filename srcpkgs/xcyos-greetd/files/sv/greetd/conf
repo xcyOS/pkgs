@@ -1,0 +1,4 @@
+# /etc/sv/greetd/conf — service configuration (v7)
+# greetd reads /etc/greetd/config.toml (conf_files); this conf file
+# exists for runit conventions and future knobs.
+GREETD_CONFIG=/etc/greetd/config.toml

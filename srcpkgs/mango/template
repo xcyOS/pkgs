@@ -1,0 +1,40 @@
+# Template file for 'mango'
+# =============================================================================
+# ADR-X17: mango (MangoWC), the third first-class xcyOS desktop: a wlroots
+# compositor in the dwl lineage (tiling, scroller, monocle, overview), built
+# on scenefx for blur, shadows and rounded corners. Void ships the whole
+# dependency set (wlroots0.20, scenefx 0.5, cJSON, pcre2, pango) but not
+# mango itself (void-packages #57731), so the overlay carries it.
+#
+# Two template-level changes, no source fork (the niri pattern):
+#   * mango.desktop Exec=mango -> `xcyos-session mango` (the runit-native
+#     launcher brings up the D-Bus session; ADR-013/046)
+#   * mango-session.target (a systemd user unit) is not installed
+pkgname=mango
+version=0.19.10
+revision=3
+build_style=meson
+configure_args="-Dxwayland=enabled"
+# hardening beyond Void's defaults (ADR-X27, Odyssey's build profile):
+# FORTIFY 3, zeroed automatic variables, CET branch protection
+CFLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=zero -fcf-protection=full"
+hostmakedepends="pkg-config wayland-devel"
+makedepends="wlroots0.20-devel scenefx-devel cJSON-devel pcre2-devel
+ pango-devel libdrm-devel libinput-devel libxkbcommon-devel pixman-devel
+ wayland-protocols libglvnd-devel libxcb-devel xcb-util-wm-devel"
+depends="xorg-server-xwayland"
+short_desc="Wayland compositor in the dwl lineage, with scenefx effects (MangoWC)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/mangowm/mango"
+distfiles="https://github.com/mangowm/mango/archive/refs/tags/${version}.tar.gz"
+checksum=a6b3956b0571118d1352ad1a0fab34dbf4fb5dd738e900451c1a9e2a39a0c18a
+# ^ verified 2026-12-05 against the GitHub release tarball
+
+post_install() {
+	# one login entry per desktop: xcyos-defaults ships xcyos-mango.desktop
+	# (through xcyos-session); upstream's entry would be a duplicate
+	rm -f ${DESTDIR}/usr/share/wayland-sessions/mango.desktop
+	rm -rf ${DESTDIR}/usr/lib/systemd
+	vlicense LICENSE
+}

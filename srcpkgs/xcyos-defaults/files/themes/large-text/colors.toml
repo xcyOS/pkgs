@@ -1,0 +1,23 @@
+# large-text — cobalt-night's colours with larger text and a larger
+# cursor (accessibility, ADR-X27). Fonts follow through the theme glue
+# (GTK, Qt, the terminals); `xcy a11y on large-text` picks this theme.
+[palette]
+accent     = "#58a6ff"
+background = "#0d1117"
+foreground = "#e6edf3"
+muted      = "#a3acb6"
+selection  = "#1f6feb"
+border     = "#30363d"
+success    = "#3fb950"
+warning    = "#d29922"
+error      = "#f85149"
+
+[meta]
+name  = "large-text"
+dark  = true
+gtk         = "Adwaita-dark"
+icons       = "Papirus-Dark"
+cursor      = "Adwaita"
+cursor_size = 40
+font        = "Noto Sans 15"
+font_mono   = "DejaVu Sans Mono 14"

@@ -1,0 +1,7 @@
+# runit service entry for greetd (v7, ADR-046).
+#
+# This file is installed as a SYMLINK to /usr/bin/xcy (the multi-call
+# binary, ADR-036): runsv execve("./run") with cwd=/etc/sv/greetd, the
+# applet resolver identifies greetd:run and execs the real greetd in the
+# foreground with our config. If you are reading this as a text file,
+# the symlink was not applied — see the xcyos-greetd template.

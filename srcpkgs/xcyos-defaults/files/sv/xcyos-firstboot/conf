@@ -1,0 +1,4 @@
+# xcyos-firstboot options (v6). The service runs `xcy firstboot` once
+# and stays up (runit oneshot idiom — see sv/xcyos-zram).
+# SKIP=1 disables the hardware probe entirely (installed-system tuning).
+SKIP=0

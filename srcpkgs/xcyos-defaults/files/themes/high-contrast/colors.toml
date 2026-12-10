@@ -1,0 +1,24 @@
+# high-contrast — white on black, yellow focus (accessibility, ADR-X27).
+# Every text colour reaches WCAG AAA (7:1) on the background; a unit test
+# in xcy-desktop checks the ratios of every shipped theme.
+[palette]
+accent     = "#ffd600"
+background = "#000000"
+foreground = "#ffffff"
+muted      = "#d0d0d0"
+selection  = "#1a3fbf"
+border     = "#ffffff"
+success    = "#5cff7a"
+warning    = "#ffd600"
+error      = "#ff8a80"
+
+[meta]
+name  = "high-contrast"
+dark  = true
+# GTK's own high-contrast themes (built into GTK 3 and 4)
+gtk         = "HighContrastInverse"
+icons       = "Papirus-Dark"
+cursor      = "Adwaita"
+cursor_size = 32
+font        = "Noto Sans 12"
+font_mono   = "DejaVu Sans Mono 11"

@@ -1,0 +1,155 @@
+# patchsets.list -- the review of other kernels' patches for xcyos-kernel.
+# Read by `xcy sync kernel` (docs/KERNEL.md, "Patches of other kernels").
+#
+#   source NAME OWNER/REPO COMMIT DIRECTORY BRANCH
+#   take   SOURCE PATCH SHA256  # why          applied after the CachyOS patches
+#   defer  SOURCE PATCH         # what is missing
+#   skip   SOURCE PATCH         # why never
+#
+# A taken patch is fetched from the pinned commit and must have its sha256.
+# One that the tree already has, or that no longer applies, is left out of
+# that kernel and named in upstream.env; it never stops a kernel bump.
+# `xcy sync kernel --review` names upstream patches without a verdict.
+#
+# What is taken: small changes that were read line by line and are plain
+# to judge (an id, a quirk, a fix on a failure path). What is deferred:
+# anything in the data path, the scheduler or memory management that has no
+# description and no upstream review to lean on.
+# Reviewed 2026-12-10 against cachyos-7.3.8-1; linux-omarchy 7.3.6-17.
+
+source omarchy omacom/omarchy-pkgs 84ae45aa5cd3782cd88f7aeaa646e27542d0ae55 pkgbuilds/linux-omarchy master
+
+skip  omarchy 0010-archlinux-base.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0011-kbuild-optimize-for-performance-o3.patch  # Arch base and O3: ours come from the CachyOS tree and the policy fragment
+skip  omarchy 0110-bore-7.0.1.patch  # BORE and ADIOS come from CachyOS; two copies would conflict
+skip  omarchy 0130-sched-detach-tasks.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0140-sched-always-inline.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+defer omarchy 0146-sched-fair-revert-default-cgroup-mode-concur.patch  # scheduler change without a description; the series does not apply whole beside BORE (0152 conflicts)
+defer omarchy 0147-sched-fair-reweight-current-task-at-enqueue.patch  # scheduler change without a description; the series does not apply whole beside BORE (0152 conflicts)
+skip  omarchy 0149-sched-cache-ignore-non-fair-current-in-alb-break-llc.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0150-adios-3.3.0r2.patch  # BORE and ADIOS come from CachyOS; two copies would conflict
+defer omarchy 0151-sched-eevdf-fix-vprot-across-reweighting.patch  # scheduler change without a description; the series does not apply whole beside BORE (0152 conflicts)
+defer omarchy 0152-sched-fair-reweight-current-task-only-for-a-common-cgroup.patch  # scheduler change without a description; the series does not apply whole beside BORE (0152 conflicts)
+defer omarchy 0153-sched-fair-reweight-current-task-at-dequeue-and-weight-change.patch  # scheduler change without a description; the series does not apply whole beside BORE (0152 conflicts)
+defer omarchy 0154-sched-fair-limit-positive-lag-of-delayed-wakeup.patch  # scheduler change without a description; the series does not apply whole beside BORE (0152 conflicts)
+skip  omarchy 0202-revert-powercap-intel-rapl-expose-all-package-cpus-in-pmu-cpumask.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+take  omarchy 0220-x86-amd-zen5-tlb-sizes.patch 9087f653373f581dbc08bd007e10cafbcc5a52b7f71282ec92399534f3b9d21e  # Zen 5 reports its L2 TLB sizes in units of 32 (CPUID 8000_0021 EAX bit 14); read: three small hunks in amd.c and common.c, only the reported sizes change
+defer omarchy 0290-zstd-bmi2-fallback-aliases.patch  # zstd in the compression path of btrfs and zswap, no description or upstream link: wait for upstream review
+defer omarchy 0291-zstd-bmi2-cpu-feature-dispatch.patch  # zstd in the compression path of btrfs and zswap, no description or upstream link: wait for upstream review
+defer omarchy 0292-crypto-zstd-defer-cstream-init.patch  # zstd in the compression path of btrfs and zswap, no description or upstream link: wait for upstream review
+defer omarchy 0293-crypto-zstd-defer-dstream-init.patch  # zstd in the compression path of btrfs and zswap, no description or upstream link: wait for upstream review
+skip  omarchy 0296-efi-secure-boot-lockdown.patch  # Secure Boot lockdown policy: a distribution decision xcyOS has not made, not a fix
+skip  omarchy 0298-lockdown-early-acpi-checks.patch  # Secure Boot lockdown policy: a distribution decision xcyOS has not made, not a fix
+defer omarchy 0302-btrfs-zstd-decompress-direct-to-page.patch  # btrfs decompression writes straight into the page cache, no description or upstream link: data path, wait for upstream review
+defer omarchy 0320-vfs-open-consume-path-reference.patch  # VFS open path reference counting, no description: wait for upstream review
+defer omarchy 0350-drm-edid-populate-monitor-range-from-displayid-adaptive-sync.patch  # does not apply to cachyos-7.3.8-1
+skip  omarchy 0351-revert-drm-nouveau-devinit-gf100-avoid-double-running-vbios-scripts.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0400-drm-i915-alpm-limit-pr-alpm-to-panel-replay.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0401-psr2-early-transport-panels.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0402-drm-i915-quirk-panel-replay-exit-on-flush.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0403-drm-i915-quirk-dell-xps14-ptl-panel-replay-exit-on-flush.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0404-drm-i915-quirk-dell-xps16-ptl-psr1-only.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0405-drm-i915-quirk-dell-xps13-dx13260-ptl-psr1-only.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0406-drm-i915-quirk-dell-xps13-dx13260-wcl-psr-and-panel-replay-off.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0407-drm-i915-quirk-hp-omnibook-ultra-14-ptl-psr1-only.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0408-drm-i915-quirk-dell-xps13-dx13260-wcl-balsa2-psr1-only.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0409-drm-i915-quirk-dell-latitude-9440-rpl-psr1-only.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+defer omarchy 0450-amd-hdmi-vrr-allm.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0451-amd-vtem-tmds-links.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0453-amd-vtem-null-sink.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0455-amd-hdmi-frl-cap-on-nondestructive-verify.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+skip  omarchy 0460-vesa-displayid-dsc-bpp.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+defer omarchy 0461-vesa-dsc-passthru-mode-match-fix.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+skip  omarchy 0462-amd-dsc-max-qp-vesa-dsc-1.1.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0475-revert-drm-i915-dp-as-sdp-vrr-or-pr.patch  # Intel laptop panel quirk (PSR, Panel Replay) for one model
+skip  omarchy 0476-drm-i915-dp-wake-edp-sink-on-dpcd-init.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0479-amd-hdmi-allm-hf-vsif-in-vsp-infopacket.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+defer omarchy 0480-amd-display-stream-update-only-when-changed.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0482-amd-display-hdmi-vrr-vtem-info-packet-slot.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0483-amd-display-hdmi-frl-polling-serialize-against-link-detect.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0484-amd-display-hdmi-frl-polling-skip-link-down.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0485-amd-display-refresh-cached-hdmi-freesync-state.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0486-amd-display-reject-invalid-per-mode-freesync-timing.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0487-amd-display-align-vrr-timing-gate-with-freesync-module.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+defer omarchy 0488-amd-display-vrr-timing-gate-round-like-freesync-module.patch  # AMD HDMI VRR, ALLM and FRL series: half of it conflicts with cachyos-7.3.8-1, and it needs an AMD GPU on HDMI to test
+skip  omarchy 0517-hda-realtek-rog-strix-g733zw-speakers.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0518-asoc-amd-yc-acer-aspire-a314-23p.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0519-asoc-amd-yc-msi-crosshair-a16-hx-d8wgkg.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0520-hda-cs420x-macbookair7-2-quirk-fix.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0521-xps13-sof-quirk.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0522-hda-realtek-legion-16irx9h-codec-ssid-38cd.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0523-hda-realtek-legion-16irx9h-codec-ssid-38cb.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0524-asoc-sdw-utils-cs42l45-line-in-out-jacks.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0549-media-imx471-analog-gain-max-960.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0550-media-ipu7-clean-up-mmus-after-auxiliary-devices.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0551-usbio-reset-resume-sabre.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0552-ipu-bridge-revert-himax-hm1092.patch  # audio, camera or input quirk for one laptop model
+skip  omarchy 0565-i2c-asue140d-touchpad-100khz.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0567-hid-magicmouse-null-deref-without-input-device.patch  # audio, camera or input quirk for one laptop model
+defer omarchy 0605-thunderbolt-pcie-rescan-after-tunnel.patch  # Thunderbolt: new deferred PCI rescan with its own reference counting on every host; wants a machine with USB4 to test
+take  omarchy 0609-usb-typec-ucsi-recover-from-silent-ppm-completion.patch 21a0f6fc3f191080626a0d533b56a52499f2f9974974ede736ac9094b82e2428  # USB-C: after a command timeout, poll once before giving up; read: acts only on the path that failed before
+skip  omarchy 0610-usb-typec-ucsi-acpi-early-cci-poll-dell-xps.patch  # Dell XPS quirk; does not apply
+skip  omarchy 0611-usb-xhci-give-back-tds-and-clean-up-ep0-after-disconnect.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0612-usb-xhci-keep-port-link-inactive-and-connected-flags-in-sync-when-polled.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0620-usb-string-sanitize.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0662-iwlwifi-mld-skip-tx-when-firmware-dead.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+defer omarchy 0668-btintel-pcie-dstate-races.patch  # Intel Bluetooth over PCIe races: plausible, no machine here to test
+take  omarchy 0669-btusb-mt7927-13d3-3589-sapphire-x870ea.patch e37585d9d716dc92c15d8b173c5b351cc2a9ba946474e2a06986cfba30599eee  # Bluetooth id of an AM5 board (Sapphire X870EA); read: two table lines
+defer omarchy 0670-btintel-pcie-fix-rx-hdev-publication-race.patch  # Intel Bluetooth over PCIe races: plausible, no machine here to test
+skip  omarchy 0680-wifi-brcmfmac-pcie-ignore-missing-d3-ack-without-wowl.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0681-wifi-ath12k-set-cmd-scan-priority.patch  # Wi-Fi quirk for one chip, no description
+skip  omarchy 0682-wifi-ath10k-qca6174-hw3-2-hw-restart-disconnect.patch  # Wi-Fi quirk for one chip, no description
+skip  omarchy 0702-ahci-jmb585-32bit-dma-revert.patch  # quirk for one storage controller or one Intel GPU
+skip  omarchy 0705-pci-toshiba-ahci-ssd-dma-alias-quirk.patch  # quirk for one storage controller or one Intel GPU
+skip  omarchy 0707-pci-intel-dg1-4905-no-flr-no-bus-reset.patch  # quirk for one storage controller or one Intel GPU
+take  omarchy 0708-pci-amd-acp-hd-audio-no-async-suspend.patch 02411438870ad0c2dd48d9b262911e23f12715e308768b412a1f7f958c1bc3af  # AMD ACP and HD Audio power up in a race after suspend (Dragon Range, Fire Range); read: a PCI quirk for two device ids
+skip  omarchy 0711-iommu-amd-perfopt-support.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0712-drm-amdgpu-perfopt-in-identity-domain.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0714-drm-amdgpu-add-apu-sysfs-file.patch  # new sysfs files only Omarchy tools read
+skip  omarchy 0715-drm-i915-add-dgfx-sysfs-file.patch  # new sysfs files only Omarchy tools read
+skip  omarchy 0716-drm-xe-add-dgfx-sysfs-file.patch  # new sysfs files only Omarchy tools read
+skip  omarchy 0770-acpi-pm-acer-swift3-sf314-56g-power-resource.patch  # ACPI power quirk for one laptop model
+skip  omarchy 0771-gpiolib-acpi-quirk-irq-active-low-dell-xps.patch  # ACPI power quirk for one laptop model
+skip  omarchy 0772-acpi-pm-casper-excalibur-g900-power-resource.patch  # ACPI power quirk for one laptop model
+skip  omarchy 0773-acpi-pm-acer-aspire-a515-53g-power-resource.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 0776-acpi-pm-s2idle-ixx-gpe-wake-indicator.patch  # ACPI power quirk for one laptop model
+skip  omarchy 0777-acpi-pm-sleep-drop-unused-sleep-no-lps0.patch  # ACPI power quirk for one laptop model
+skip  omarchy 0778-acpi-pm-avoid-initializing-power-management-for-absent-devices.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+take  omarchy 0801-amd-pmf-util-unbind-use-after-free.patch d90cc6570a47c8754e4c5d45834e0434c0a1fcabda9b8933b1fba84e3dabc083  # amd-pmf: the ioctl kept a device pointer past unbind; read: takes it under the lock instead
+skip  omarchy 0803-acpi-battery-hook-api-acpi-prefix.patch  # battery hook rework for Apple hardware; the series conflicts
+skip  omarchy 0804-acpi-battery-unified-hooks-acpi-sbs.patch  # battery hook rework for Apple hardware; the series conflicts
+skip  omarchy 0805-hwmon-applesmc-charge-control-end-threshold.patch  # battery hook rework for Apple hardware; the series conflicts
+skip  omarchy 0850-futex-wait-multiple.patch  # futex_wait_multiple: NTSYNC replaces it, and the series conflicts
+skip  omarchy 0851-futex-wait-multiple-fixes.patch  # futex_wait_multiple: NTSYNC replaces it, and the series conflicts
+skip  omarchy 0852-futex-wait-multiple-abi-fixes.patch  # futex_wait_multiple: NTSYNC replaces it, and the series conflicts
+defer omarchy 0860-module-add-module-kallsyms-on-each-addr.patch  # ftrace and kallsyms for modules, no description; the series conflicts
+defer omarchy 0861-ftrace-drop-weak-function-locations-of-modules.patch  # ftrace and kallsyms for modules, no description; the series conflicts
+defer omarchy 0863-ftrace-free-empty-module-page-group.patch  # ftrace and kallsyms for modules, no description; the series conflicts
+defer omarchy 8204-mm-opportunistic-compaction.patch  # core memory management (opportunistic compaction), not upstream; most of the series conflicts with cachyos-7.3.8-1
+defer omarchy 8205-mm-hint-uses-allocation-order.patch  # core memory management (opportunistic compaction), not upstream; most of the series conflicts with cachyos-7.3.8-1
+defer omarchy 8206-mm-carry-order-and-hint-in-one-word.patch  # core memory management (opportunistic compaction), not upstream; most of the series conflicts with cachyos-7.3.8-1
+defer omarchy 8207-mm-classify-huge-page-allocations-as-failable.patch  # core memory management (opportunistic compaction), not upstream; most of the series conflicts with cachyos-7.3.8-1
+skip  omarchy 8209-xe-shrinker-use-opportunistic-hint.patch  # Intel Xe shrinker series
+skip  omarchy 8210-xe-shrinker-single-backup-decision.patch  # Intel Xe shrinker series
+skip  omarchy 8211-xe-shrinker-skip-active-vm.patch  # Intel Xe shrinker series
+skip  omarchy 8212-xe-shrinker-backup-in-kswapd-only.patch  # Intel Xe shrinker series
+skip  omarchy 8213-xe-hibernation-writeback-gated.patch  # Intel Xe shrinker series
+skip  omarchy 8214-xe-shrinker-protect-only-small-active-vms.patch  # Intel Xe shrinker series
+skip  omarchy 8218-xe-shrinker-protect-active-vms-until-kswapd-fails.patch  # Intel Xe shrinker series
+skip  omarchy 8219-xe-oom-wait-for-victim-gpu-memory.patch  # Intel Xe shrinker series
+defer omarchy 8220-mm-page_alloc-clear-kswapd-failures-when-a-zone-recovers.patch  # core memory management (opportunistic compaction), not upstream; most of the series conflicts with cachyos-7.3.8-1
+skip  omarchy 8221-xe-shrinker-dont-abort-walk-on-ebusy.patch  # already in the CachyOS tree (cachyos-7.3.8-1)
+skip  omarchy 8222-xe-shrinker-stop-walk-at-budget-after-ebusy.patch  # Intel Xe shrinker series
+skip  omarchy 8223-drm-xe-bo-add-addr-iter.patch  # Intel Xe shrinker series
+skip  omarchy 8224-drm-xe-display-dpt-remapped-addr-iter.patch  # Intel Xe shrinker series
+skip  omarchy 8225-xe-shrinker-active-vm-ram-divisor.patch  # Intel Xe shrinker series
+skip  omarchy 8226-xe-shrinker-skip-repeat-walks-when-all-kept.patch  # Intel Xe shrinker series
+defer omarchy 8227-drm-ttm-lru-cursor-skip-bulk-range.patch  # TTM change tied to the Xe shrinker series, not upstream
+skip  omarchy 8228-xe-shrinker-skip-protected-vm-lru-range.patch  # Intel Xe shrinker series
+skip  omarchy 8229-drm-ttm-xe-no-retry-at-beneficial-order.patch  # Intel Xe shrinker series
+defer omarchy 8230-mm-swap-in-lru-drain-for-synchronous-swap.patch  # core memory management (opportunistic compaction), not upstream; most of the series conflicts with cachyos-7.3.8-1
+skip  omarchy ipu7-0004-ipu7-psys-register-device-bus.patch  # for Omarchy's out-of-tree camera driver package, not the kernel tree
+skip  omarchy ipu7-0005-ipu7-psys-harden-userptr-pinning.patch  # for Omarchy's out-of-tree camera driver package, not the kernel tree
+skip  omarchy nvidia-0011-publish-display-events-without-waiting-for-drm-locks.patch  # for the NVIDIA driver package, not the kernel tree
+skip  omarchy nvidia580-0001-Enable-atomic-kernel-modesetting-by-default.patch  # for the NVIDIA driver package, not the kernel tree
+skip  omarchy nvidia580-0002-Fix-hardware-cursor-crash.patch  # for the NVIDIA driver package, not the kernel tree

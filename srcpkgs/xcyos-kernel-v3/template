@@ -1,0 +1,428 @@
+# GENERATED from srcpkgs/xcyos-kernel/template by `xcy flavor new v3`
+# - do not hand-edit; regenerate instead. Differences from the base:
+#   * pkgname / short_desc carry the flavor
+#   * _flavor="v3"  ->  -march=x86-64-v3 via KCFLAGS (NOT portable:
+#     SIGILL on silicon older than the target micro-arch)
+#   * installs as a SEPARATE kernel (own /boot entries, own headers) so it
+#     can coexist with the portable kernel for A/B benchmarking
+# Template file for 'xcyos-kernel'
+# =============================================================================
+# xcyOS kernel -- adapted from void-packages srcpkgs/linux6.18 + linux7.3.
+# Divergences from the Void original are tagged with "# XCYOS:" comments.
+# Every divergence is justified in the comments below.
+#
+# Source strategy (verified 2026-11-26, audit pass 3):
+#   CachyOS publishes NO all/0001-cachyos-base-all.patch for 7.3 -- the "Cachy
+#   Sauce" base (ADIOS, ZSTD updates, AMD P-state fixes, CPU-opt Kconfig
+#   restoration, ntsync plumbing, ...) ships as a PRE-PATCHED, GPG-signed
+#   source tarball in github.com/CachyOS/linux/releases. Release tags are
+#   "cachyos-<ver>-<roll>" (current: cachyos-7.3.6-3, roll -1..-3 observed)
+#   and the tarball asset is named after the tag (cachyos-7.3.6-3.tar.gz +
+#   .asc). Only the scheduler patches and dkms-clang.patch still live in
+#   CachyOS/kernel-patches -- per-kernel DIRECTORIES on master (5.15/..7.4),
+#   NOT per-version branches:
+#     7.3/sched/ : 0001-bore-cachy.patch (BORE 7.0.0), 0001-prjc-cachy.patch
+#     7.3/misc/  : dkms-clang.patch, 0001-acpi-call.patch,
+#                  0001-aufs-7.3-merge-*.patch, 0001-handheld.patch,
+#                  0001-rt-i915.patch, nvidia/*, nvidia-580xx/*, r8125/*
+#   `xcy sync kernel` resolves tag + asset + patches into
+#   files/upstream.env, stages the patches into files/patches/, keeps version=
+#   below in lockstep (last-known-good, NEVER hand-maintained) and gates
+#   the patches by applying them, in order, to the exact tarball.
+#   Scheduler alternatives: BORE (default) or PRJC via XCYOS_SCHED=prjc --
+#   a PRJC build must also swap the SCHED_BORE assertion in do_configure
+#   (ADR-006).
+#
+# Micro-arch policy (verified pass 3):
+#   MAINLINE 7.x removed the x86-64 CPU-selection menu from Kconfig.cpu --
+#   only CONFIG_X86_NATIVE_CPU (-march=native) survives upstream; the Makefile
+#   otherwise hardcodes -march=x86-64 -mtune=generic. The CachyOS sauce
+#   RESTORES GENERIC_CPU / MZEN symbols (their PKGBUILD manipulates them;
+#   CachyOS's own default is actually X86_NATIVE_CPU = native!). We therefore
+#   (a) enable GENERIC_CPU only when the symbol exists in the patched tree,
+#   (b) assert X86_NATIVE_CPU is OFF for the portable flavor, and
+#   (c) do all real tuning through KCFLAGS -- deterministic, independent of
+#       sauce contents.
+#   Compiler support (pass 3): -march=znver5 exists since GCC 14 and
+#   Clang 19. Void ships gcc 14.2.1 and llvm/clang 21 -- both qualify; the
+#   kernel is built with clang anyway (LLVM=1), so the flags ride clang.
+# =============================================================================
+pkgname=xcyos-kernel-v3
+version=7.3.8
+revision=2
+_flavor="v3"
+_kernver="${version}-xcyos${_flavor:+-${_flavor}}_${revision}"
+short_desc="xcyOS Linux kernel and modules (${version}, v3-locked, BORE + Clang ThinLTO)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="GPL-2.0-only"
+homepage="https://www.kernel.org"
+
+# XCYOS: single source of truth for upstream coordinates is files/upstream.env,
+# written by `xcy sync kernel` (there are no defaults: build after a sync;
+# files/upstream.env.example shows the shape), including the sha256 of the
+# tarball the sync's patch gate verified. xbps-src parses a template
+# before FILESDIR is set, so the path is spelled from XBPS_SRCPKGDIR (found
+# on the first Void build: an empty FILESDIR left distfiles empty and the
+# build patched an empty tree), and it always names the BASE kernel, so
+# every flavor shares one files/ (patches included) with nothing to
+# symlink. Tools that source a template outside xbps-src run from the
+# void-packages root: hence the relative fallback.
+_BASE_DIR="${XBPS_SRCPKGDIR:-srcpkgs}/xcyos-kernel"
+_BASE_FILES="${_BASE_DIR}/files"
+. ${_BASE_FILES}/upstream.env
+distfiles="${_cachyos_tarball}"
+checksum="${_cachyos_sha256}"
+
+# XCYOS: we are intentionally x86_64-only for v1.0 (flavors are x86-tuned).
+# Restore the multi-arch case blocks from Void's linux6.18 template if you
+# ever add aarch64.
+archs="x86_64*"
+
+python_version=3
+nodebug=yes
+nostrip=yes
+noverifyrdeps=yes
+noshlibprovides=yes
+preserve=yes
+
+hostmakedepends="tar xz bc elfutils-devel flex gmp-devel kmod libmpc-devel
+ pkg-config openssl-devel perl uboot-mkimage cpio pahole python3 zstd
+ clang lld llvm ccache"
+
+# XCYOS: kernel-hooks is an xbps TRIGGER shipped by xbps-triggers (>= 0.131)
+# as /usr/libexec/xbps-triggers/kernel-hooks; it runs every executable in
+# /etc/kernel.d/{pre,post}-install and {pre,post}-remove with $PKGNAME and
+# kernel_hooks_version as arguments. Dracut registers itself there via
+# alternatives as /etc/kernel.d/post-install/20-initramfs. Declaring the
+# trigger + version below is what makes DKMS + initramfs regeneration fire
+# on install/upgrade of this package.
+triggers="kernel-hooks"
+kernel_hooks_version="${_kernver}"
+
+# These files could be modified when an external module is built.
+mutable_files="
+ /usr/lib/modules/${_kernver}/modules.builtin.bin
+ /usr/lib/modules/${_kernver}/modules.builtin.alias.bin
+ /usr/lib/modules/${_kernver}/modules.softdep
+ /usr/lib/modules/${_kernver}/modules.dep
+ /usr/lib/modules/${_kernver}/modules.dep.bin
+ /usr/lib/modules/${_kernver}/modules.symbols
+ /usr/lib/modules/${_kernver}/modules.symbols.bin
+ /usr/lib/modules/${_kernver}/modules.alias
+ /usr/lib/modules/${_kernver}/modules.alias.bin
+ /usr/lib/modules/${_kernver}/modules.devname"
+
+# Reproducible build (unchanged from Void)
+export KBUILD_BUILD_TIMESTAMP=$(LC_ALL=C date -ud @${SOURCE_DATE_EPOCH:-0})
+export KBUILD_BUILD_USER=xcyos
+export KBUILD_BUILD_HOST=xcyos
+
+# XCYOS: compiler stack. CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1 mirrors the
+# CachyOS BUILD_FLAGS (their _use_llvm_lto=thin default). ThinLTO is selected
+# via Kconfig (LTO_CLANG_THIN) in files/xcyos-tweaks.cfg, NOT via
+# environment. Mainline also offers LTO_CLANG_THIN_DIST (distributed
+# ThinLTO) and LTO_CLANG_FULL -- we stay on THIN (multi-threaded link,
+# CachyOS default; FULL is 1-thread linking, marginal gains).
+export LLVM=1
+export LLVM_IAS=1
+
+# XCYOS: micro-arch policy (see header note). KCFLAGS rides clang for both
+# flavors; the znver5 flavor is NOT portable ( refuses to boot / SIGILL on
+# pre-Zen5 CPUs ) which is why it is a separate package.
+_xcyos_tuneflags="-march=x86-64-v3 -O3"
+
+_xcyos_probed_polly() {
+        # XCYOS: Polly is an LLVM pass enabled with -mllvm -polly -- there is
+        # no CONFIG_POLLY kernel symbol (verified: 0 hits in torvalds/linux).
+        # Whether distro LLVM ships Polly varies (Debian: yes, Alpine: no) --
+        # Void's has not been verified, so probe and degrade gracefully.
+        if [ -x /usr/bin/clang ]; then
+                printf 'int main(void){return 0;}\n' \
+                        | clang -mllvm -polly -x c -c - -o /dev/null 2>/dev/null
+        fi
+}
+
+# XCYOS: build caches (docs/KERNEL.md, "Build time"). Two thirds of a kernel
+# build is compiling 16,000 files that are the same as last time: after a
+# policy change, a new patch, a point release. With XBPS_CCACHE=yes
+# (`xcy bootstrap` writes it to etc/conf) the compiler runs behind ccache,
+# whose cache lives in hostdir/ccache and survives the clean build tree.
+# It does not change what is built: ccache hashes the preprocessed source
+# and the compiler itself (CCACHE_COMPILERCHECK=content, set by xbps-src).
+# Every make of this template goes through _xcyos_make, so the compiler is
+# the same word in every phase. Measured 2026-12-10 (xcyos-kernel-v3, 16
+# CPUs): 18 min without a cache, 25 min filling it, 8 min from it.
+# (The LTO links are not cached: the 7.3 Makefile passes lld no
+# --thinlto-cache-dir, and a first attempt to link one in found nothing
+# written there.)
+_xcyos_make() {
+        if [ -n "${XBPS_CCACHE}" ] && command -v ccache >/dev/null 2>&1; then
+                # the build tree's path changes with the kernel version: keep
+                # it out of the hash; room for two flavors with debug info
+                export CCACHE_BASEDIR="${wrksrc}" CCACHE_NOHASHDIR=1 CCACHE_MAXSIZE=40G
+                make LLVM=1 LLVM_IAS=1 LD=ld.lld "CC=ccache clang" "HOSTCC=ccache clang" "$@"
+        else
+                make LLVM=1 LLVM_IAS=1 LD=ld.lld "$@"
+        fi
+}
+
+# XCYOS: the make argument that names this flavor's AutoFDO profile, or
+# nothing. A function, because every build phase is its own shell.
+_xcyos_afdo_arg() {
+        local profile="${_BASE_FILES}/autofdo/${pkgname}.afdo"
+        if [ -f "${profile}" ]; then
+                printf 'CLANG_AUTOFDO_PROFILE=%s' "$(readlink -f "${profile}")"
+        fi
+}
+
+# XCYOS: the patches `xcy sync kernel` staged in the BASE kernel's
+# files/patches (every flavor applies the same set). Not patches/: xbps-src's
+# own hook applies that directory too, after do_patch.
+do_patch() {
+        local p
+        for p in ${_BASE_FILES}/patches/*.patch; do
+                [ -f "$p" ] || msg_error "no staged patches in ${_BASE_FILES}/patches - run xcy sync kernel\n"
+                msg_normal "${pkgver}: patching: ${p##*/}\n"
+                patch -sNp1 -i "$p" || msg_error "${p##*/} does not apply\n"
+        done
+}
+
+post_patch() {
+        # XCYOS: fail the build early if the scheduler patch did not land --
+        # `xcy sync kernel` stages files/patches and do_patch applies them.
+        # (Default flavor = BORE; a PRJC experiment swaps this check AND
+        # the SCHED_BORE assertion in do_configure -- ADR-006.)
+        if ! grep -q "SCHED_BORE" ${wrksrc}/kernel/sched/fair.c 2>/dev/null; then
+                msg_error "BORE not detected in kernel/sched/fair.c - did xcy sync kernel stage files/patches?\n"
+        fi
+        # XCYOS: the dkms-clang patch must land too: it drops the clang
+        # -Werror flags that break out-of-tree modules (NVIDIA DKMS). The
+        # marker is the line it removes (the old "--prefix=lib" marker
+        # belonged to an earlier revision of the patch; first Void build).
+        if grep -q -- "-Werror=unused-command-line-argument" ${wrksrc}/scripts/Makefile.clang; then
+                msg_error "dkms-clang.patch did not land in scripts/Makefile.clang\n"
+        fi
+        # Avoid the strip wrapper (unchanged from Void)
+        vsed -e "s|\$(STRIP) \(--strip-debug -o \$@ \$<;\)|/usr/bin/${STRIP} \1|" -i drivers/firmware/efi/libstub/Makefile
+        # parallel pahole crashes on i686, do one job for now (unchanged)
+        vsed -i "s/\(\$(pahole-flags-y)\)/\1 --jobs=1/" -i scripts/Makefile.btf
+}
+
+do_configure() {
+        local arch=x86_64
+
+        # XCYOS: probe Polly before composing KCFLAGS
+        local _pollyflags=""
+        if _xcyos_probed_polly; then
+                _pollyflags="-mllvm -polly -mllvm -polly-vectorizer=stripmine"
+        else
+                msg_normal "clang lacks Polly - continuing without it (optional optimisation)\n"
+        fi
+        export KCFLAGS="-ffile-prefix-map=$wrksrc=. ${_xcyos_tuneflags} ${_pollyflags}"
+
+        # Seed config: start from Void's known-good x86_64-dotconfig. xcy bootstrap
+        # copies it from srcpkgs/linux7.3/files (SAME series as our kernel,
+        # verified 2026-11-26: linux7.3 = 7.3.6 in void-packages master) with
+        # linux6.18 (6.18.65 longterm, the default 'linux' meta target) as the
+        # fallback, so oldconfig only has to resolve NEW symbols.
+        if [ -f ${_BASE_FILES}/x86_64-dotconfig-custom ]; then
+                msg_normal "Detected a custom .config file, using it.\n"
+                cp -f ${_BASE_FILES}/x86_64-dotconfig-custom .config
+        elif [ -f ${_BASE_FILES}/x86_64-dotconfig ]; then
+                cp -f ${_BASE_FILES}/x86_64-dotconfig .config
+        else
+                msg_error "No seed dotconfig in ${_BASE_FILES} - run xcy bootstrap first.\n"
+        fi
+
+        # XCYOS: apply the xcyOS policy fragment (scripts/config directives).
+        if [ -f ${_BASE_FILES}/xcyos-tweaks.cfg ]; then
+                while IFS= read -r line; do
+                        case "$line" in ''|'#'*) continue ;; esac
+                        # shellcheck disable=SC2086
+                        ./scripts/config $line
+                done < ${_BASE_FILES}/xcyos-tweaks.cfg
+        fi
+
+        # XCYOS: flavor overrides AFTER the fragment (deterministic, see header).
+        # Mainline 7.x dropped the CPU menu (only X86_NATIVE_CPU remains); the
+        # CachyOS sauce restores GENERIC_CPU/MZEN*. Enable GENERIC_CPU only if
+        # the patched tree actually carries the symbol -- otherwise mainline's
+        # hardcoded -march=x86-64 baseline is already what we want.
+                msg_normal "v3 flavor: -march=x86-64-v3 applied via KCFLAGS (NOT portable)\n"
+
+        # XCYOS: AutoFDO (docs/KERNEL.md). A sample profile of this flavor in
+        # files/autofdo/<pkgname>.afdo is used; a file files/autofdo/collect
+        # builds a kernel that can be profiled (no profile needed yet).
+        local _afdo="$(_xcyos_afdo_arg)"
+        if [ -n "${_afdo}" ] || [ -f ${_BASE_FILES}/autofdo/collect ]; then
+                ./scripts/config --enable AUTOFDO_CLANG
+                msg_normal "AutoFDO: ${_afdo:-a build to profile, no profile yet}\n"
+        fi
+
+        # Always stamp our revision into CONFIG_LOCALVERSION (Void pattern)
+        sed -i -e "s|^\(CONFIG_LOCALVERSION=\).*|\1\"-xcyos${_flavor:+-${_flavor}}_${revision}\"|" .config
+
+        _xcyos_make ARCH=$arch ${makejobs} $(_xcyos_afdo_arg) olddefconfig
+
+        # XCYOS: hard assertions -- a silently-dropped symbol is a build failure,
+        # not a surprise at runtime. Extend this list when you extend the fragment.
+        # SCHED_CLASS_EXT and DEBUG_INFO_BTF are asserted since 2026-12-10: the
+        # old no-debug policy dropped both without a word (xcyos-tweaks.cfg
+        # section 9).
+        for sym in SCHED_BORE LTO_CLANG_THIN NO_HZ_IDLE HZ_1000 PREEMPT LRU_GEN \
+                ZRAM_BACKEND_ZSTD TCP_CONG_BBR NTSYNC AMD_3D_VCACHE IKCONFIG_PROC \
+                DEBUG_INFO_BTF SCHED_CLASS_EXT CGROUP_DMEM RCU_LAZY; do
+                grep -q "^CONFIG_${sym}=y" .config \
+                        || msg_error "CONFIG_${sym} missing after olddefconfig - patch layer drift?\n"
+        done
+        # Portable flavor must never leak native/-march=native codegen. (An
+        # `if`, not `grep && msg_error`: as the function's last command the
+        # && list returned grep's 1 in the good case and failed the build.)
+        if [ -z "${_flavor}" ] && grep -q "^CONFIG_X86_NATIVE_CPU=y" .config; then
+                msg_error "X86_NATIVE_CPU set on the portable flavor - shipping native codegen!\n"
+        fi
+}
+
+do_build() {
+        local arch=x86_64
+        local _args="bzImage modules"
+        export LDFLAGS=
+        _xcyos_make ARCH=$arch $(_xcyos_afdo_arg) ${makejobs} prepare
+        _xcyos_make ARCH=$arch $(_xcyos_afdo_arg) ${makejobs} ${_args}
+}
+
+do_install() {
+        local arch=x86 subarch=x86_64 _args hdrdest
+
+        # Run depmod after compressing modules - makes depmod.sh a noop
+        sed -i '2iexit 0' scripts/depmod.sh
+        vmkdir usr/lib
+        ln -sf usr/lib/ ${DESTDIR}
+
+        # Install kernel, firmware and modules
+        _xcyos_make ${makejobs} ARCH=${subarch} \
+                INSTALL_MOD_PATH=${DESTDIR} modules_install
+        hdrdest=${DESTDIR}/usr/src/kernel-headers-${_kernver}
+        vinstall .config 644 boot config-${_kernver}
+        vinstall System.map 644 boot System.map-${_kernver}
+        vinstall arch/x86/boot/bzImage 644 boot vmlinuz-${_kernver}
+
+        # Switch to /usr.
+        vmkdir usr
+        cd ${DESTDIR}/usr/lib/modules/${_kernver}
+        rm -f source build
+        ln -sf ../../../src/kernel-headers-${_kernver} build
+        cd ${wrksrc}
+
+        # Install required headers to build external modules (Void, unchanged)
+        install -Dm644 Makefile ${hdrdest}/Makefile
+        install -Dm644 Kbuild ${hdrdest}/Kbuild
+        install -Dm644 kernel/Makefile ${hdrdest}/kernel/Makefile
+        install -Dm644 .config ${hdrdest}/.config
+        for file in $(find . -name Kconfig\*); do
+                mkdir -p ${hdrdest}/$(dirname $file)
+                install -Dm644 $file ${hdrdest}/${file}
+        done
+        for file in $(find arch/${subarch} scripts -name module.lds -o -name Kbuild.platforms -o -name Platform); do
+                mkdir -p ${hdrdest}/$(dirname $file)
+                install -Dm644 $file ${hdrdest}/${file}
+        done
+        mkdir -p ${hdrdest}/include
+        # Remove firmware stuff provided by the "linux-firmware" pkg.
+        rm -rf ${DESTDIR}/usr/lib/firmware
+        for i in acpi asm-generic clocksource config crypto drm generated linux vdso \
+         math-emu media net pcmcia scsi sound trace uapi video xen dt-bindings hyperv keys; do
+                if [ -d include/$i ]; then
+                        cp -a include/$i ${hdrdest}/include
+                fi
+        done
+        cd ${wrksrc}
+        mkdir -p ${hdrdest}/arch/${arch}
+        cp -a arch/${arch}/include ${hdrdest}/arch/${arch}
+        # needed for mv-debug
+        cp scripts/sign-file "${XBPS_WRAPPERDIR}"
+        # Copy files necessary for later builds, like nvidia and vmware
+        cp Module.symvers ${hdrdest}
+        cp -a scripts ${hdrdest}
+        mkdir -p ${hdrdest}/security/selinux
+        cp -a security/selinux/include ${hdrdest}/security/selinux
+        mkdir -p ${hdrdest}/tools/include
+        cp -a tools/include/tools ${hdrdest}/tools/include
+        cp -a kernel/time/timeconst.bc "${hdrdest}/kernel/time"
+        cp -a kernel/bounds.c "${hdrdest}/kernel"
+        mkdir -p "${hdrdest}/arch/x86/entry/syscalls"
+        cp -a arch/x86/entry/syscalls/syscall_32.tbl "${hdrdest}/arch/x86/entry/syscalls"
+        mkdir -p ${hdrdest}/arch/${arch}/kernel
+        cp arch/${arch}/Makefile ${hdrdest}/arch/${arch}
+        mkdir -p ${hdrdest}/arch/x86/kernel
+        cp arch/x86/kernel/asm-offsets.s ${hdrdest}/arch/x86/kernel
+        # Add headers for lirc package
+        for i in bt8xx cx88 saa7134; do
+                mkdir -p ${hdrdest}/drivers/media/pci/${i}
+                cp -a drivers/media/pci/${i}/*.h ${hdrdest}/drivers/media/pci/${i}
+        done
+        for i in em28xx pwc; do
+                mkdir -p ${hdrdest}/drivers/media/usb/${i}
+                cp -a drivers/media/usb/${i}/*.h ${hdrdest}/drivers/media/usb/${i}
+        done
+        mkdir -p ${hdrdest}/drivers/media/i2c
+        cp drivers/media/i2c/*.h ${hdrdest}/drivers/media/i2c
+        for i in cx25840; do
+                mkdir -p ${hdrdest}/drivers/media/i2c/${i}
+                cp -a drivers/media/i2c/${i}/*.h ${hdrdest}/drivers/media/i2c/${i}
+        done
+        # Add md headers
+        mkdir -p ${hdrdest}/drivers/md
+        cp drivers/md/*.h ${hdrdest}/drivers/md
+        # Add inotify.h
+        mkdir -p ${hdrdest}/include/linux
+        cp include/linux/inotify.h ${hdrdest}/include/linux
+        # Add wireless headers
+        mkdir -p ${hdrdest}/net/mac80211/
+        cp net/mac80211/*.h ${hdrdest}/net/mac80211
+        # Add objtool binary, needed to build external modules with dkms
+        mkdir -p ${hdrdest}/tools/objtool
+        cp tools/objtool/objtool ${hdrdest}/tools/objtool
+
+        # Extract debugging symbols and compress modules (Void, unchanged - uses
+        # files/mv-debug which xcy bootstrap copies from the upstream kernel pkg)
+        msg_normal "$pkgver: extracting debug info and compressing modules, please wait...\n"
+        install -Dm644 vmlinux ${DESTDIR}/usr/lib/debug/boot/vmlinux-${_kernver}
+        (
+                cd ${DESTDIR}
+                export DESTDIR
+                export SIGN_FILE="${XBPS_WRAPPERDIR}/sign-file sha512 ${wrksrc}/certs/signing_key.pem ${wrksrc}/certs/signing_key.x509"
+                find ./ -name '*.ko' -print0 | \
+                        xargs -0r -n1 -P ${XBPS_MAKEJOBS} ${_BASE_FILES}/mv-debug
+        )
+        # ... and run depmod again.
+        depmod -b ${DESTDIR}/usr -F System.map ${_kernver}
+        rm -f ${DESTDIR}/lib
+}
+
+xcyos-kernel-v3-headers_package() {
+        preserve=yes
+        nostrip=yes
+        noshlibprovides=yes
+        short_desc+=" - source headers for 3rd party modules"
+        # the kernel is built with clang and lld: a module built against
+        # these headers (DKMS: nvidia, zfs) needs the same toolchain
+        depends="clang lld llvm"
+        pkg_install() {
+                vmove usr/src
+                vmove usr/lib/modules/${_kernver}/build
+        }
+}
+
+xcyos-kernel-v3-dbg_package() {
+        preserve=yes
+        nostrip=yes
+        noverifyrdeps=yes
+        noshlibprovides=yes
+        repository=debug
+        short_desc+=" - debugging symbols"
+        pkg_install() {
+                vmove usr/lib/debug
+                vmove "boot/System.map-${_kernver}"
+        }
+}

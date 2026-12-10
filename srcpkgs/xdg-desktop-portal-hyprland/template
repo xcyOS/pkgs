@@ -1,0 +1,25 @@
+# Template file for 'xdg-desktop-portal-hyprland'
+# =============================================================================
+# xdg-desktop-portal backend for Hyprland
+# meson + C++23. Deps verified from meson.build/subdirs: hyprutils,
+# hyprlang, gbm(mesa), libdrm, libpipewire-0.3, sdbus-c++, threads,
+# wayland-client, uuid; share/file pickers need hyprtoolkit.
+# The systemd unit install is a meson FEATURE -- disabled for runit.
+# -Dtests=false skips GTest.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 1.5.0, sha256 verified against the release tarball).
+pkgname=xdg-desktop-portal-hyprland
+version=1.5.0
+revision=1
+build_style=meson
+configure_args="-Dsystemd=disabled -Dtests=false"
+hostmakedepends="meson pkg-config hyprwayland-scanner"
+makedepends="hyprland-protocols hyprutils-devel hyprlang-devel libglvnd-devel libgbm-devel libdrm-devel pipewire-devel sdbus-c++-devel wayland-devel libuuid-devel hyprtoolkit-devel aquamarine-devel hyprgraphics-devel"
+# no depends on hyprland: hyprland depends on the portal, and the pair
+# formed a cycle xbps-src refuses (first Void build)
+short_desc="xdg-desktop-portal backend for Hyprland"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/xdg-desktop-portal-hyprland"
+distfiles="https://github.com/hyprwm/xdg-desktop-portal-hyprland/archive/refs/tags/v${version}.tar.gz"
+checksum=8f9eddad706b0bbca2dc24f9894e07969ec5aed163249d6eac3932cfaf38e6a9

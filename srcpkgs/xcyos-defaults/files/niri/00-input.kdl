@@ -1,0 +1,30 @@
+// 00-input.kdl -- input defaults (SYSTEM TIER, shipped by xcyos-defaults)
+//
+// v7, ADR-044/045: the three-tier ownership model applies to niri's KDL
+// config exactly as it does to Hyprland's Lua tiers (ADR-034/035): these
+// system fragments are INCLUDED first by the user's config.kdl; user
+// values set after the includes win (niri 26.04 config includes + live
+// reload). Users override by setting the same keys in their own config.
+
+input {
+    keyboard {
+        xkb {
+            // no layout here: niri then takes XKB_DEFAULT_LAYOUT and
+            // XKB_DEFAULT_VARIANT, which the session sets from
+            // /etc/xcyos/keyboard.conf (the installer's pick) and
+            // ~/.config/xcyos/keyboard.conf
+            options "ctrl:nocaps"  // caps is another ctrl -- same default as the Hyprland tier
+        }
+    }
+    touchpad {
+        // flags are bare nodes in niri (a flag takes no true/false
+        // argument inside a section); off = omitted
+        tap
+        dwt                   // disable-while-typing
+        accel-profile "adaptive"
+    }
+    mouse {
+        accel-profile "adaptive"
+    }
+    focus-follows-mouse max-scroll-amount="0%"  // hover focus, never scrolls the view
+}

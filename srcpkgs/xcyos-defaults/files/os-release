@@ -1,0 +1,8 @@
+NAME="xcyOS"
+ID=xcyos
+ID_LIKE="void"
+VERSION_ID="1.0"
+PRETTY_NAME="xcyOS 1.0"
+ANSI_COLOR="0;34"
+HOME_URL="https://os.xcy.cx"
+BUG_REPORT_URL="https://github.com/xcycx/xcyOS-infra/issues"

@@ -1,0 +1,7 @@
+#%PAM-1.0
+# /etc/pam.d/xcyos-lock -- the xcyOS shell's lock screen (Quickshell
+# PamContext config "xcyos-lock", ADR-X20). The local login's
+# authentication, plus gnome-keyring: unlocking the screen unlocks the
+# keyring again when it was locked (P0-5). `-` skips a missing module.
+auth       include      system-local-login
+-auth      optional     pam_gnome_keyring.so

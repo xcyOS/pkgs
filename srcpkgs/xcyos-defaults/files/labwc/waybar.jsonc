@@ -1,0 +1,44 @@
+// waybar.jsonc -- the labwc desktop's classic bar (SYSTEM TIER, ADR-X24)
+//
+// Started by `xcy shell launch labwc` when the classic frontend is chosen
+// (`xcy shell use classic`); the style is the user's ~/.config/waybar/
+// style.css, which imports xcy-colors.css (the xcy theme engine writes
+// it). labwc's workspaces come through ext-workspace, its windows
+// through wlr-foreign-toplevel.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 6,
+    "modules-left": ["ext/workspaces", "wlr/taskbar"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "network", "battery", "tray"],
+    "ext/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-id": true
+    },
+    "wlr/taskbar": {
+        "format": "{title:.40}",
+        "on-click": "activate",
+        "on-click-middle": "close"
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}"
+    },
+    "pulseaudio": {
+        "format": "{volume}%",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+    "network": {
+        "format-wifi": "{essid}",
+        "format-ethernet": "wired",
+        "format-disconnected": "offline"
+    },
+    "battery": {
+        "format": "{capacity}%"
+    },
+    "tray": {
+        "spacing": 6
+    }
+}

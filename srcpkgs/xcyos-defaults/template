@@ -1,0 +1,352 @@
+# Template file for 'xcyos-defaults'
+pkgname=xcyos-defaults
+version=0.11
+revision=36
+# xcy (>=0.8): the session launcher, kernel hooks and runit services are
+# xcy APPLET SYMLINKS (v6 multi-call binary, ADR-036) -- the binary must
+# be present for the symlinks to resolve. runit-void ships vlogger, the
+# log/run of every xcyos-* service (ADR-X25).
+depends="runit runit-void util-linux kmod xcy>=0.9.0"
+# the i2c group owns /dev/i2c-* (60-xcyos-ddc.rules: monitor brightness)
+system_groups="i2c"
+conf_files="/etc/sv/xcyos-zram/conf /etc/sv/xcyos-firstboot/conf
+ /etc/xcyos/session.conf /etc/xcyos/gate.toml
+ /etc/xcyos/shell.conf /etc/pam.d/xcyos-lock
+ /etc/xdg/xdg-desktop-portal/hyprland-portals.conf
+ /etc/xdg/xdg-desktop-portal/labwc-portals.conf
+ /etc/xdg/xdg-desktop-portal/mango-portals.conf
+ /etc/nvidia/nvidia-application-profiles-rc.d/50-xcyos-wayland-compositors.json"
+short_desc="xcyOS runtime defaults (identity, sysctl, services, session autostart, desktop tiers, desktop shell, menu, themes)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+
+do_install() {
+        # ---- v6: session launcher + shims are xcy applets (ADR-036) -----
+        # The runit-native Wayland session launcher (replaces uwsm, which
+        # is systemd-only -- pass-2 audit, re-verified passes 3-6) and the
+        # Debian-style update-grub shim are SYMLINKS to the xcy binary
+        # (busybox pattern). The exec semantics were verified at source
+        # level: both are plain argv[0] applets.
+        vmkdir usr/bin
+        ln -sf xcy ${DESTDIR}/usr/bin/xcyos-session
+        # update-grub is linked by INSTALL, not shipped: Void's grub owns
+        # that path, and shipping it failed every install with GRUB
+        vinstall ${FILESDIR}/xbps-d-noextract-grub.conf 644 usr/share/xbps.d 19-xcyos-grub.conf
+        # Distribution identity: real file under /usr/lib; INSTALL points
+        # /etc/os-release at it after the transaction, and the noextract
+        # rule keeps base-files updates from reverting it. Shipping the
+        # symlink in the package conflicted with base-files' own
+        # /etc/os-release and failed the first image build.
+        vinstall ${FILESDIR}/os-release 644 usr/lib xcyos-os-release
+        vinstall ${FILESDIR}/xbps-d-noextract.conf 644 usr/share/xbps.d 15-xcyos-identity.conf
+
+        # Machine-readable OS metadata (aerynOS os-info pattern): one JSON
+        # file tooling can parse without scraping os-release. `xcy info`
+        # renders it; schema versioned so tools can feature-detect.
+        vinstall ${FILESDIR}/os-info.json 644 usr/share/xcyos os-info.json
+
+        # sysctl policy (annotated in the file; swappiness=100 pairs
+        # with the zram service below). Packages own /usr/lib/sysctl.d and
+        # /usr/lib/udev/rules.d; /etc stays the administrator's (a file of
+        # the same name there overrides ours). xbps-src refuses packaged
+        # files in /etc/sysctl.d and /etc/udev/rules.d.
+        vinstall ${FILESDIR}/sysctl-99-xcyos.conf 644 usr/lib/sysctl.d 99-xcyos.conf
+
+        # I/O scheduler policy (ADIOS where present, per-device fallback)
+        vinstall ${FILESDIR}/60-xcyos-iosched.rules 644 usr/lib/udev/rules.d 60-xcyos-iosched.rules
+        # DDC/CI monitor brightness (parity audit): i2c-dev at boot, the
+        # buses to the i2c group
+        vinstall ${FILESDIR}/60-xcyos-ddc.rules 644 usr/lib/udev/rules.d 60-xcyos-ddc.rules
+        vinstall ${FILESDIR}/modules-load-xcyos-i2c.conf 644 usr/lib/modules-load.d xcyos-i2c.conf
+
+        # dracut: zstd initramfs, early KMS drivers
+        vinstall ${FILESDIR}/dracut-xcyos.conf 644 usr/lib/dracut/dracut.conf.d 60-xcyos.conf
+        # ADR-X27: the boot guard's first stage, a dracut module (dracut
+        # installs hooks only through a module's inst_hook; 60-xcyos.conf
+        # adds the module to every initramfs)
+        vinstall ${FILESDIR}/dracut/module-setup.sh 755                 usr/lib/dracut/modules.d/95xcyos-bootcount module-setup.sh
+        vinstall ${FILESDIR}/dracut/xcyos-bootcount.sh 644                 usr/lib/dracut/modules.d/95xcyos-bootcount xcyos-bootcount.sh
+        # K15: the live medium copies itself to RAM only when it fits
+        vinstall ${FILESDIR}/dracut/toram-module-setup.sh 755                 usr/lib/dracut/modules.d/94xcyos-toram module-setup.sh
+        vinstall ${FILESDIR}/dracut/xcyos-toram.sh 644                 usr/lib/dracut/modules.d/94xcyos-toram xcyos-toram.sh
+        # ADR-X27: crash capture. Cores go to `xcy crash collect` (setuid
+        # programs never dump), the efi-pstore backend is loaded so kernel
+        # oops/panic records survive the reboot (collected by the boot
+        # guard service), and a crash may write a core unless the program
+        # or the user set `ulimit -c 0`.
+        vinstall ${FILESDIR}/sysctl-50-xcyos-coredump.conf 644 usr/lib/sysctl.d 50-xcyos-coredump.conf
+        vinstall ${FILESDIR}/modules-load-xcyos-pstore.conf 644 usr/lib/modules-load.d xcyos-pstore.conf
+        vinstall ${FILESDIR}/limits-xcyos-core.conf 644 etc/security/limits.d 20-xcyos-core.conf
+        vinstall ${FILESDIR}/modprobe-xcyos-kvm.conf 644 usr/lib/modprobe.d xcyos-kvm.conf
+        vinstall ${FILESDIR}/modprobe-xcyos-bluetooth.conf 644 usr/lib/modprobe.d xcyos-bluetooth.conf
+        vinstall ${FILESDIR}/61-xcyos-input.rules 644 usr/lib/udev/rules.d 61-xcyos-input.rules
+        # loop devices stay out of udiskie and the file managers (ADR-X28)
+        vinstall ${FILESDIR}/61-xcyos-udisks-loop.rules 644 usr/lib/udev/rules.d 61-xcyos-udisks-loop.rules
+        # brightness for the video group (xcy display brightness, the idle
+        # daemon's dim step): elogind's seat ACL covers only some drivers
+        vinstall ${FILESDIR}/90-xcyos-backlight.rules 644 usr/lib/udev/rules.d 90-xcyos-backlight.rules
+        # lid defaults for elogind (`xcy power lid` writes the /etc override)
+        vinstall ${FILESDIR}/elogind/10-xcyos.conf 644 usr/lib/elogind/logind.conf.d 10-xcyos.conf
+        # org.freedesktop.timedate1 on runit (`xcy timedated`, D-Bus
+        # activated): the desktops' date and time settings work; polkit
+        # decides every change (actions below, gate.toml may override)
+        vinstall ${FILESDIR}/dbus/org.freedesktop.timedate1.service 644 usr/share/dbus-1/system-services
+        vinstall ${FILESDIR}/dbus/org.freedesktop.timedate1.conf 644 usr/share/dbus-1/system.d
+        vinstall ${FILESDIR}/polkit-actions/org.freedesktop.timedate1.policy 644 usr/share/polkit-1/actions
+
+        # GPU drivers (xcy gpu): the boot-time nouveau/nvidia decision runs
+        # as a runit core-service before udev; it writes
+        # /run/modprobe.d/nvidia.conf (modeset/fbdev, suspend, blacklist)
+        vinstall ${FILESDIR}/core-services/01-xcyos-gpu.sh 644 etc/runit/core-services
+        vinstall ${FILESDIR}/core-services/06-xcyos-rshared.sh 644 etc/runit/core-services
+        # the firewall before the network: stage 1, not the nftables
+        # service that starts beside NetworkManager
+        vinstall ${FILESDIR}/core-services/07-xcyos-firewall.sh 644 etc/runit/core-services
+        vinstall ${FILESDIR}/limits-xcyos-esync.conf 644 etc/security/limits.d 10-xcyos-esync.conf
+        # niri/Hyprland on NVIDIA: stop the driver's free-buffer pool from
+        # holding ~1 GiB of VRAM (niri wiki, NVIDIA egl-wayland #126)
+        vinstall ${FILESDIR}/nvidia-wayland-compositors.json 644 \
+                etc/nvidia/nvidia-application-profiles-rc.d 50-xcyos-wayland-compositors.json
+        # our kernel replaces Void's: ignore linux and linux-headers
+        vinstall ${FILESDIR}/xbps-kernel-ignore.conf 644 usr/share/xbps.d 10-xcyos-kernel.conf
+
+        # DKMS must build modules with clang against our ThinLTO kernel
+        vinstall ${FILESDIR}/dkms-clang.conf 644 etc/dkms/framework.conf.d clang.conf
+
+        # ---- v6: zram + firstboot as xcy applet services (ADR-036) ------
+        # runit 2.2.0 runsv does execve("./run") after chdir into the
+        # service dir (verified at source level, pass 6), so a run script
+        # may be a symlink to a binary. The service logic lives in the
+        # xcy zram/firstboot applets (native Rust); only the conf files
+        # ship here. zram stays the v3 oneshot idiom: do the work, then
+        # stay up (zram-generator is systemd-only and NOT usable on Void).
+        vinstall ${FILESDIR}/sv/xcyos-zram/conf 644 etc/sv/xcyos-zram conf
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-zram/run
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-zram/finish
+        # firstboot (v6, ADR-039): hardware inventory once, then stay up
+        vinstall ${FILESDIR}/sv/xcyos-firstboot/conf 644 etc/sv/xcyos-firstboot conf
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-firstboot/run
+        # boot guard (ADR-X05): counts unconfirmed boots, falls back to
+        # the pre-update snapshot; the logic is the xcy boot-guard applet
+        vmkdir etc/sv/xcyos-boot-guard
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-boot-guard/run
+        # parity audit (docs/PARITY.md): brightness + keyboard LEDs across
+        # reboots, daily snapper cleanup, a console when greetd crash-loops
+        vmkdir etc/sv/xcyos-backlight
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-backlight/run
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-backlight/finish
+        vmkdir etc/sv/xcyos-snapper-cleanup
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-snapper-cleanup/run
+        vmkdir etc/sv/xcyos-greeter-guard
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-greeter-guard/run
+        # AppArmor per profile (G05): after Void's loader forces complain
+        # on every profile, reload bwrap/flatpak/podman/runc as written and
+        # the modes `xcy apparmor profile` saved; `xcy apparmor on` enables it
+        vmkdir etc/sv/xcyos-apparmor
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-apparmor/run
+        # the CPU layer over power-profiles-daemon (`xcy power cpu`): re-applied
+        # after every ppd switch, from ppd's D-Bus signal (no polling)
+        vmkdir etc/sv/xcyos-power
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-power/run
+        # xcyos-gate (ADR-X15 phase 2): `xcy gate serve` as polkitd, in
+        # place of polkitd; off by default, and enabling it means disabling
+        # polkitd (xcy svc knows they conflict). If it stops, polkit's bus
+        # activation file starts polkitd, which reads the same policy
+        # compiled to 49-xcy-gate.rules.
+        vmkdir etc/sv/xcyos-gate
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-gate/run
+        # storage upkeep (ADR-X25): weekly fstrim, monthly btrfs scrub on AC
+        vmkdir etc/sv/xcyos-maint
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-maint/run
+        # ADR-X28 (after d77void's acpi-gpe-guard, MIT): an ACPI GPE that
+        # fires >100/s for 10 s is masked, logged and shown by xcy doctor
+        vmkdir etc/sv/xcyos-gpe-guard
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/xcyos-gpe-guard/run
+
+        # ---- every xcyOS service logs (ADR-X25) ----------------------------
+        # Void's convention (xbps-src vsv): log/run is a link to vlogger,
+        # which sends the service's output to syslog tagged with its name;
+        # socklog keeps it, svlogd caps it (1 MB x 10 files per class).
+        # `xcy svc log NAME` and `xcy logs --unit NAME` read it.
+        for sv in xcyos-zram xcyos-firstboot xcyos-boot-guard xcyos-backlight xcyos-snapper-cleanup xcyos-greeter-guard xcyos-apparmor xcyos-power xcyos-gate xcyos-maint xcyos-gpe-guard; do
+                vmkdir etc/sv/$sv/log
+                ln -sf /usr/bin/vlogger ${DESTDIR}/etc/sv/$sv/log/run
+        done
+
+        # Boot-health history (v4, ADR-024; v6 applet): the kernel-hooks
+        # trigger execs every executable in /etc/kernel.d/<target>/
+        # DIRECTLY (verified from xbps-triggers source, pass 6), so the
+        # hooks are symlinks to xcy; the applet appends the event line to
+        # /var/log/xcyos/doctor.log and never fails the transaction.
+        vmkdir etc/kernel.d/post-install
+        vmkdir etc/kernel.d/post-remove
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/kernel.d/post-install/50-xcyos-health
+        ln -sf /usr/bin/xcy ${DESTDIR}/etc/kernel.d/post-remove/50-xcyos-health
+
+        # Reference boot parameters (documentation copy; applied by hand or by
+        # the installer)
+        vinstall ${FILESDIR}/grub-cmdline.example 644 usr/share/doc/xcyos-defaults grub-cmdline.example
+        vinstall ${FILESDIR}/dkms-clang.conf 644 usr/share/doc/xcyos-defaults dkms-clang.conf.example
+        vinstall ${FILESDIR}/os-info.json 644 usr/share/doc/xcyos-defaults os-info.json.example
+
+        # ---- v6: the desktop-defaults layer in Lua (ADR-035) -------------
+        # Hyprland 0.57 dropped hyprlang ("no longer supported" -- official
+        # announcement 2026-10-28), so the three-tier system fragments are
+        # Lua now: /usr/share/xcyos/defaults/hypr/*.lua, required first by
+        # the user's hyprland.lua (absolute-path require, verified from the
+        # official wiki: each require is a separate protected scope).
+        for f in ${FILESDIR}/hypr/*.lua; do
+                vinstall "$f" 644 usr/share/xcyos/defaults/hypr
+        done
+
+        # ---- v7: the NIRI tier (ADR-044/045) --------------------------------
+        # The Rust desktop gets the same three-tier treatment in KDL:
+        # /usr/share/xcyos/defaults/niri/*.kdl, included first by the
+        # user's config.kdl (niri 26.04 added config includes -- verified
+        # pass 7 from the 26.04 release coverage). The portal pair for
+        # screencast (xdp-gnome-screencast) is chosen by niri-portals.conf.
+        for f in ${FILESDIR}/niri/*.kdl; do
+                vinstall "$f" 644 usr/share/xcyos/defaults/niri
+        done
+        vinstall ${FILESDIR}/niri-portals.conf 644 usr/share/xdg-desktop-portal niri-portals.conf
+        # portals of the other desktops (P1-2), in /etc/xdg: read before the
+        # desktop package's own file in /usr/share, and no file conflict
+        # with it (mango ships mango-portals.conf there since 0.19.10;
+        # our copy in the same place failed every install with mango)
+        vinstall ${FILESDIR}/mango-portals.conf 644 etc/xdg/xdg-desktop-portal mango-portals.conf
+        vinstall ${FILESDIR}/hyprland-portals.conf 644 etc/xdg/xdg-desktop-portal hyprland-portals.conf
+
+        # ---- the MANGO tier (ADR-X17) ----------------------------------------
+        # mango's conf format gets the same three tiers: system fragments in
+        # /usr/share/xcyos/defaults/mango/*.conf, sourced first by the user's
+        # config.conf; the mango flavor's Waybar config lives beside them.
+        for f in ${FILESDIR}/mango/*.conf; do
+                vinstall "$f" 644 usr/share/xcyos/defaults/mango
+        done
+        vinstall ${FILESDIR}/mango/waybar.jsonc 644 usr/share/xcyos/defaults/mango waybar.jsonc
+
+        # ---- the LABWC tier (ADR-X24) ----------------------------------------
+        # labwc has no include: its system tier is the XDG system config
+        # dir. The files live beside the other desktops' tiers in
+        # /usr/share/xcyos/defaults/labwc; /etc/xdg/labwc/* are symlinks to
+        # them (replace one with a file to change it for every user), and
+        # xcyos-session starts labwc with --merge-config, so a user's
+        # ~/.config/labwc is read after them. The theme is the rendered
+        # `xcyos` labwc theme in ~/.local/share/themes (xcy theme set).
+        for f in rc.xml menu.xml autostart environment waybar.jsonc; do
+                vinstall ${FILESDIR}/labwc/$f 644 usr/share/xcyos/defaults/labwc $f
+        done
+        vmkdir etc/xdg/labwc
+        for f in rc.xml menu.xml autostart environment; do
+                ln -sf /usr/share/xcyos/defaults/labwc/$f ${DESTDIR}/etc/xdg/labwc/$f
+        done
+        # its portals (wlr screencast, the keyring), read before the
+        # labwc package's own file in /usr/share
+        vinstall ${FILESDIR}/labwc-portals.conf 644 etc/xdg/xdg-desktop-portal labwc-portals.conf
+        # the labwc package's bare session entry stays out of the greeters
+        vinstall ${FILESDIR}/xbps-d-noextract-labwc.conf 644 usr/share/xbps.d 18-xcyos-labwc.conf
+
+        # ---- v7: the session selection plane (ADR-046) ----------------------
+        # Both compositors get wayland-sessions entries (greetd/DM list
+        # them); the system default is /etc/xcyos/session.conf, seeded
+        # "auto" here and set by `xcy session set` / the ISO flavor.
+        vinstall ${FILESDIR}/xcyos-session.desktop 644 usr/share/wayland-sessions xcyos.desktop
+        vinstall ${FILESDIR}/xcyos-hyprland.desktop 644 usr/share/wayland-sessions xcyos-hyprland.desktop
+        vinstall ${FILESDIR}/xcyos-niri.desktop 644 usr/share/wayland-sessions xcyos-niri.desktop
+        vinstall ${FILESDIR}/xcyos-mango.desktop 644 usr/share/wayland-sessions xcyos-mango.desktop
+        vinstall ${FILESDIR}/xcyos-labwc.desktop 644 usr/share/wayland-sessions xcyos-labwc.desktop
+        vinstall ${FILESDIR}/session.conf 644 etc/xcyos session.conf
+
+        # ---- the authorization policy (xcy gate, ADR-X15) -------------------
+        # One declarative file says who may do what; `xcy gate apply`
+        # compiles it into ONE polkit rules file whose only code is a fixed
+        # matcher over the policy as data. The compiled default ships under
+        # /usr/share; an applied copy in /etc overrides it by name. selftest
+        # pins the shipped rules to `xcy gate compile` of the shipped policy.
+        vinstall ${FILESDIR}/gate.toml 644 etc/xcyos gate.toml
+        vinstall ${FILESDIR}/polkit/49-xcy-gate.rules 644 usr/share/polkit-1/rules.d 49-xcy-gate.rules
+
+        # ---- the desktop shell (ADR-X20) -----------------------------------
+        # The Quickshell frontend: /usr/share/xcyos/shell, started by every
+        # desktop as `xcy shell launch` (= qs -n -p /usr/share/xcyos/shell).
+        # QML only; every value it shows comes from `xcy shell` (docs/
+        # SHELL-PROTOCOL.md). The system's frontend choice is shell.conf;
+        # the lock screen's PAM stack is xcyos-lock. dunst's D-Bus
+        # activation file is not extracted: the shell owns the
+        # notification name (16-xcyos-shell.conf).
+        vinstall ${FILESDIR}/shell/shell.qml 644 usr/share/xcyos/shell
+        for d in bar launcher lock notifications osd panels services settings widgets; do
+                for f in ${FILESDIR}/shell/$d/*.qml ${FILESDIR}/shell/$d/*.js; do
+                        [ -f "$f" ] || continue
+                        vinstall "$f" 644 usr/share/xcyos/shell/$d
+                done
+        done
+        vinstall ${FILESDIR}/shell.conf 644 etc/xcyos shell.conf
+        vinstall ${FILESDIR}/xcyos-settings.desktop 644 usr/share/applications
+        # the terminal as a desktop entry (`xcy term`) and the
+        # xdg-terminal-exec entry point launchers use for Terminal=true
+        # apps (an xcy applet; Void has no xdg-terminal-exec package);
+        # xdg-terminals.list makes xcyos-terminal the preferred entry
+        vinstall ${FILESDIR}/xcyos-terminal.desktop 644 usr/share/applications
+        vinstall ${FILESDIR}/xdg-terminals.list 644 usr/share/xdg-terminal-exec
+        ln -sf xcy ${DESTDIR}/usr/bin/xdg-terminal-exec
+        # the default apps' MIME map at the distribution layer (every
+        # role's default, ADR-X21); the installer and `xcy apps set` as
+        # root write /etc/xdg/mimeapps.list over it from the system choices
+        vinstall ${FILESDIR}/mimeapps.list 644 usr/share/applications
+        vinstall ${FILESDIR}/pam-xcyos-lock 644 etc/pam.d xcyos-lock
+        # the keyring at login (P0-5): /etc/pam.d/login becomes a symlink
+        # to this stack (INSTALL), Void's copy stays out (noextract)
+        vinstall ${FILESDIR}/pam-login 644 usr/share/xcyos/pam.d login
+        vinstall ${FILESDIR}/xbps-d-noextract-pam.conf 644 usr/share/xbps.d 17-xcyos-pam.conf
+        vinstall ${FILESDIR}/xbps-d-noextract-shell.conf 644 usr/share/xbps.d 16-xcyos-shell.conf
+
+        # Offline documentation (`xcy help TOPIC`): the repository's
+        # docs/*.md, copied into files/doc/ when the overlay is staged
+        # (xcy-ops stage_docs), installed under /usr/share/doc/xcyos.
+        for f in ${FILESDIR}/doc/*.md; do
+                [ -f "$f" ] || continue
+                vinstall "$f" 644 usr/share/doc/xcyos
+        done
+
+        # Menu-as-data (v5): the xcy menu tree with batched guards
+        # (omarchy menu.jsonc pattern; xcy menu dmenu | fuzzel --dmenu).
+        vinstall ${FILESDIR}/menu.json 644 usr/share/xcyos menu.json
+
+        # Theme engine assets (v5): curated palettes (no wallpaper color
+        # extraction -- ADR-031) + render templates for every tinted app
+        # (v6 adds hypr-colors.lua.tpl; the engine wires it into
+        # ~/.config/hypr/xcy-theme.lua, loaded via pcall(require).
+        # v7 adds the niri KDL fragment and the ironbar CSS -- one palette
+        # themes BOTH flavors).
+        # ADR-X27: high-contrast, high-contrast-light, large-text (xcy a11y)
+        for t in cobalt-night titanium-dawn high-contrast high-contrast-light large-text; do
+                vinstall ${FILESDIR}/themes/$t/colors.toml 644 usr/share/xcyos/themes/$t colors.toml
+        done
+        for f in ${FILESDIR}/themes/templates/*.tpl; do
+                vinstall "$f" 644 usr/share/xcyos/themes/templates
+        done
+        # ADR-X22: the system surfaces (`xcy theme set --system`): Limine,
+        # tuigreet, Plymouth
+        for f in ${FILESDIR}/themes/templates/system/*.tpl; do
+                vinstall "$f" 644 usr/share/xcyos/themes/templates/system
+        done
+
+        # Per-user epoch migrations (v6, ADR-038): a COMPILED Rust registry
+        # inside xcy (no scripts ship); applied at login by the profile.d
+        # shim with markers in the user's state dir. The shim is the one
+        # remaining shell file -- /etc/profile.d/*.sh is a POSIX login
+        # contract, not a choice.
+        vinstall ${FILESDIR}/profile.d/xcyos-migrate.sh 644 etc/profile.d xcyos-migrate.sh
+        # Session autostart on tty1 for regular users (live and installed
+        # alike; opt out with ~/.config/xcyos/no-autostart). Runs after the
+        # migrate shim (profile.d order), so a new user's configs exist.
+        vinstall ${FILESDIR}/profile.d/xcyos-session.sh 644 etc/profile.d xcyos-session.sh
+
+        # Theme hooks directory (v5): post-swap hook scripts. Shipped with
+        # documentation only; sites drop their own hooks here.
+        vmkdir usr/share/xcyos/hooks/theme-set.d
+        vinstall ${FILESDIR}/theme-hooks/README.md 644 usr/share/xcyos/hooks/theme-set.d README.md
+        vmkdir usr/share/xcyos/hooks/post-update.d
+}

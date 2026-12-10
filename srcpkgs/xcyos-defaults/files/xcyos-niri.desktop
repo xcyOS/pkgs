@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS (niri)
+Comment=The xcyOS Rust desktop — niri (scrollable tiling, Rust-native) via the native session wrapper
+Exec=xcyos-session niri
+Type=Application
+DesktopNames=niri

@@ -1,0 +1,37 @@
+xcyOS-pkgs
+Copyright (c) 2026, the xcyOS Project
+
+What is in this repository, and under which terms
+--------------------------------------------------
+
+* srcpkgs/, common/   xbps-src templates and their files, written for
+                      xcyOS: BSD-2-Clause (LICENSE), as Void's own are.
+                      Each template fetches its software at build time;
+                      that software keeps its own licence, named in the
+                      template's `license=` line.
+
+Files of others in this tree
+----------------------------
+
+* srcpkgs/xcyos-kernel/files/patches/0001-bore-cachy.patch and
+  dkms-clang.patch: from CachyOS/kernel-patches. Patches to the Linux
+  kernel: GPL-2.0-only.
+* srcpkgs/xcyos-kernel/files/patches/x-omarchy-*.patch: from
+  omacom/omarchy-pkgs (pkgbuilds/linux-omarchy), at the commit named in
+  files/patchsets.list. Patches to the Linux kernel: GPL-2.0-only.
+* srcpkgs/xcyos-kernel/files/x86_64-dotconfig and mv-debug: from
+  void-linux/void-packages (srcpkgs/linux7.3/files). BSD-2-Clause, the
+  Void Linux team; the configuration describes a GPL-2.0-only kernel.
+
+Templates adapted from others
+-----------------------------
+
+* dms: from the Void template its upstream ships (MIT, Avenge Media LLC).
+* noctalia: from a pull request to void-linux/void-packages
+  (BSD-2-Clause).
+
+Not in this repository
+----------------------
+
+The `xcy` toolchain. Its package is distributed as a binary under its own
+terms; the template here names them.

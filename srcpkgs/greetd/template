@@ -1,0 +1,49 @@
+# Template file for 'greetd'
+# =============================================================================
+# v7, ADR-046: the Rust login manager. greetd is minimal, agnostic and
+# stays in the foreground logging to stderr -- exactly what a runit
+# service wants. The service run script is a xcy applet symlink
+# (/etc/sv/greetd/run -> /usr/bin/xcy, dispatching to the GreetdRun
+# applet which execs greetd with /etc/greetd/config.toml).
+#
+# The config ships in xcyos-greetd (our tuigreet session selection);
+# this template is the daemon itself. It shadows Void's greetd of the same
+# version only so that xcyos-greetd can own /etc/greetd/config.toml and
+# /etc/sv/greetd (Void's package ships both). The build follows Void's
+# template: greetd is a cargo workspace (no `cargo install` of the root),
+# and the PAM service file is the one Void ships (without it PAM falls
+# back to "other" and every login is refused; found on the first Void
+# build).
+pkgname=greetd
+version=0.10.3
+revision=2
+build_style=cargo
+hostmakedepends="pkg-config scdoc"
+makedepends="pam-devel"
+depends="pam"
+short_desc="Minimal and flexible login manager for Wayland (Rust)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="GPL-3.0-or-later"
+homepage="https://git.sr.ht/~kennylevinsen/greetd"
+distfiles="https://github.com/kennylevinsen/greetd/archive/refs/tags/${version}.tar.gz"
+checksum=ee5cb70e0add4ca9c9fe57e47581ab0002d44c07743fb5492469f3b570db640b
+# ^ verified 2026-11-29 against the GitHub mirror tarball (sr.ht was 502)
+# NOTE: /etc/greetd/config.toml is OWNED by xcyos-greetd (our tuigreet
+# configuration); this template ships only the upstream example, so the
+# two packages never conflict on a path.
+post_patch() {
+	vsed -i -e 's,pkg-config,/usr/bin/&,' man/Makefile
+}
+
+pre_build() {
+	make -C man
+}
+
+do_install() {
+	vbin "target/${RUST_TARGET}/release/agreety"
+	vbin "target/${RUST_TARGET}/release/fakegreet"
+	vbin "target/${RUST_TARGET}/release/greetd"
+	make -C man install PREFIX=/usr DESTDIR="$DESTDIR"
+	vinstall ${FILESDIR}/greetd.pam 644 etc/pam.d/ greetd
+	vinstall config.toml 644 usr/share/doc/greetd config.toml.example
+}

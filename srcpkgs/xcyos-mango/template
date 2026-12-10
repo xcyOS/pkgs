@@ -1,0 +1,24 @@
+# Template file for 'xcyos-mango'
+# =============================================================================
+# ADR-X17: the mango desktop flavor meta-package. A flavor is a package set,
+# not a fork (ADR-055): this pulls the mango session and its companions;
+# xcyos-defaults carries the system config tier (/usr/share/xcyos/defaults/
+# mango/*.conf); the ISO builds with `xcy iso build --flavor mango`.
+pkgname=xcyos-mango
+version=0.9
+revision=3
+metapackage=yes
+# qt6ct, adwaita-icon-theme (the cursor), gsettings-desktop-schemas and
+# dconf: the toolkit glue of `xcy theme set` (ADR-X22)
+depends="mango Waybar hyprlock swayidle swaybg fuzzel foot dunst grim slurp
+ wl-clipboard cliphist wlsunset xdg-desktop-portal xdg-desktop-portal-gtk
+ xdg-desktop-portal-wlr polkit-gnome brightnessctl playerctl quickshell
+ qt6-declarative qt6-wayland qt6-svg
+ qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
+ xcyos-defaults>=0.11_27 xcy>=0.9.0"
+short_desc="xcyOS mango desktop flavor (MangoWC + Waybar session stack)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+# The audio stack (pipewire, wireplumber, alsa-pipewire) is listed in the
+# flavor manifest (xcyos-mklive/packages.mango.txt), not in this metapackage.

@@ -1,0 +1,41 @@
+# Template file for 'caelestia-shell'
+# =============================================================================
+# Caelestia's desktop shell (ADR-X29): Quickshell QML plus a C++ QML plugin
+# (Caelestia.*: audio visualiser over libcava, beat detection over aubio,
+# the calculator over libqalculate, sensors over libsensors). Hyprland
+# only: it imports Quickshell.Hyprland throughout (services/Hypr.qml) and
+# speaks Hyprland's Lua config (Hyprland.usingLua, in quickshell 0.3.2).
+# xcyOS starts it as `qs -c caelestia -n` under `xcy shell launch`.
+#
+# Upstream asks for quickshell-git; Void's quickshell 0.3.2 (2026-10-08)
+# is newer than this release (2026-09-18) and has the Hyprland API it
+# uses. The release asset carries REVISION (the tag commit), so CMake
+# needs no git.
+pkgname=caelestia-shell
+version=2.5.0
+revision=1
+build_style=cmake
+wrksrc="caelestia-shell-v${version}"
+configure_args="-DVERSION=${version}
+ -DGIT_REVISION=d999d4878ee4cec134168e60d913714566a8cfa6
+ -DDISTRIBUTOR=xcyOS
+ -DINSTALL_QSCONFDIR=/etc/xdg/quickshell/caelestia"
+hostmakedepends="pkg-config qt6-base qt6-declarative-devel qt6-shadertools"
+makedepends="qt6-base-devel qt6-declarative-devel qt6-shadertools-devel
+ libqalculate-devel pipewire-devel aubio-devel libcava-devel fftw-devel
+ libsensors-devel"
+# the cli (`caelestia shell`, schemes, clipboard), the M3Shapes QML module,
+# its icon and clock fonts, and the tools its widgets call
+depends="quickshell caelestia-cli qt6-m3shapes qt6-imageformats
+ font-material-symbols-ttf font-rubik-ttf ddcutil brightnessctl
+ power-profiles-daemon NetworkManager swappy fish-shell"
+short_desc="Caelestia: animated Quickshell desktop shell for Hyprland"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="GPL-3.0-only"
+homepage="https://github.com/caelestia-dots/shell"
+changelog="https://github.com/caelestia-dots/shell/releases/tag/v${version}"
+distfiles="https://github.com/caelestia-dots/shell/releases/download/v${version}/caelestia-shell-v${version}.tar.gz"
+checksum=6bef9feff9f9c6afeb6fdf0b9bb1cfc3cfd7dff4c2a020e8079d6720975f3b6a
+# ^ verified 2026-12-08 against the v2.5.0 release asset (tag commit
+#   d999d4878ee4cec134168e60d913714566a8cfa6, released 2026-09-18; the
+#   GIT_REVISION above is the REVISION file of this tarball)

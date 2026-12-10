@@ -1,0 +1,23 @@
+{
+  "name": "xcyOS {{ __theme }}",
+  "primary": "{{ accent }}",
+  "primaryText": "{{ background }}",
+  "primaryContainer": "{{ mix accent background 70% }}",
+  "secondary": "{{ mix accent foreground 35% }}",
+  "surface": "{{ background }}",
+  "surfaceText": "{{ foreground }}",
+  "surfaceVariant": "{{ mix background foreground 12% }}",
+  "surfaceVariantText": "{{ muted }}",
+  "surfaceTint": "{{ accent }}",
+  "background": "{{ background }}",
+  "backgroundText": "{{ foreground }}",
+  "outline": "{{ border }}",
+  "surfaceContainerLowest": "{{ mix background foreground 2% }}",
+  "surfaceContainerLow": "{{ mix background foreground 5% }}",
+  "surfaceContainer": "{{ mix background foreground 8% }}",
+  "surfaceContainerHigh": "{{ mix background foreground 12% }}",
+  "surfaceContainerHighest": "{{ mix background foreground 16% }}",
+  "error": "{{ error }}",
+  "warning": "{{ warning }}",
+  "info": "{{ accent }}"
+}

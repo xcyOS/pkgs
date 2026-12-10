@@ -1,0 +1,1 @@
+border={{ accent }};title={{ accent }};greet={{ foreground }};text={{ foreground }};prompt={{ accent }};input={{ foreground }};time={{ muted }};action={{ muted }};button={{ accent }};container={{ background }}

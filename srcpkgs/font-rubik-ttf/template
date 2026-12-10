@@ -1,0 +1,33 @@
+# Template file for 'font-rubik-ttf'
+# =============================================================================
+# Rubik, the variable font caelestia-shell's clock and workspaces use
+# (appearanceconfig.hpp; ADR-X29). googlefonts/rubik has no tags; this
+# pins the last commit of main (e337a5f6, 2023-06-13) and fetches the two
+# variable fonts and the OFL from it.
+pkgname=font-rubik-ttf
+version=2.200.20230613
+revision=1
+_commit=e337a5f69a9bea30e58d05bd40184d79cc099628
+_raw="https://raw.githubusercontent.com/googlefonts/rubik/${_commit}"
+create_wrksrc=yes
+depends="font-util"
+short_desc="Rubik sans-serif variable font"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="OFL-1.1"
+homepage="https://github.com/googlefonts/rubik"
+distfiles="${_raw}/fonts/variable/Rubik%5Bwght%5D.ttf>Rubik-${version}.ttf
+ ${_raw}/fonts/variable/Rubik-Italic%5Bwght%5D.ttf>Rubik-Italic-${version}.ttf
+ ${_raw}/OFL.txt>Rubik-OFL-${version}.txt"
+checksum="1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88
+ 08c6c4018a5ada8b517407b46897e46cf6ebb106853fbd3e89addb51d3b59c62
+ 472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb"
+# ^ verified 2026-12-08 against commit e337a5f6
+skip_extraction="Rubik-${version}.ttf Rubik-Italic-${version}.ttf Rubik-OFL-${version}.txt"
+font_dirs="/usr/share/fonts/TTF"
+
+do_install() {
+	local d="${XBPS_SRCDISTDIR}/${pkgname}-${version}"
+	vinstall "${d}/Rubik-${version}.ttf" 644 usr/share/fonts/TTF Rubik.ttf
+	vinstall "${d}/Rubik-Italic-${version}.ttf" 644 usr/share/fonts/TTF Rubik-Italic.ttf
+	vlicense "${d}/Rubik-OFL-${version}.txt" OFL.txt
+}

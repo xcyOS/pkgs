@@ -1,0 +1,21 @@
+# Template file for 'hyprland-protocols'
+# =============================================================================
+# Hyprland-specific Wayland protocol definitions
+# Data-only install (protocols + pkgconfig); no compiler deps.
+# STILL a separate package in 0.57.x (pass-3 verified against
+# Hyprland v0.57.2 CMakeLists: hyprland-protocols>=0.8.0 required).
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.8.0, sha256 verified against the release tarball).
+pkgname=hyprland-protocols
+version=0.8.0
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config"
+makedepends=""
+short_desc="Hyprland-specific Wayland protocols"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprland-protocols"
+distfiles="https://github.com/hyprwm/hyprland-protocols/archive/refs/tags/v${version}.tar.gz"
+checksum=e41ab206d89259fdf2059fdc523c39133e23ed9efa8b0ef0de9aeed61be96e72

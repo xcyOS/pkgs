@@ -1,0 +1,37 @@
+# Template file for 'xcyos-greetd'
+# =============================================================================
+# v8, ADR-046: the OPTIONAL Rust login manager stack (greetd + tuigreet).
+# The default login manager of an installed system that wants one
+# (`xcy install --login greetd`, or later `xbps-install xcyos-greetd` then
+# `xcy svc disable agetty-tty1 && xcy svc enable greetd`); Ly is the opt-in
+# alternative (ADR-X16). The live ISO keeps the v6 model (auto-login TTY ->
+# xcyos-session, ADR-013), so the config carries no autologin.
+pkgname=xcyos-greetd
+version=0.8
+revision=4
+depends="greetd tuigreet xcy>=0.8.0"
+# the unprivileged account greetd runs tuigreet as ([default_session] user)
+system_accounts="_greeter"
+_greeter_homedir="/var/lib/greeter"
+# the greeter's home must exist (tuigreet runs there)
+make_dirs="/var/lib/greeter 0755 _greeter _greeter"
+conf_files="/etc/greetd/config.toml /etc/sv/greetd/conf"
+short_desc="xcyOS greetd login stack (Rust: greetd + tuigreet, runit service)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+
+do_install() {
+	# greetd's run script = the xcy applet symlink (busybox pattern,
+	# ADR-036): runsv chdirs into /etc/sv/greetd and execve("./run")
+	vmkdir etc/sv/greetd
+	ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/greetd/run
+	vinstall ${FILESDIR}/sv/greetd/conf 644 etc/sv/greetd conf
+	vinstall ${FILESDIR}/greetd.conf 644 etc/greetd config.toml
+	# ADR-X30: the optional graphical greeter (`xcy greeter use graphical`),
+	# a small Quickshell config cage runs; `xcy greeter run` falls back to
+	# the tuigreet line of config.toml whenever it cannot start
+	for f in ${FILESDIR}/greeter/*.qml; do
+		vinstall "$f" 644 usr/share/xcyos/greeter
+	done
+}

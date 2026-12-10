@@ -1,0 +1,33 @@
+# Template file for 'hyprpaper'
+# =============================================================================
+# Hyprland's wallpaper utility
+# C++23. Deps verified: hyprlang>=0.6.0, hyprutils>=0.2.4,
+# wayland-client, hyprtoolkit>=0.4.1 (ours), hyprwire (ours);
+# hyprtoolkit.pc publicly requires aquamarine/hyprgraphics/hyprutils
+# so their -devel packages are needed at configure time.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.8.5, sha256 verified against the release tarball).
+pkgname=hyprpaper
+version=0.8.5
+revision=2
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+# hardening beyond Void's defaults (ADR-X27, Odyssey's build profile):
+# FORTIFY 3, zeroed automatic variables, CET branch protection
+CFLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=zero -fcf-protection=full"
+CXXFLAGS="${CFLAGS}"
+hostmakedepends="cmake ninja pkg-config hyprwayland-scanner"
+makedepends="hyprlang-devel hyprutils-devel wayland-devel hyprtoolkit-devel hyprwire-devel aquamarine-devel hyprgraphics-devel"
+short_desc="Hyprland wallpaper utility"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprpaper"
+distfiles="https://github.com/hyprwm/hyprpaper/archive/refs/tags/v${version}.tar.gz"
+checksum=d5868931dc485fd2e798717ce885bc62abd1e00796ff921f31e1903147bff3bf
+
+post_patch() {
+	# vector::append_range is C++23 library support Void's libstdc++ 14
+	# lacks; insert with move iterators is the same operation
+	vsed -i -e 's/m_settings.append_range(std::move(s));/m_settings.insert(m_settings.end(), std::make_move_iterator(s.begin()), std::make_move_iterator(s.end()));/' \
+		src/config/WallpaperMatcher.cpp
+}

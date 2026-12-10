@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS (Hyprland)
+Comment=The xcyOS reference desktop — Hyprland via the native session wrapper
+Exec=xcyos-session hyprland
+Type=Application
+DesktopNames=Hyprland

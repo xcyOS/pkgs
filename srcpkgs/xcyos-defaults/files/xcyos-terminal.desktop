@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+GenericName=Terminal
+Comment=The terminal that works on this machine (xcy term, xcy apps set terminal)
+Exec=xcy term
+TryExec=xcy
+Icon=utilities-terminal
+Terminal=false
+StartupNotify=false
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;terminal;
+X-TerminalArgExec=--

@@ -1,0 +1,72 @@
+# Template file for 'dms'
+# =============================================================================
+# DankMaterialShell, renamed "Dux Modular Shell" upstream: the repository
+# moved from AvengeMedia/DankMaterialShell to duxlabs-dev/dux-shell; the
+# program is still `dms` (ADR-X29). A Quickshell (QML) desktop shell and
+# its Go helper in one binary: `dms run` starts `qs` on the QML it carries
+# embedded (`withshell`; there is no installed QML tree any more), and
+# `dms ipc call TARGET FN` reaches it. dgop (system monitor) is a Go
+# library inside dms since 2.x, not a separate program.
+#
+# Adapted from upstream's own distro/void/srcpkgs/dms/template (MIT,
+# Avenge Media LLC), whose version and checksum lag the releases.
+#
+# Two release assets, so the Go build needs no network:
+#   dms-source.tar.gz      QML + Go, the dux-qml-common submodule bundled
+#                          (quickshell/DCommon), no vendor/
+#   dms-cli-VERSION.tar.gz the same core/ (identical go.mod and go.sum,
+#                          checked 2026-12-08) WITH vendor/
+# post_extract moves vendor/ into the source tree; xbps-src's go style
+# then builds with -mod=vendor. go.mod asks for go 1.27.3 (Void: 1.27.4).
+pkgname=dms
+version=2.1.2
+revision=1
+create_wrksrc=yes
+build_style=go
+build_wrksrc="DankMaterialShell-${version}/core"
+hostmakedepends="make tar"
+go_import_path="github.com/duxlabs-dev/dux-shell/core"
+go_package="${go_import_path}/cmd/dms"
+# distro_binary: no self-update command; withshell: the QML embedded
+go_build_tags="distro_binary withshell"
+go_ldflags="-X main.Version=${version}"
+# quickshell >= 0.3.2 with Hyprland 0.57 (`dms doctor`); cava draws the
+# audio visualiser; matugen is DMS's own wallpaper theming
+depends="quickshell accountsservice matugen dbus elogind mesa-dri"
+short_desc="DankMaterialShell: Material 3 desktop shell for Wayland (Quickshell)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="MIT"
+homepage="https://github.com/duxlabs-dev/dux-shell"
+changelog="https://github.com/duxlabs-dev/dux-shell/releases/tag/v${version}"
+distfiles="https://github.com/duxlabs-dev/dux-shell/releases/download/v${version}/dms-source.tar.gz>dms-source-${version}.tar.gz
+ https://github.com/duxlabs-dev/dux-shell/releases/download/v${version}/dms-cli-${version}.tar.gz"
+checksum="d704be87ef2c12ab3ad2786953b7a9e57c6b6d3daac04e95f837649b08656117
+ baa6a49d8912e7b7c554a0be0c55a442420f87dc75e00ee556988092ae787812"
+# ^ verified 2026-12-08 against the v2.1.2 release assets (tag commit
+#   43255a46ea01e9d0de1fe8ce9897c0d71566b2a8, released 2026-11-08)
+
+post_extract() {
+	mv "dms-cli-${version}/vendor" "DankMaterialShell-${version}/core/vendor"
+}
+
+pre_build() {
+	# copies ../quickshell into internal/shellembed/dist for go:embed
+	make sync-shell
+}
+
+post_install() {
+	local src="${wrksrc}/DankMaterialShell-${version}"
+	vinstall "${src}/assets/dms-open.desktop" 644 usr/share/applications
+	vinstall "${src}/assets/dev.duxlabs.shell.desktop" 644 usr/share/applications
+	vinstall "${src}/assets/dev.duxlabs.shell.notepad.desktop" 644 usr/share/applications
+	vinstall "${src}/assets/dev.duxlabs.shell.svg" 644 usr/share/icons/hicolor/scalable/apps
+	if [ -z "$CROSS_BUILD" ]; then
+		"${DESTDIR}/usr/bin/dms" completion bash > dms.bash
+		"${DESTDIR}/usr/bin/dms" completion zsh > dms.zsh
+		"${DESTDIR}/usr/bin/dms" completion fish > dms.fish
+		vcompletion dms.bash bash
+		vcompletion dms.zsh zsh
+		vcompletion dms.fish fish
+	fi
+	vlicense "${src}/LICENSE"
+}

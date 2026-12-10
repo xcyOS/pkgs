@@ -1,0 +1,29 @@
+# Template file for 'walker'
+# =============================================================================
+# v7, ADR-044: the niri flavor's rich launcher -- GTK4 + Rust,
+# multi-purpose (apps, clipboard, calculations, custom modules). Walker 2
+# split the backend/frontend; the release tags build both from one
+# crate. Verified active pass 7 (releases through Oct 2026).
+# v8 audit: walker 2.x has NO cargo feature flags -- the v7 template's
+# --no-default-features/--features=base,... would have failed the build.
+# The build needs gtk4-layer-shell, protobuf/protoc and poppler-glib.
+pkgname=walker
+version=2.9.3
+revision=1
+build_style="cargo"
+hostmakedepends="pkg-config cargo rust protobuf"
+makedepends="gtk4-devel gtk4-layer-shell-devel pango-devel cairo-devel gdk-pixbuf-devel protobuf-devel poppler-glib-devel"
+
+pre_build() {
+	# protoc-bin-vendored would otherwise download a protoc binary at build
+	# time; Void ships protoc, and the vendored crate respects $PROTOC.
+	export PROTOC=/usr/bin/protoc
+}
+depends=""
+short_desc="Multi-purpose Wayland launcher (GTK4, Rust) for the niri flavor"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="MIT"
+homepage="https://github.com/abenz1267/walker"
+distfiles="https://github.com/abenz1267/walker/archive/refs/tags/v${version}.tar.gz"
+checksum=e980fe3bb3ab52712a1d91d4c9d7d63c3c0d1783c88022a173cb82f499017f44
+# ^ verified 2026-11-29 against v2.9.3

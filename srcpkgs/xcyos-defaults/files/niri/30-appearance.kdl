@@ -1,0 +1,37 @@
+// 30-appearance.kdl -- looks (SYSTEM TIER)
+//
+// No colours here: the xcy theme engine writes
+// ~/.config/niri/xcy-theme.kdl (included right after the system tiers)
+// with the background, focus ring, border and cursor -- one palette
+// drives every desktop (ADR-X22).
+
+// cursor: until a theme names one, the user's default cursor
+// (`xcy theme set` writes ~/.local/share/icons/default/index.theme)
+cursor {
+    xcursor-theme "default"
+    xcursor-size 24
+}
+
+// environment for spawned apps (session-level; the launcher already set
+// XDG_CURRENT_DESKTOP=niri -- portals key off it)
+environment {
+    QT_QPA_PLATFORM "wayland;xcb"
+    GDK_BACKEND "wayland,x11"
+    MOZ_ENABLE_WAYLAND "1"
+}
+
+// the wallpaper stays visible behind the Overview (niri >= 25.05:
+// place-within-backdrop; the d77void review): `xcy wallpaper`'s backends
+// are swaybg ("wallpaper"), awww/swww (their daemon's name) and hyprpaper
+layer-rule {
+    match namespace="^(wallpaper|hyprpaper|awww-daemon.*|swww-daemon.*)$"
+    place-within-backdrop true
+}
+
+// animations: xcyOS-tuned (fast, not showy) -- 26.04 custom shaders exist
+// but defaults stay stock; users can override in their own tier
+animations {
+    window-open { duration-ms 150; }
+    window-close { duration-ms 100; }
+    workspace-switch { duration-ms 150; }
+}

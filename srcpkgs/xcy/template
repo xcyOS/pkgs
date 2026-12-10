@@ -1,0 +1,32 @@
+# Template file for 'xcy'
+# =============================================================================
+# The xcyOS toolchain: one multi-call program for the build, the image,
+# the installer and the installed system. std-only Rust, no external
+# crates, so it builds offline with xbps-src's cargo build_style and
+# needs no vendored dependencies.
+#
+# xcyOS distributes this package as a binary. The fields below build it
+# from a source release, which there is none of yet: hence `broken`.
+pkgname=xcy
+version=0.9.0
+revision=1
+build_style=cargo
+# the Cargo workspace lives in xcy/ of the repository tarball
+build_wrksrc=xcy
+make_install_args="--path crates/xcy"
+hostmakedepends="cargo rust"
+depends=""
+short_desc="xcyOS toolchain - the Rust operating plane (std-only, multi-call)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+distfiles="https://github.com/xcycx/xcyOS-toolchain/archive/refs/tags/v${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+# ^ PLACEHOLDER -- the xcy release tag does not exist yet; refresh with
+#   xgensum -i srcpkgs/xcy/template when the repository is published.
+# broken keeps xbps-src from fetching a tag that 404s.
+broken="no v${version} release tag yet: tag the repository, then xgensum"
+
+post_install() {
+	vman ${FILESDIR}/xcy.1
+}

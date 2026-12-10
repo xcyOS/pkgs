@@ -1,0 +1,131 @@
+// 20-keybinds.kdl -- key bindings (SYSTEM TIER)
+//
+// One keybind table for every xcyOS desktop (xcy_common::keys TABLE; the
+// selftest checks this file, hypr/40-keybinds.lua and
+// mango/20-keybinds.conf against it; `xcy keys` prints it). niri's own
+// Overview stays on top of the shared keys.
+//
+// The desktop shell is reached only through `xcy shell ipc VERB` and
+// `xcy shell key NAME` (ADR-X20): whichever shell `xcy shell use` chose
+// answers, and a piece it lacks falls back to the classic tools. Apps are
+// reached only through `xcy open ROLE` and `xcy term` (ADR-X21): the app
+// `xcy apps set` chose answers, so no binding names an app.
+
+binds {
+    // essentials -- the same keys on every desktop
+    Mod+Return { spawn "xcy" "term"; }  // foot, alacritty, kitty, xterm: the first that works here
+    Mod+T { spawn "xcy" "term"; }       // the same, the old key
+    Mod+E { spawn "xcy" "open" "files"; }     // the file manager (xcy apps)
+    Mod+B { spawn "xcy" "open" "browser"; }   // the web browser (xcy apps)
+    Mod+Space { spawn "xcy" "shell" "ipc" "launcher"; }   // the shell's launcher
+    Mod+D { spawn "xcy" "shell" "ipc" "launcher"; }       // the same, the old key
+    Mod+L { spawn "xcy" "shell" "ipc" "lock"; }           // the shell's lock (hyprlock as fallback)
+    Mod+Comma { spawn "xcy" "shell" "ipc" "settings"; }   // xcyOS Settings
+    Mod+Shift+N { spawn "xcy" "shell" "ipc" "notifications"; }  // notification history
+    Mod+V { spawn "xcy" "shell" "ipc" "clipboard"; }      // clipboard history
+    Mod+Slash { spawn "xcy" "shell" "ipc" "keys"; }      // the key sheet
+    Mod+Alt+R { spawn "xcy" "capture" "record" "toggle"; }   // screen recording
+    Mod+Shift+D { spawn "sh" "-c" "xcy menu dmenu | fuzzel --dmenu --log-level=none | xargs -r -d '\\n' xcy menu run"; }
+    Mod+Q { close-window; }
+    Mod+Shift+Q { close-window; }       // the same, the old key
+    Mod+Shift+E { quit; }               // exit niri
+    Mod+Shift+Escape { spawn "xcy" "shell" "ipc" "power"; }   // the power menu (lock, log out, suspend, reboot, power off)
+    Mod+Shift+P { power-off-monitors; }
+    // ADR-X30: the shell's window switcher (most recent first; releasing
+    // Alt picks) and the next display layout (`xcy display profile`)
+    Alt+Tab { spawn "xcy" "shell" "ipc" "switcher" "next"; }
+    Alt+Shift+Tab { spawn "xcy" "shell" "ipc" "switcher" "prev"; }
+    Mod+P { spawn "xcy" "display" "profile" "cycle"; }
+    Mod+Alt+I { spawn "xcy" "power" "inhibit" "toggle"; }   // keep awake on or off
+    Ctrl+Alt+Delete { spawn "xcy" "open" "monitor"; }        // the system monitor
+
+    // workspaces: scrollable columns of work
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up   { focus-workspace-up; }
+    Mod+Shift+Page_Down { move-column-to-workspace-down; }
+    Mod+Shift+Page_Up   { move-column-to-workspace-up; }
+
+    // columns and windows
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    // Mod+L is the locker above; focus-right is Mod+Ctrl+L
+    Mod+Ctrl+L { focus-column-right; }
+    // the arrow keys do what H J K L do
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Down  { focus-window-or-workspace-down; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Home  { focus-column-first; }
+    Mod+End   { focus-column-last; }
+    // move the focused column or window (the d77void and Neko reviews:
+    // without these a window could not be moved by keyboard on niri)
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+L { move-column-right; }
+    Mod+Shift+J { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Down  { move-window-down-or-to-workspace-down; }
+    Mod+Shift+Up    { move-window-up-or-to-workspace-up; }
+    // numbered workspaces, as on Hyprland, mango and labwc
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    // monitors
+    Mod+Alt+Left  { focus-monitor-left; }
+    Mod+Alt+Right { focus-monitor-right; }
+    Mod+Alt+Up    { focus-monitor-up; }
+    Mod+Alt+Down  { focus-monitor-down; }
+    Mod+Alt+Shift+Left  { move-column-to-monitor-left; }
+    Mod+Alt+Shift+Right { move-column-to-monitor-right; }
+    Mod+Alt+Shift+Up    { move-column-to-monitor-up; }
+    Mod+Alt+Shift+Down  { move-column-to-monitor-down; }
+    // column shape
+    Mod+C { center-column; }
+    Mod+W { toggle-column-tabbed-display; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+M { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+Space { toggle-window-floating; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+Bracketleft  { consume-or-expel-window-left; }
+    Mod+Shift+Bracketright { consume-or-expel-window-right; }
+    Mod+Shift+O { toggle-overview; }     // the Overview zoom
+
+    // screenshots and the colour picker: `xcy capture` (same keys everywhere)
+    Print { spawn "xcy" "capture" "region"; }
+    Shift+Print { spawn "xcy" "capture" "screen"; }
+    Ctrl+Print { spawn "xcy" "capture" "window"; }
+    Mod+Shift+S { spawn "xcy" "capture" "region"; }   // the same, the old key
+    Mod+Shift+C { spawn "xcy" "capture" "color"; }
+
+    // audio, brightness, media (same keys as the Hyprland tier): the
+    // change through xcy, then the shell's on-screen display
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "xcy" "shell" "key" "volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "xcy" "shell" "key" "volume-down"; }
+    XF86AudioMute        allow-when-locked=true { spawn "xcy" "shell" "key" "mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "xcy" "shell" "key" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "xcy" "shell" "key" "brightness-down"; }
+    XF86AudioPlay allow-when-locked=true { spawn "xcy" "shell" "key" "play"; }
+    XF86AudioNext allow-when-locked=true { spawn "xcy" "shell" "key" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "xcy" "shell" "key" "prev"; }
+}

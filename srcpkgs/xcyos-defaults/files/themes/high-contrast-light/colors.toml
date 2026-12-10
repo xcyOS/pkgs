@@ -1,0 +1,22 @@
+# high-contrast-light — black on white, dark blue focus (accessibility,
+# ADR-X27). Every text colour reaches WCAG AAA (7:1) on the background.
+[palette]
+accent     = "#0033b3"
+background = "#ffffff"
+foreground = "#000000"
+muted      = "#2e2e2e"
+selection  = "#ffe36b"
+border     = "#000000"
+success    = "#00561b"
+warning    = "#6b4500"
+error      = "#9e0000"
+
+[meta]
+name  = "high-contrast-light"
+dark  = false
+gtk         = "HighContrast"
+icons       = "Papirus"
+cursor      = "Adwaita"
+cursor_size = 32
+font        = "Noto Sans 12"
+font_mono   = "DejaVu Sans Mono 11"

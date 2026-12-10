@@ -1,0 +1,39 @@
+# Template file for 'hardened_malloc'
+# =============================================================================
+# GrapheneOS's hardened allocator (Void ships none; Odyssey rebuilds it).
+# Two builds: the light one (`xcy harden malloc on`, the default) and the
+# full one (`xcy harden malloc on default`). Nothing preloads it on its
+# own: `xcy harden malloc on` tests it and writes /etc/ld.so.preload as a
+# trial that reverts unless kept.
+#
+# CONFIG_NATIVE=false: upstream defaults to -march=native, which would
+# build for the build host's CPU, not for every x86-64 machine.
+#
+# checksum: taken from a published Void template for tag 14 (GrapheneOS
+# forum, "hardened_malloc package template for Void Linux"), not yet
+# recomputed here. xbps-src refuses a wrong one; on the first build host
+# run `xgensum -i hardened_malloc` if it does.
+pkgname=hardened_malloc
+version=14
+revision=1
+archs="x86_64"
+short_desc="Hardened memory allocator from GrapheneOS (light and default builds)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="MIT"
+homepage="https://github.com/GrapheneOS/hardened_malloc"
+distfiles="https://github.com/GrapheneOS/hardened_malloc/archive/refs/tags/${version}.tar.gz"
+checksum=4cd95ff3b83c433ebc6269d0778d79eb3480b7d5bc873503e1cc3768546bdbec
+
+do_build() {
+	local variant
+	for variant in default light; do
+		make ${makejobs} CC="${CC}" CXX="${CXX}" CONFIG_NATIVE=false \
+			VARIANT=${variant}
+	done
+}
+
+do_install() {
+	vinstall out/libhardened_malloc.so 755 usr/lib
+	vinstall out-light/libhardened_malloc-light.so 755 usr/lib
+	vlicense LICENSE
+}

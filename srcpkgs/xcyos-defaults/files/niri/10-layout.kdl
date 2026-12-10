@@ -1,0 +1,28 @@
+// 10-layout.kdl -- layout defaults (SYSTEM TIER)
+//
+// xcyOS-tuned scrollable tiling: a center-focused column with breathing
+// room -- mirrors the Hyprland tier's gaps/border geometry so the two
+// flavors FEEL like the same distro.
+
+layout {
+    gaps 8
+    // struts: reserve bar space for ironbar (top) -- matches the Hyprland
+    // flavor's Waybar layout
+    struts {
+        top 34
+    }
+    // one centered column of work: the PaperWM-style reading width
+    center-focused-column "never"  // never = follow the focused window (default feel)
+    default-column-width { proportion 0.5; }
+    // colours: xcy-theme.kdl (the xcy theme engine; ADR-X22 keeps colour
+    // literals out of the system tiers)
+    focus-ring {
+        width 2
+    }
+    border {
+        width 1
+    }
+}
+
+// no server-side decorations where the client can do better
+prefer-no-csd

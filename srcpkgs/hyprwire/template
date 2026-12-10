@@ -1,0 +1,35 @@
+# Template file for 'hyprwire'
+# =============================================================================
+# Hyprland signal/event marshalling library (NEW in the 0.57-era stack)
+# C++23. NEW package (pass 3): hard dep of hyprpaper.
+# Deps verified from CMakeLists: hyprutils>=0.9.0, libffi.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.3.1, sha256 verified against the release tarball).
+pkgname=hyprwire
+version=0.3.1
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config"
+makedepends="hyprutils-devel libffi-devel pugixml-devel"
+short_desc="Hyprland event marshalling library"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="GPL-2.0-only"
+homepage="https://github.com/hyprwm/hyprwire"
+distfiles="https://github.com/hyprwm/hyprwire/archive/refs/tags/v${version}.tar.gz"
+checksum=92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737
+
+hyprwire-devel_package() {
+        # the .pc files require every library the package links (Void idiom)
+        depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+        short_desc+=" - development files"
+        pkg_install() {
+                vmove usr/include
+                # not every release installs a CMake package config
+                if [ -d "${DESTDIR}/usr/lib/cmake" ]; then
+                        vmove usr/lib/cmake
+                fi
+                vmove "usr/lib/*.so"
+                vmove usr/lib/pkgconfig
+        }
+}

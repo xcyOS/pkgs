@@ -1,0 +1,24 @@
+# /etc/default/grub — xcyOS reference parameters (RTX 5070 Ti + 9950X3D).
+# Merge into GRUB_CMDLINE_LINUX_DEFAULT, then run `update-grub` (xcyos shim)
+# and `xbps-reconfigure -fa dracut` to regenerate the initramfs.
+#
+#   loglevel=4
+#   amd_pstate=active            # EPP driver on Zen 4/5 (NOT shared_mem —
+#                                 # that flag is legacy and wrong for Zen 5)
+#   nowatchdog nmi_watchdog=0    # reclaim watchdog overhead
+#   split_lock_detect=off        # matches kernel.split_lock_mitigate=0
+#   transparent_hugepage=madvise # latency-safe THP policy
+#   zswap.enabled=0              # zram replaces zswap; never stack both
+#   (nvidia-drm.modeset=1 is NOT needed here: `xcy gpu policy` sets it at
+#    boot when the nvidia driver is in use; xcyos.gpu=nouveau|nvidia
+#    overrides that choice)
+#
+# OPTIONAL — personal gaming rig only, if you accept the security trade-off:
+#   mitigations=off              # trades Spectre/Meltdown-class mitigations
+#                                 # for raw syscall throughput. OFF by default.
+#
+# NOT included (audit findings):
+#   amd_pstate.shared_mem=1      # legacy CPPC shared-memory path; wrong here
+#   nvidia.NVreg_EnableGpuFirmware=1  # implied by open modules on Blackwell
+#   nvme_core.default_ps_max_latency_us=0  # aggressive APST off; optional
+#                                 # only if you observe NVMe latency issues

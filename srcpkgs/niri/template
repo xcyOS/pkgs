@@ -1,0 +1,72 @@
+# Template file for 'niri'
+# =============================================================================
+# v7, ADR-044: the Rust-native compositor -- first-class xcyOS desktop.
+#
+# Modeled on the UPSTREAM void-packages niri template (maintainer line
+# below preserved from the upstream file; the Odyssey Linux mirror of it,
+# inspected pass 7, confirmed the exact build recipe: cargo build style +
+# qemu helper, --no-default-features with dbus,xdp-gnome-screencast, the
+# eudev/libseat/gtk4/adwaita dep set, and the resources install set).
+#
+# BUILD NOTES (verified pass 7):
+#   * xdp-gnome-screencast: screencasting goes through
+#     xdg-desktop-portal-gnome (niri-portals.conf in xcyos-defaults
+#     selects it; the package pair is in the niri flavor manifest)
+#   * default-config.kdl is installed upstream-style; completions are
+#     generated at build time
+#   * NO niri.desktop (the one change vs upstream, at the TEMPLATE level
+#     -- no source fork): its Exec is niri-session, the systemd wrapper.
+#     xcyos-defaults ships the single niri login entry,
+#     xcyos-niri.desktop -> `xcyos-session niri` (runit-native,
+#     ADR-013/046), so greeters list each desktop once.
+#   * niri-session itself stays installed (upstream ships it; users who
+#     want the systemd/dinit flow on other systems keep it) -- xcyOS
+#     simply never launches it.
+#   * check: workspace tests skip ::egl (surfaceless EGL unavailable at
+#     check time); musl skips the whole run (close_range libc mismatch,
+#     upstream issue 1954)
+pkgname=niri
+version=26.04
+revision=3
+build_style=cargo
+build_helper="qemu"
+configure_args="--no-default-features --features dbus,xdp-gnome-screencast"
+hostmakedepends="pkg-config clang19-devel"
+makedepends="eudev-libudev-devel libxkbcommon-devel libinput-devel libgbm-devel
+ libdisplay-info-devel pipewire-devel pango-devel libseat-devel clang19-devel
+ gdk-pixbuf-devel graphene-devel gtk4-devel libadwaita-devel"
+depends="wayland xwayland-satellite"
+checkdepends="wayland"
+short_desc="Scrollable-tiling Wayland compositor (the xcyOS Rust desktop)"
+maintainer="Andrew J. Hesford <aj.hesford@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://niri.particus.onl/"
+changelog="https://github.com/niri-wm/niri/releases"
+distfiles="https://github.com/niri-wm/niri/archive/refs/tags/v${version}.tar.gz"
+checksum=134c602d8e0d53413a52d6cd58f9ce7e79a07d03288ee0a51ba1abd5db1b1ad9
+# ^ VERIFY-AT-BUILD: always refresh with xgensum -i srcpkgs/niri/template
+
+pre_check() {
+	export XDG_RUNTIME_DIR=$(mktemp -d "$wrksrc/runtime.XXXXXX")
+	ulimit -n 4096
+}
+
+do_check() {
+	if [ "$XBPS_TARGET_LIBC" != "musl" ]; then
+		cargo test --target ${RUST_TARGET} --workspace --locked -- --skip=::egl
+	fi
+}
+
+post_install() {
+	# no niri.desktop: its Exec is the systemd wrapper, and xcyos-defaults
+	# ships the one niri login entry (xcyos-niri.desktop, via the
+	# runit-native xcyos-session applet)
+	# niri-portals.conf is xcyos-defaults' (the xcyOS portal choice): two
+	# packages owning it failed the first image build
+	vsconf resources/default-config.kdl
+	local sh
+	for sh in bash fish zsh; do
+		vtargetrun "${DESTDIR}/usr/bin/niri" completions "${sh}" > "niri.${sh}"
+		vcompletion "niri.${sh}" "${sh}"
+	done
+}

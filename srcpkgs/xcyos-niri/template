@@ -1,0 +1,27 @@
+# Template file for 'xcyos-niri'
+# =============================================================================
+# v8, ADR-044/055 (revised): the RUST DESKTOP flavor meta-package. A flavor is a
+# package set, not a fork (ADR-055): this metapackage pulls the niri
+# session and its Rust-native companions; xcyos-defaults carries the
+# system KDL tiers; the ISO builds with `xcy iso build --flavor niri`.
+#
+# What is Rust here and what is still C (and why): docs/RUST-TIERS.md is
+# the enforced, selftest-checked tier table.
+pkgname=xcyos-niri
+version=0.8
+revision=3
+metapackage=yes
+# qt6ct, adwaita-icon-theme (the cursor), gsettings-desktop-schemas and
+# dconf: the toolkit glue of `xcy theme set` (ADR-X22)
+depends="niri xwayland-satellite hyprlock ironbar walker fuzzel alacritty
+ swayidle swaybg dunst grim slurp wl-clipboard cliphist wlsunset
+ xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-gnome
+ polkit-gnome brightnessctl playerctl quickshell qt6-declarative qt6-wayland qt6-svg
+ qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
+ xcyos-defaults>=0.11_27 xcy>=0.9.0"
+short_desc="xcyOS Rust desktop flavor (niri scrollable tiling + Rust session stack)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+# The audio stack (pipewire, wireplumber, alsa-pipewire) is listed in the
+# flavor manifests (xcyos-mklive/packages.*.txt), not in this metapackage.

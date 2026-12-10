@@ -1,0 +1,13 @@
+# environment -- the labwc desktop's variables (SYSTEM TIER, ADR-X24)
+#
+# Read by labwc before its config; KEY=VALUE lines, no shell. The session
+# variables (XDG_CURRENT_DESKTOP=labwc:wlroots, the toolkit and cursor
+# variables, and WLR_RENDERER=pixman when the machine has no usable 3D)
+# come from xcyos-session, so they are the same on every desktop; only
+# what labwc's own session needs is here. Your ~/.config/labwc/environment
+# is read after this file.
+
+# Java apps draw blank windows on a non-reparenting compositor otherwise
+_JAVA_AWT_WM_NONREPARENTING=1
+# Firefox and Thunderbird on Wayland (older builds still ask)
+MOZ_ENABLE_WAYLAND=1

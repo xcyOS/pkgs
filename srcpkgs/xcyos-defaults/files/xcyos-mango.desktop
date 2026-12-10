@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS (mango)
+Comment=The xcyOS mango desktop — MangoWC (dwl lineage, scenefx effects) via the native session wrapper
+Exec=xcyos-session mango
+Type=Application
+DesktopNames=mango;wlroots

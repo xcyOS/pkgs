@@ -1,0 +1,53 @@
+// xcyOS menu tree — menu-as-data (v5, the omarchy pattern).
+//
+// Data, not code: `xcy menu dmenu | fuzzel --dmenu` renders this tree,
+// `xcy menu run <id>` executes an entry. Guards (`when`, `checked`) are
+// batched into ONE sh process per menu open.
+// User overlay: ~/.config/xcyos/menu.json — entries with the same id
+// override these; new ids append.
+{
+  "menu": [
+    {
+      "id": "system", "label": "System", "children": [
+        { "id": "system.update", "label": "Update system",
+          "action": {"type": "exec", "command": "xcy term -- sh -c 'sudo xcy update; echo; read -r _'"},
+          "when": "command -v xcy" },
+        { "id": "system.lock", "label": "Lock",
+          "action": {"type": "exec", "command": "xcy session lock"} },
+        { "id": "system.logout", "label": "Log out",
+          "action": {"type": "exec", "command": "xcy session logout"} },
+        { "id": "system.suspend", "label": "Suspend",
+          "action": {"type": "exec", "command": "xcy session suspend"} },
+        { "id": "system.hibernate", "label": "Hibernate",
+          "action": {"type": "exec", "command": "xcy session hibernate"},
+          "when": "xcy session can-hibernate" },
+        { "id": "system.reboot", "label": "Reboot",
+          "action": {"type": "exec", "command": "xcy session reboot"} },
+        { "id": "system.shutdown", "label": "Power off",
+          "action": {"type": "exec", "command": "xcy session poweroff"} }
+      ]
+    },
+    {
+      "id": "theme", "label": "Theme", "children": [
+        { "id": "theme.cobalt-night", "label": "Cobalt Night",
+          "action": {"type": "exec", "command": "xcy theme set cobalt-night"},
+          "when": "command -v xcy" },
+        { "id": "theme.titanium-dawn", "label": "Titanium Dawn",
+          "action": {"type": "exec", "command": "xcy theme set titanium-dawn"},
+          "when": "command -v xcy" }
+      ]
+    },
+    {
+      "id": "tools", "label": "Tools", "children": [
+        { "id": "tools.doctor", "label": "System health check",
+          "action": {"type": "exec", "command": "xcy term -- xcy doctor"},
+          "when": "command -v xcy" },
+        { "id": "tools.services", "label": "Services (runit)",
+          "action": {"type": "exec", "command": "xcy term -- sh -c 'xcy svc list; echo; read -r _'"},
+          "when": "command -v xcy" },
+        { "id": "tools.apps", "label": "Applications",
+          "action": {"type": "exec", "command": "fuzzel"} }
+      ]
+    }
+  ]
+}

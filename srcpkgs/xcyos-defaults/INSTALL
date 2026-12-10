@@ -1,0 +1,33 @@
+# xcyos-defaults INSTALL: /etc/os-release names xcyOS. It is a symlink to
+# the packaged /usr/lib/xcyos-os-release, made here rather than shipped,
+# because base-files owns /etc/os-release (the noextract rule in
+# /usr/share/xbps.d/15-xcyos-identity.conf keeps its updates away).
+#
+# /usr/bin/update-grub the same way: a symlink to xcy, made here because
+# Void's grub package owns that path (19-xcyos-grub.conf keeps its
+# updates away). A grub unpacked in this same transaction has put its
+# script there: the link replaces it.
+#
+# dunst's D-Bus activation file is removed (see below).
+#
+# /etc/pam.d/login the same way (P0-5): a symlink to the packaged stack
+# with gnome-keyring, Void's copy kept as login.void the first time, and
+# the noextract rule in 17-xcyos-pam.conf keeps updates from replacing it.
+case "${ACTION}" in
+post)
+	ln -sf ../usr/lib/xcyos-os-release etc/os-release
+	ln -sf xcy usr/bin/update-grub
+	# one owner of org.freedesktop.Notifications: the noextract rule in
+	# 16-xcyos-shell.conf cannot stop a dunst unpacked in this same
+	# transaction (the live image, a fresh install), so its D-Bus
+	# activation file is removed here; later dunst updates never extract it
+	rm -f usr/share/dbus-1/services/org.knopwob.dunst.service
+	# the same for polkit's system-bus activation file (the runit service
+	# is the one polkitd; see 16-xcyos-shell.conf)
+	rm -f usr/share/dbus-1/system-services/org.freedesktop.PolicyKit1.service
+	if [ ! -L etc/pam.d/login ]; then
+		[ -f etc/pam.d/login ] && mv -f etc/pam.d/login etc/pam.d/login.void
+		ln -sf ../../usr/share/xcyos/pam.d/login etc/pam.d/login
+	fi
+	;;
+esac

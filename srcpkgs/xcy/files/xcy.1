@@ -1,0 +1,557 @@
+.TH XCY 1 "2026-12-09" "xcy 0.9.0" "xcyOS Manual"
+.SH NAME
+xcy \- xcyOS build, verification and operating toolchain
+.SH SYNOPSIS
+.B xcy
+.I command
+.RI [ arguments ]
+.SH DESCRIPTION
+.B xcy
+is the single tool for xcyOS: build-side discovery and writing, the
+repository factory, the ISO pipeline (build / postsetup / verify / flash /
+QA), post-boot verification, hardware inventory, system integrity audit,
+runtime tuning, desktop defaults, reproducibility attestations, the
+installer and the update orchestrator. The entire operating plane is
+native Rust across a fifteen\-crate workspace (xcy, xcy\-common, xcy\-ops,
+xcy\-desktop, xcy\-install, xcy\-iso, xcy\-image, xcy\-live, xcy\-audit,
+xcy\-qa, xcy\-challenge, xcy\-sysmaint, xcy\-tui, xcy\-gate, xcy\-sys),
+deliberately std\-only (no external crates): it builds offline with a
+bare rustc (ADR\-002) and every pure function ships with unit tests. The
+toolchain is the Rust that Void ships, pinned by
+.I xcy/rust\-toolchain.toml ;
+the MSRV is 1.99.
+.PP
+The binary is also MULTI-CALL: the xcyos-session and update-grub
+commands, the xbps kernel.d hooks and the runit service run/finish
+scripts are symlinks that dispatch into xcy (busybox pattern; the exec
+contracts of runit runsv and the xbps kernel-hooks trigger were verified
+at source level -- ADR-036).
+.PP
+Exit codes: 0 ok; 1 the command ran and failed (also: drift, a
+verification failure, a benchmark regression); 2 it was invoked wrongly,
+or, in the check modes, there is work to do. A command whose reader
+closes the pipe (xcy tree | head) ends quietly: 0 for one that prints a
+page, 141 for one stopped in the middle of its work.
+.SH COMMANDS
+.SS Build
+.TP
+.BI "sync [kernel|hypr|niri] [--check] [--sched=bore|prjc]"
+The ONLY writer of upstream coordinates: kernel.org stable -> CachyOS
+tag -> tarball asset -> patch staging -> the dry-run GATE -> upstream.env
++ version= in both flavor templates. The ecosystem groups refresh real
+checksums by hashing the tarballs (native SHA-256). --check is the drift
+gate (exit 0 current / 2 behind; writes nothing).
+.TP
+.BI "upstream env | kernel | hypr | check [--live] [--strict] [--json]"
+The read side of the upstream chain. check cross-validates upstream.env
+against both kernel templates, every ecosystem template and
+docs/UPSTREAM-MAP.md; --live adds network truth; --strict makes a missing
+upstream.env a failure.
+.TP
+.BI "bootstrap [--fresh]"
+Prepare the workspace: shallow void-packages clone + overlay + seed
+dotconfig + provenance record + overlay digest ledger.
+.TP
+.BI "build [znver5] [--bump-rev] [--install] [--sandbox]"
+xgensum + xbps-src pkg, with a build-state digest ledger (inputs are
+hashed; unchanged inputs are reported before the long step). --bump-rev
+increments revision= in BOTH flavor templates. --sandbox wraps xbps-src
+in unshare namespaces and fails closed when unshare is absent (ADR-049).
+.TP
+.BI "flavor new <name>"
+Regenerate a locked-flavor kernel template from the base
+(sentinel-based transformation, no regex fragility).
+.SS ISO
+.TP
+.BI "iso build [--live labwc|niri|hyprland|mango] [--layout limine|mklive] [--out FILE] [--offline-repo DIR] [--lab]"
+The native mklive driver (ADR-037): preflight (env, fork, signing key,
+manifest completeness) exits 2 on work-to-do before any rootfs assembly;
+re-execs under a private mount namespace with a tmpfs over /boot (the
+host-protection guard); invokes mklive.sh with the verified flag set;
+writes the native SHA-256 sidecar (and a detached GPG signature when
+XCYOS_SIGN_KEY is set). --live picks the live desktop (labwc by default,
+ADR-X24); --out names the image. The fork must carry
+xcyos-mklive/patches/0001 (XCYOS_LIVE label and the offline-repository
+hook). SOURCE_DATE_EPOCH defaults to the last commit's time. --layout
+limine (default) rewrites the image in a second xorriso pass for Limine
+BIOS + UEFI (the Ryoku recipe); mklive keeps mklive's own layout (Odyssey's
+GRUB appended layout is recognised by iso inspect, not built). --lab adds
+the lab agent's service (ADR-X33); without it the image never has one,
+whatever the environment says. The built image is inspected before it is
+accepted: El Torito BIOS and UEFI entries, the expected partition layout,
+kernel, initrd, squashfs, and /xcyos/repo when --offline-repo is given.
+.TP
+.BI "iso offline-repo --to DIR [--flavor F] [--repo URL]... [--cache DIR]... [--key KEY] [--signer NAME]"
+Resolve the install closure with xbps-install -n into an empty root, stage
+each .xbps and .sig2 (local cache first), then index and sign the directory
+with xbps-rindex. Pass it to iso build --offline-repo.
+.TP
+.BI "iso postsetup <rootfs>"
+The -x hook body (the two-line shim re-enters here): build-info stamping,
+session-path verification, live-image pruning.
+.TP
+.BI "iso verify <file.iso> [--expect-id ID]"
+Prove an ISO is ours before it touches a machine: checksum sidecar, GPG
+signature, the ISO9660 volume identifier, and the image structure read
+natively: El Torito boot entries, boot layout, kernel, initrd, squashfs.
+.TP
+.BI "iso flash <file.iso> <device> [--yes]"
+Write an ISO to USB safely: the target is identified from sysfs (size,
+read-only, removable, vendor, model) and shown; mounted targets are
+refused; small targets are refused; buffered write with progress, fsync,
+boot-sector verify.
+.TP
+.BI "iso qa <file.iso> [--vbox [--firmware bios|efi|both]] [--flavor F] [--timeout S] [--mem MIB] [--cpus N]"
+Boot QA (ADR-048): loop-mount the ISO, extract its kernel + initrd, boot
+in QEMU with a serial console, watch the stage markers and write
+<iso>.qa.json + <iso>.serial.log. Exit 0 is a green verdict; the release
+workflow refuses to publish without one. With --vbox the ISO boots in a
+throwaway VirtualBox VM on the host instead (no root, works on Windows),
+on BIOS, UEFI or both, through its own bootloader; the serial port is
+written to qa-<fw>-serial.log and a screenshot to qa-<fw>.png.
+.SS Repository
+.TP
+.BI "repo lint | outdated | plan [--since REF] | sanitize | prune | gate | publish | health"
+The repository factory: hygiene lint (case collisions, unsigned packages,
+strays), zero-download build-queue discovery, the rebuild plan (the
+changed templates in build order, since REF in git or against the
+release, and the packages built against them whose revision must be
+raised), repodata repair
+(stage.plist diversions), superseded-asset pruning, the RELEASE GATE
+(every template version served before tagging -- the MainstreamOS
+pattern) and the publish: it starts from the published index, adds the new
+packages, uploads the packages before the index, downloads the index again
+and compares it before anything is pruned. health is the client-side repo +
+key check.
+.SS Quality
+.TP
+.BI "selftest [-v] [--json] [--skip-rust]"
+The repo quality gate (389 checks): template lint (including real
+checksums), naming, Kconfig triple lockstep, version lockstep, os-info
+completeness, asset lockstep (menu/themes/migrations/skel), the
+whole-repo shell-residue gate, the flavor manifests, and (unless
+skipped) the Rust quality gate: rustfmt, clippy, tests and a release
+build.
+.TP
+.BI "doctor [--json] [--log] [--fix] [--check <s>] [--trend]"
+Verify every xcyOS layer on the running system: kernel identity, the
+required-Kconfig table, micro-arch, kernel-cmdline audit, CPU mitigations
+summary, amd-pstate-epp, ADIOS per NVMe, BBR + qdisc, zram (swap, runit
+supervision, algorithm), identity, session path, module compression,
+dkms, NVIDIA modeset + open modules, X3D vcache mode, the Hyprland Lua
+tier and the niri KDL tier.
+.B --json
+emits a machine-readable document;
+.B --log
+appends to /var/log/xcyos/doctor.log;
+.B --fix
+applies the safe remediations only (enable xcyos-zram, set bbr, set
+cake -- ADR-023);
+.B --check
+filters by substring;
+.B --trend
+analyzes the doctor.log boot history.
+.TP
+.BI "audit [--json] [--tree DIR]"
+System integrity (ADR-040): reads the xbps package database directly
+(pkgdb-0.38.plist + per-package -files.plist, XML plists, no per-file
+forks), walks /etc, /usr/bin, /usr/lib, /usr/libexec, /boot, and
+classifies every path as owned / allowlisted / UNOWNED. Unowned setuid
+files are HIGH; unowned executables and missing owned files are MEDIUM.
+Exit 1 on HIGH/MEDIUM.
+.TP
+.BI "bench summary <csv> | compare <a.csv> <b.csv> [--threshold %] [--json]"
+MangoHud frame-time analysis: percentiles (nearest-rank), interpolated
+median, 1%-low (mean of the worst 1% of frames), stddev; compare returns
+exit 1 when the candidate regresses beyond the threshold on median/avg/
+p99/1%-low.
+.TP
+.BI "challenge manifest <repo_dir> [--srcpkgs DIR] [--iso FILE] [--release TAG] [--key ID] [--epoch N]"
+Reproducibility attestation (ADR-047): build and GPG-sign a SHA-256
+manifest of every release package and the ISO, including each package's
+input-addressed template digest and SOURCE_DATE_EPOCH.
+.TP
+.BI "challenge verify [manifest.json]"
+Verify the signature, then compare every manifest package against the
+local system.
+.TP
+.BI "challenge rebuild <package> [manifest.json] [--key ID]"
+Rebuild from source with the manifest's SOURCE_DATE_EPOCH and write a
+separate signed attestation (the rebuilder's statement, not the
+release's).
+.SS Maintenance
+.TP
+.BI "report [--output F.tar] [--stdout]"
+Redaction-first bug-report bundle (ADR-052): MACs, public IPv4s, UUIDs,
+serials and the hostname are masked before anything is written; the
+bundle is a deterministic uncompressed ustar tar.
+.TP
+.BI "gc [--go]"
+Workspace garbage collection (ADR-053): orphaned masterdir-*/hostdir-*/
+distdir-*/xcy-* entries under work/; dry-run IS the default.
+.TP
+.BI "env [--json]"
+The build plane's coordinates: repo root, workspace, tool
+availability.
+.TP
+.BI "hash <path> [--json]"
+File or directory digest (ADR-051): the input-addressing primitive
+(sorted walk, POSIX paths, kind-tagged entries).
+.SS Desktop
+.TP
+.BI "menu tree | list | dmenu | run <id> | validate"
+Menu-as-data: render the JSONC menu tree with guards batched into ONE
+sh process. The launcher flow is
+.BR "xcy\\ menu\\ dmenu\\ |\\ fuzzel\\ --dmenu" .
+.TP
+.BI "theme list | show <n> | current | set <n> | hooks"
+Apply a curated palette through render templates with a staged atomic
+swap, then run theme-set hooks. One palette themes both flavors (niri KDL
+fragment + ironbar CSS + Hyprland Lua fragment).
+.TP
+.BI "migrate status | apply [--dry-run]"
+Per-user epoch migrations as a COMPILED Rust registry (ADR-038) with
+markers (applied at login via the /etc/profile.d shim). Epochs 001-003
+keep their v5 marker names; 004 converts the Hyprland config world to
+Lua; 005 seeds the niri KDL include (compositor-guarded).
+.TP
+.BI "config engines | get <file> <key> | set <file> <key> <value>"
+Per-format config engines with comment-preserving surgical writes:
+hylua (the machine-written override tier ~/.config/hypr/xcy.lua),
+ini (foot, fuzzel) and kdl (niri, ~/.config/niri/xcy.kdl).
+.TP
+.BI "svc list | status <n> | enable <n> | disable <n> | restart <n>"
+runit service bindings with Void semantics (/etc/sv, /var/service,
+sv(8)). enable/disable need root and are conflict-aware (for example,
+greetd vs agetty-tty1).
+.SS System
+.TP
+.BI "session status | set <hyprland|niri|auto>"
+The compositor selection plane (ADR-046): show what is installed and what
+/etc/xcyos/session.conf resolves to, or set the system default (root).
+The launcher xcyos-session resolves argv > conf > auto.
+.TP
+.BI "install <disk> [--user N] [--flavor niri|hyprland|dual] [--luks] [--fs btrfs|ext4|xfs] [--no-snapshots] [--bootloader limine|grub] [--no-efi] [--yes]"
+The installer (root). Default layout: GPT with a FAT /boot (the ESP on
+UEFI; a BIOS boot partition plus FAT /boot on legacy machines), btrfs
+subvolumes @ @home @snapshots @log @cache, Limine, snapper with numbered
+cleanup. Packages come from the live medium's offline repository
+(/run/initramfs/live/xcyos/repo) first. Optional LUKS2 + argon2id. --yes
+needs --root-pass-hash and --user-pass-hash for unattended installs.
+.TP
+.BI "install --tui | --guided | --session | --from-env"
+--tui is the full-screen installer (after Ryoku's): keyboard, locale,
+time zone, network and Wi-Fi, hardware, desktop and extra desktops,
+browser, shell, file manager, login screen, software, disk and layout,
+host name, accounts, encryption, then a review; nothing is written
+before it. --guided asks the same essentials line by line. --session
+runs the installer in cage + foot (the live ISO's launcher), sized to
+the panel, and falls back to the console. --from-env installs from the
+XCYOS_* hand-off the screens write and prints @@XCYOS_STEP progress.
+--tui-snapshot prints every screen with sample data.
+.TP
+.BI "adopt --repository URL [--yes] | --resume | --undo"
+Turn a stock Void Linux install (x86_64, glibc, runit) into xcyOS (root).
+It checks the machine first, shows its plan and asks for YES unless
+--yes, then works in phases recorded in /var/lib/xcyos/adopt/state:
+backup (every file it changes, with a manifest), repository
+(/etc/xbps.d/20-xcyos-repository.conf), sync (only xcyOS's key may
+be new) and packages (xcyos-keyring, xcyos-base-system). --resume goes
+on after a stop or a power cut; --undo removes what it added and puts
+every backed-up file back. It has been tested on a model only, never on
+a real system.
+.TP
+.BI "boot update [--root DIR]"
+Regenerate /boot/limine.conf with one entry (and a fallback) per
+installed kernel, keeping the Snapshots subtree. The kernel.d hook runs
+this for every kernel package when limine.conf is managed by xcy. A
+Void kernel at the top of /boot whose kernel no installed package owns
+(per /var/db/xbps) is removed after the new menu is in place, unless a
+snapshot or the running system needs it; EFI/ is never touched. Changed
+files are written aside and renamed over the old ones; unchanged ones
+are left alone. On a
+GRUB system it writes /etc/default/grub's kernel line and runs
+grub-mkconfig.
+.TP
+.BI "boot cmdline [--explain] [--root DIR]"
+The kernel command line the next boot update writes: what the installer
+recorded (/etc/xcyos/kernel-cmdline, or GRUB_CMDLINE_LINUX_DEFAULT in
+/etc/default/grub) with the words of /usr/lib/xcyos/cmdline.d/*.conf and
+/etc/xcyos/cmdline.d/*.conf applied in file name order. An /etc file
+replaces the shipped file of its name; an empty one or a link to
+/dev/null masks it. A word key=value replaces the key, a word -key
+removes it; root=, rd.luks.*, resume= and xcyos.boot= cannot be changed
+there. --explain names the file of every word.
+.TP
+.BI "update [--check] [--yes] [--snapshot | --no-snapshot]"
+The update orchestrator (root): lock, transcript, free-space check, a
+snapper pre/post pair around the xbps transaction on btrfs (default;
+off with --no-snapshot or /etc/xcyos/snapshots-disabled), post-update
+hooks and a restart marker when the kernel changed.
+.TP
+.BI "firstboot [--json | --capture DIR]"
+Hardware inventory (ADR-039) from sysfs/procfs: PCI display controllers
+(NVIDIA called out for the open-module stack), CPU model + Zen 5
+detection, memory, block devices. Persists
+/var/lib/xcyos/firstboot.json. Never installs packages.
+With --capture: copies the files of /sys and /proc that xcy's hardware
+decisions read into DIR as a test fixture; no serial number, UUID or
+address is copied.
+.TP
+.BI "vm-guest [--apply] [--json]"
+Detect the hypervisor (DMI and the CPU hypervisor flag) and, with
+--apply, enable only its guest agent: qemu-ga + spice-vdagentd (KVM),
+vboxservice (VirtualBox), vmtoolsd (VMware). firstboot runs it.
+.TP
+.BI "gpu [status | plan | install | policy] [--multilib] [--json]"
+Detect the GPUs from PCI IDs and choose their drivers: NVIDIA Turing and
+newer get the nvidia branch (open modules, GSP firmware), Maxwell to Volta
+nvidia580, older cards nouveau; AMD and Intel get Mesa Vulkan and VA-API.
+--multilib adds the 32-bit userspace for Steam and Wine. install enables
+the repositories and swaps a conflicting NVIDIA branch. policy runs at
+boot before udev and writes /run/modprobe.d/nvidia.conf: nouveau is only
+blacklisted when the installed driver supports the card and its module is
+built for the running kernel. xcyos.gpu=nouveau|nvidia on the kernel
+command line overrides the choice.
+.TP
+.BI "inspect iso|kernel|initrd|ext FILE | diff A B [--json] [--csv OUT] [--config OUT] [--list OUT]"
+Read images natively: ISO descriptors, El Torito, MBR/GPT and the boot
+layout class, squashfs and ext superblocks, the extent map; a bzImage's
+banner and embedded .config; an initrd's dracut modules and build
+parameters; byte and extent-map differences between two images.
+.TP
+.BI "applets"
+Show the multi-call map: which symlinks dispatch into this binary and
+under which contract. XCYOS_APPLET forces an applet for tests.
+.TP
+.BI "info [--json]"
+Render /usr/share/xcyos/os-info.json.
+.TP
+.BI "x3d [cache|frequency]"
+Read or switch the AMD X3D vcache mode via the amd_x3d_vcache sysfs
+driver (writing requires root).
+.TP
+.BI "scx [status] | on [SCHED] [MODE] | off"
+sched_ext schedulers, opt-in. Without arguments: who is scheduling.
+.B on
+installs Void's scx and scx-loader, writes /etc/scx_loader/config.toml
+and enables the scx-loader service (root); SCHED is lavd (default),
+bpfland, cosmos, rusty or another scx_* scheduler, MODE is auto
+(default), gaming, lowlatency, powersave or server.
+.B off
+disables the service: BORE schedules again.
+.TP
+.BI "profile list | show <name> | apply <name> [--dry-run] | diff <a> <b>"
+Runtime tuning profiles: desktop (default), laptop (battery-conscious),
+unsafe-max (mitigations=off opt-in; cmdline warning printed).
+.TP
+.BI "repo [--json]"
+Client-side repository and signing-key health (xbps.d entries,
+/var/db/xbps/keys, live indexes, package resolution).
+.TP
+.BI "kernel [list [--json]] | cleanup [--dry-run | --yes]"
+Installed-kernel inventory (boot images, module trees, sizes, orphans)
+and safe cleanup: the running and newest kernels are never candidates,
+the default mode is --dry-run, --yes additionally requires root.
+.TP
+.BI "completions bash | zsh | fish"
+Emit a shell completion script generated from the tested command table.
+.TP
+.B tree
+Print the full command hierarchy.
+.TP
+.B version
+Print the version.
+.SS Quality (from xcy help)
+.TP
+.B "xcy gate check | compile | apply | test ACTION | status [\-\-json]"
+The authorization policy (/etc/xcyos/gate.toml compiled to polkit rules, ADR\-X15).
+.TP
+.B "xcy lab sync | test | loop | pkgs [\-\-all] | iso | qa"
+The Void lab VM loop, only what changed; test: the test suite on Linux (checks the VM's clock first); loop: the installer's partition, encryption, format, mount and fstab steps with the real tools on loop devices, without a boot.
+.TP
+.B "xcy lab base | install [\-\-desktop D] | services | guard | guard\-early | fault CASE | matrix | all | cycle | ask MACHINE COMMAND"
+Tests on throwaway VirtualBox machines (ADR\-X33): one install through the installer's screens, snapshotted, and a linked clone of it for every scenario; \-\-jobs N scenarios run at a time, and commands reach the systems under test over a serial channel; \-\-profile NAME|rotate runs them on machines of another shape (firmware, disk bus and size, memory, CPUs, graphics, network; rotate adds four profiled runs of an all\-pairs rotation). fault: power cuts and a cut network (ADR\-X25); not yet in all: a full disk during an update, a full /boot during a kernel update, a damaged repository index, a power cut while the boot menu is written, names down with the network up. matrix: the other desktops, ext4 and xfs, LUKS, GRUB, BIOS. ask: one command as root on a machine a failed scenario left behind. Results go to work/lab/runs/<time>/results.json and summary.txt; the exit status is 1 when a check failed and 3 when only the harness broke.
+.TP
+.B "xcy lab\-agent"
+The guest side of the lab's serial channel: runs the harness's commands as root. It acts only on a machine whose DMI serial number is a lab token, and its service exists only on an image built with \-\-lab.
+.SS Maintenance (from xcy help)
+.TP
+.B "xcy crash [list] [\-\-json] | show ID | remove ID|\-\-all | gc | kernel [show NAME]"
+Crashed programs (records, zstd cores under /var/lib/xcyos/crash) and kernel oops/panic logs kept from pstore (ADR\-X27).
+.SS Desktop (from xcy help)
+.TP
+.B "xcy wallpaper set FILE|COLOR|DIR|default [\-\-cycle MIN] | restore | get"
+The wallpaper every desktop restores.
+.TP
+.B "xcy logs [\-\-boot] [\-\-unit NAME] [\-n N] [\-f]"
+The system log (socklog), filtered.
+.TP
+.B "xcy capture region | screen | window | record start|stop|toggle | ocr | qr | color"
+Screenshots, recording, OCR, QR, colour picker (to the clipboard and ~/Pictures/Screenshots).
+.TP
+.B "xcy nightlight [status] | on | off | auto | manual | temp K | session"
+Night light (wlsunset), schedule from the time zone.
+.TP
+.B "xcy clip [list] [\-\-json] | copy ID | delete ID | clear"
+The clipboard history (cliphist).
+.TP
+.B "xcy usvc [list] | enable | disable | restart | ensure"
+Per\-user services under Turnstile (PipeWire, the update check, the file index).
+.TP
+.B "xcy help [TOPIC]"
+The offline docs in /usr/share/doc/xcyos.
+.TP
+.B "xcy settings export FILE | import FILE [\-\-dry\-run] | reset [\-\-yes]"
+Every xcyOS\-owned user setting in one archive (ADR\-X26).
+.TP
+.B "xcy display outputs | output | mode | scale | position | enabled | keep | revert | apply | watch"
+The monitors; a change reverts in 15 s unless kept.
+.TP
+.B "xcy display profile save|apply|remove NAME | list [\-\-ids] | cycle | hotplug [extend|external|keep]"
+Layouts per monitor set, applied on hotplug (ADR\-X30).
+.TP
+.B "xcy search index | query TEXT [\-\-json] | status"
+File names under HOME for the launcher's / (ADR\-X30).
+.TP
+.B "xcy greeter use tui|graphical | status | mode | info \-\-json"
+The login screen: tuigreet or the graphical greeter.
+.TP
+.B "xcy power alerts [status] | warn|low|critical [PCT] | action [A] | auto [on|off]"
+Battery alerts (20/10/5 %), the critical action.
+.TP
+.B "xcy power inhibit [status] | on | off | toggle"
+Keep awake: the idle steps are held off for this login (Super+Alt+I, the bar's Awake pill).
+.TP
+.B "xcy a11y [status] | on|off FEATURE | get FEATURE | set FEATURE on|off | apply | \-\-rows"
+Screen reader, on\-screen keyboard, magnifier, high\-contrast and large\-text themes (ADR\-X27).
+.TP
+.B "xcy ime [status] | on | off"
+Input methods (fcitx5) per desktop (ADR\-X27).
+.TP
+.B "xcy term [\-\- CMD...]"
+A terminal that works on this machine: the user's choice, then foot, alacritty, kitty and xterm; one that dies at once with a GL or display error is skipped for the session.
+.TP
+.B "xcy welcome [\-\-hints | \-\-autostart]"
+The first\-login guide: what this machine needs, a theme, apps, the firewall. \-\-hints prints the hardware hints; \-\-autostart opens it once per user, never on the live image.
+.TP
+.B "xcy shell [state] | watch [SECS] | schema | status PAGE | act PAGE ACTION | values PAGE | set PAGE ROW [VALUE] | wifi | bt | audio | workspaces | media | emoji"
+The desktop shell's JSON protocol (SHELL\-PROTOCOL.md): the state, the settings pages and their actions.
+.TP
+.B "xcy gaming [status] | on | off"
+A reversible gaming profile.
+.TP
+.B "xcy browser\-ram [status] | on | sync | off | enable | service"
+Browser profiles in RAM, synced back to disk.
+.SS System (from xcy help)
+.TP
+.B "xcy verify [\-\-fix] [\-\-yes] [\-\-json]"
+Installed set vs the defaults of what this system chose; removed defaults stay removed.
+.TP
+.B "xcy pkg add|remove|search|info|list|check|fetch|group|history|undo ..."
+Packages over xbps: did\-you\-mean, parallel prefetch, groups, update check JSON (no root).
+.TP
+.B "xcy pkg hold PKG... | unhold PKG... | held"
+Keep packages at their version (xbps\-pkgdb \-m hold); `xcy update` lists them first.
+.TP
+.B "xcy rollback [N] | \-\-to TAG|previous [\-\-yes] | \-\-list"
+A snapshot becomes the system, or the xcyOS packages move to a frozen release.
+.TP
+.B "xcy track [stable|CHANNEL|TAG] follow a channel or stay on a frozen release"
+(ledger: index= in /etc/xcyos/releases.conf).
+.TP
+.B "xcy input [status] | keyboard layout|variant|options [V] | layouts | repeat\-rate | repeat\-delay | tap | natural\-scroll | accel | apply"
+Keyboard and pointer on every desktop.
+.TP
+.B "xcy locale [status] | list | lang [L] | formats [L]"
+The language and regional formats (root to set).
+.TP
+.B "xcy users [list] | add NAME [\-\-admin] | remove NAME | passwd NAME | admin NAME on|off"
+Accounts and admins; the password on stdin.
+.TP
+.B "xcy zram [status] | size | algo | swappiness | apply"
+Zram size and algorithm, vm.swappiness (root).
+.TP
+.B "xcy privacy [status] | recent [on|off|clear] | mac [random|stable|off]"
+No telemetry; recent files; MAC randomisation.
+.TP
+.B "xcy about [\-\-json] | copy"
+This machine; a redacted summary to the clipboard.
+.TP
+.B "xcy apps [list [\-\-json]] | get ROLE | set ROLE APP [\-\-install] | undo | doctor | mime [\-\-print] | bundle NAME [\-\-install]"
+Default apps as roles (ADR\-X21): browser, files, terminal, editor, image, pdf, video, audio, archive, mail, monitor, mixer; MIME defaults.
+.TP
+.B "xcy open ROLE [ARG...] | PATH start the role's app (keybinds call this); a file"
+Or folder by its MIME type.
+.TP
+.B "xcy keys [\-\-json] [\-\-desktop niri|hyprland|mango|labwc]"
+The key cheat sheet, read from the keybind files.
+.TP
+.B "xcy fingerprint status | enroll [FINGER] | verify | remove | on | off"
+Fingerprint readers (fprintd); on/off: sudo and the lock screen accept a finger (ADR\-X27).
+.TP
+.B "xcy securitykey status | add | remove | on [\-\-second\-factor] | off"
+FIDO2/U2F keys (pam_u2f) for sudo and the lock.
+.TP
+.B "xcy secureboot status | setup | sign"
+Secure Boot with your own keys (sbctl); the kernel hook signs new kernels.
+.TP
+.B "xcy firewall [status] | mode protected|permissive|off | allow PORT[/tcp|/udp]|PRESET | deny ... | presets | killswitch on|off | endpoint add|remove IP | apply"
+A host firewall without nft syntax.
+.TP
+.B "xcy usb [status] | enable [\-\-ports] | disable | mode block|reject | allow|block|reject ID | baseline | diff"
+USBGuard without hand\-written rules; off until turned on.
+.TP
+.B "xcy dns [status] | secure [PROVIDER] | providers | test | off"
+Encrypted DNS through a local resolver; off until turned on.
+.TP
+.B "xcy net [status] | wifi\-backend iwd|wpa | regdom [CC|apply] | powersave [on|off] | bssid [\-\-fix]"
+NetworkManager's Wi\-Fi backend and radio settings.
+.TP
+.B "xcy bt [status] | on | off | scan [SECONDS] | pair|connect|disconnect|forget MAC"
+Bluetooth over bluetoothctl.
+.TP
+.B "xcy timedated [status | zone [ZONE] | zones | ntp [on|off] | rtc [utc|local]]"
+org.freedesktop.timedate1 for runit, so the desktops' date and time settings work without systemd.
+.TP
+.B "xcy apparmor [status] | on [complain|enforce] | off | profiles | profile NAME complain|enforce|disable | denials [N] | reapply"
+AppArmor; off until turned on.
+.TP
+.B "xcy harden [status] | recommended | strict | off | set GROUP on|off | groups | conflicts | malloc [status|test|on [light|default]|off]"
+Kernel hardening switches that undo themselves unless kept.
+.TP
+.B "xcy trial [list] | keep [ID] | revert [ID]"
+Risky system changes on a timer: kept, or undone.
+.SH ENVIRONMENT
+.TP
+.B XCYOS_ROOT
+Root of the xcyOS checkout (default: auto-detected from the
+current directory, up to 4 levels).
+.TP
+.B XCYOS_WORKDIR
+Workspace directory (default: <root>/work).
+.TP
+.B XCYOS_PROGRESS
+fd:N or a file name: xcy install and xcy update write one line per
+phase begin, step and end there (xcyos-progress/1, see docs/XCY.md).
+Both print a table of the time each phase took on standard error.
+.TP
+.B XCYOS_TRACE_RUN
+Set to 1 to print every external command xcy runs, with its duration,
+on standard error.
+.SH FILES
+.TP
+.I /var/log/xcyos/doctor.log
+Boot-health history (xcy doctor --log; the kernel post-install hook
+50-xcyos-health appends events; xcy doctor --trend analyzes it).
+.TP
+.I /usr/share/xcyos/os-info.json
+Schema-versioned OS metadata (aerynOS os-info pattern).
+.TP
+.I /etc/xcyos/cmdline.d/*.conf, /usr/lib/xcyos/cmdline.d/*.conf
+Kernel command line snippets (xcy boot cmdline --explain).
+.SH SEE ALSO
+https://os.xcy.cx;
+.BR xbps-query (1),
+.BR xbps-install (1),
+.BR dkms (8).

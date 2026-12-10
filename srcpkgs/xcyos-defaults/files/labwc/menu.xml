@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  menu.xml - the labwc desktop's menus (SYSTEM TIER, ADR-X24)
+
+  The root menu (right-click on the desktop, Super+Escape) is a pipe menu
+  that `xcy session menu` prints: the xcy actions, the installed
+  applications through labwc-menu-generator, and on the live medium
+  "Install xcyOS" first. A ~/.config/labwc/menu.xml of your own is read
+  after this file.
+-->
+<openbox_menu>
+  <menu id="root-menu" label="" execute="xcy session menu" />
+</openbox_menu>

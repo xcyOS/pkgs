@@ -1,0 +1,38 @@
+# Template file for 'aquamarine'
+# =============================================================================
+# Hyprland's Wayland backend library (DRM/GBM, input, session)
+# C++23. Deps verified from CMakeLists v0.16.0: libseat>=0.8.0,
+# libinput>=1.26.0, wayland-client, wayland-protocols, hyprutils>=0.8.0,
+# pixman-1, libdrm, gbm(mesa), libudev(eudev-libudev-devel),
+# libdisplay-info, hwdata (Void: hwids, which ships hwdata.pc).
+# NOTE: libliftoff was DROPPED as a hard dep in 0.16.x.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.16.0, sha256 verified against the release tarball).
+pkgname=aquamarine
+version=0.16.0
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config hyprwayland-scanner"
+makedepends="hyprutils-devel libinput-devel wayland-devel wayland-protocols libseat-devel pixman-devel libdrm-devel libglvnd-devel libgbm-devel eudev-libudev-devel libdisplay-info-devel hwids"
+short_desc="Hyprland Wayland backend library"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/aquamarine"
+distfiles="https://github.com/hyprwm/aquamarine/archive/refs/tags/v${version}.tar.gz"
+checksum=42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c
+
+aquamarine-devel_package() {
+        # the .pc files require every library the package links (Void idiom)
+        depends="${sourcepkg}>=${version}_${revision} ${makedepends}"
+        short_desc+=" - development files"
+        pkg_install() {
+                vmove usr/include
+                # not every release installs a CMake package config
+                if [ -d "${DESTDIR}/usr/lib/cmake" ]; then
+                        vmove usr/lib/cmake
+                fi
+                vmove "usr/lib/*.so"
+                vmove usr/lib/pkgconfig
+        }
+}

@@ -1,0 +1,51 @@
+# Template file for 'libcava'
+# =============================================================================
+# cava's audio-visualiser core as a shared library with headers and a
+# pkg-config file (libcava.pc), from LukashonakV/cava, the fork cava's
+# author points library users to. Void's cava package builds only the
+# program (no library, headers or .pc), and caelestia-shell's plugin links
+# libcava (plugin/src/Caelestia/Services/cavaprovider.cpp). ADR-X29.
+#
+# build_target=lib only, and no console font: the program and its font
+# stay Void's cava package, so the two never own the same file.
+pkgname=libcava
+version=1.0.0
+revision=1
+build_style=meson
+wrksrc="cava-${version}"
+# -Db_lto=false and the assembler include path below: cava embeds its
+# default config, shaders and themes with .incbin and paths relative to
+# the source root. From meson's build directory (and from LTO's temporary
+# directory) the assembler did not find them: "file not found:
+# example_files/config" in the first lab build.
+configure_args="-Dbuild_target=lib -Dcava_font=false -Db_lto=false"
+hostmakedepends="pkg-config"
+makedepends="fftw-devel iniparser-devel pipewire-devel"
+short_desc="Audio visualiser core of cava as a library"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="MIT"
+homepage="https://github.com/LukashonakV/cava"
+changelog="https://github.com/LukashonakV/cava/releases/tag/${version}"
+distfiles="https://github.com/LukashonakV/cava/archive/refs/tags/${version}.tar.gz>libcava-${version}.tar.gz"
+checksum=437df0a29e52e555357a06238f4c5cbe6d51b5dd4225700cb7adbb19d8bb9474
+# ^ verified 2026-12-08 against tag 1.0.0 (released as libcava-1.0.0,
+#   2026-07-20)
+
+pre_configure() {
+	export CFLAGS+=" -Wa,-I${wrksrc}"
+	export LDFLAGS+=" -Wa,-I${wrksrc}"
+}
+
+post_install() {
+	vlicense LICENSE
+}
+
+libcava-devel_package() {
+	depends="${sourcepkg}>=${version}_${revision} fftw-devel"
+	short_desc+=" - development files"
+	pkg_install() {
+		vmove usr/include
+		vmove usr/lib/pkgconfig
+		vmove "usr/lib/*.so"
+	}
+}

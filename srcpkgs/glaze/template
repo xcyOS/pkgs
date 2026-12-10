@@ -1,0 +1,27 @@
+# Template file for 'glaze'
+# =============================================================================
+# Extremely fast, in-memory JSON and interface library (header-only)
+# Header-only. Carried because Hyprland v0.57.2 CMakeLists does
+# find_package(glaze) with a FetchContent fallback pinned to
+# EXACTLY v7.2.0 -- and xbps-src builds are network-isolated, so
+# FetchContent would fail. Packaging it keeps builds offline and
+# reproducible. Upstream: stephenberry/glaze (NOT hyprwm).
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 7.2.0, sha256 verified against the release tarball).
+pkgname=glaze
+version=7.2.0
+revision=1
+build_style=cmake
+# developer mode (on for a top-level build) fetches test deps with git,
+# which the build root has no network or git for (first Void build)
+configure_args="-DCMAKE_BUILD_TYPE=Release -Dglaze_DEVELOPER_MODE=OFF -DBUILD_TESTING=OFF -Dglaze_ENABLE_FUZZING=OFF"
+hostmakedepends="cmake ninja"
+makedepends=""
+short_desc="Fast JSON/interface library (headers)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="MIT"
+homepage="https://github.com/stephenberry/glaze"
+distfiles="https://github.com/stephenberry/glaze/archive/refs/tags/v${version}.tar.gz"
+checksum=17dba19ae63ae48f94994f00d49d5cb3c8f1306db1046c534c4828662490b7d4
+# header-only: one package (a -devel split left the main package empty,
+# which xbps-src refuses; first Void build)

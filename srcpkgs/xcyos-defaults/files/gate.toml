@@ -1,0 +1,54 @@
+# /etc/xcyos/gate.toml - who may do what, with or without a password.
+#
+# xcyOS authorization policy (ADR-X15). After editing, run:
+#   sudo xcy gate apply      compile to /etc/polkit-1/rules.d/49-xcy-gate.rules
+#   xcy gate test ACTION --group wheel     see which rule decides an action
+#   xcy gate status          is what polkit loads what this file says?
+#
+# Rules are tried in name order; the first that matches decides. An action
+# no rule matches keeps the defaults its package declares
+# (/usr/share/polkit-1/actions/*.policy).
+#
+#   result  = yes | no | auth_self | auth_self_keep | auth_admin | auth_admin_keep
+#             (*_keep remembers a successful password for a few minutes)
+#   group   = only members of this group (optional)
+#   session = active (a local session in the foreground, the default) | any
+#   actions = action ids; a trailing * matches every id with that prefix
+
+[admin]
+# whose password "auth_admin" asks for
+groups = ["wheel"]
+
+[rule.10-wheel-desktop]
+# everyday desktop actions for an administrator at the machine: networks,
+# removable media, power
+result = "yes"
+group = "wheel"
+session = "active"
+actions = [
+    "org.freedesktop.NetworkManager.*",
+    "org.freedesktop.udisks2.filesystem-mount",
+    "org.freedesktop.udisks2.filesystem-mount-system",
+    "org.freedesktop.udisks2.eject-media",
+    "org.freedesktop.udisks2.power-off-drive",
+    "org.freedesktop.login1.power-off",
+    "org.freedesktop.login1.reboot",
+    "org.freedesktop.login1.suspend",
+    "org.freedesktop.login1.hibernate",
+]
+
+[rule.20-wheel-admin]
+# changes to disks, encrypted volumes and running programs as root ask for
+# the administrator's password once, then remember it for a few minutes
+result = "auth_admin_keep"
+group = "wheel"
+session = "active"
+actions = [
+    "org.freedesktop.policykit.exec",
+    "org.freedesktop.udisks2.modify-device",
+    "org.freedesktop.udisks2.encrypted-unlock",
+    "org.freedesktop.Flatpak.*",
+    # firmware updates (fwupd, ADR-X27): the same answer under polkitd
+    # and under xcyos-gate, which does not run fwupd's own rules file
+    "org.freedesktop.fwupd.*",
+]

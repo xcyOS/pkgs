@@ -1,0 +1,23 @@
+# cobalt-night — the xcyOS dark default (curated palette, ADR-031)
+[palette]
+accent     = "#58a6ff"
+background = "#0d1117"
+foreground = "#e6edf3"
+muted      = "#8b949e"
+selection  = "#1f6feb"
+border     = "#30363d"
+success    = "#3fb950"
+warning    = "#d29922"
+error      = "#f85149"
+
+[meta]
+name  = "cobalt-night"
+dark  = true
+# toolkit names (ADR-X22): GTK, Qt, icons, the cursor and fonts follow
+# the theme; a theme without these keys gets the same values
+gtk         = "Adwaita-dark"
+icons       = "Papirus-Dark"
+cursor      = "Adwaita"
+cursor_size = 24
+font        = "Noto Sans 11"
+font_mono   = "DejaVu Sans Mono 10"

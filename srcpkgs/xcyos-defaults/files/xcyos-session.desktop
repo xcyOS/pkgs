@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS Session
+Comment=Hyprland via the xcyOS session wrapper (dbus + seat)
+Exec=xcyos-session
+Type=Application
+DesktopNames=Hyprland

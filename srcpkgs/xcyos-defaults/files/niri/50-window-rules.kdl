@@ -1,0 +1,27 @@
+// 50-window-rules.kdl -- window rules (SYSTEM TIER)
+//
+// xcyOS defaults for the scrollable tiling model: dialogs and floaters
+// stay floating; games get the whole screen; the launcher/lock screens
+// are exempt from tiling (layer-shell handles them, but be explicit for
+// X11 clients through xwayland-satellite).
+
+window-rule {
+    match app-id="^fuzzel$"
+    open-floating true
+}
+window-rule {
+    match app-id="^walker$"
+    open-floating true
+}
+// games: fullscreen by default (Steam, native, Wine)
+window-rule {
+    match app-id="^steam_app_.*" is-active=true
+    open-fullscreen true
+}
+// pipewire/pavucontrol: small floater
+window-rule {
+    match app-id="^pavucontrol$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}

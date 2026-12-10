@@ -1,0 +1,27 @@
+# Template file for 'xcyos-labwc'
+# =============================================================================
+# ADR-X24: the labwc desktop flavor meta-package. A flavor is a package set,
+# not a fork (ADR-055): this pulls the labwc session and its companions;
+# xcyos-defaults carries the system tier (/usr/share/xcyos/defaults/labwc,
+# linked from /etc/xdg/labwc); the live ISO builds with `--live labwc`.
+# labwc draws with pixman when the machine has no usable 3D, so this is
+# also the session every GL desktop falls back to.
+pkgname=xcyos-labwc
+version=0.9
+revision=1
+metapackage=yes
+# qt6ct, adwaita-icon-theme (the cursor), gsettings-desktop-schemas and
+# dconf: the toolkit glue of `xcy theme set` (ADR-X22)
+depends="labwc labwc-menu-generator Waybar hyprlock swayidle swaybg fuzzel foot
+ dunst grim slurp wl-clipboard cliphist wlsunset wlr-randr kanshi
+ xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
+ polkit-gnome brightnessctl playerctl libnotify quickshell
+ qt6-declarative qt6-wayland qt6-svg
+ qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
+ xcyos-defaults>=0.11_27 xcy>=0.9.0"
+short_desc="xcyOS labwc desktop flavor (light stacking Wayland, software-rendering fallback)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+# The audio stack (pipewire, wireplumber, alsa-pipewire) is listed in the
+# flavor manifest (xcyos-mklive/packages.labwc.txt), not in this metapackage.

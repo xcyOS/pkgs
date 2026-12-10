@@ -1,0 +1,38 @@
+// waybar.jsonc -- the mango desktop's bar (SYSTEM TIER, ADR-X17)
+//
+// Started by 40-autostart.conf with this file; the style is the user's
+// ~/.config/waybar/style.css, which imports xcy-colors.css (the xcy
+// theme engine writes it), shared with the Hyprland desktop. mango's tags come through
+// the ext-workspace protocol (Waybar >= 0.14).
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 6,
+    "modules-left": ["ext/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "network", "battery", "tray"],
+    "ext/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-id": true
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}"
+    },
+    "pulseaudio": {
+        "format": "{volume}%",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+    "network": {
+        "format-wifi": "{essid}",
+        "format-ethernet": "wired",
+        "format-disconnected": "offline"
+    },
+    "battery": {
+        "format": "{capacity}%"
+    },
+    "tray": {
+        "spacing": 6
+    }
+}

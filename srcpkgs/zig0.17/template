@@ -1,0 +1,27 @@
+# Template file for 'zig0.17'
+# =============================================================================
+# ADR-X16: the Zig toolchain Ly needs. Ly 1.5 requires Zig 0.17 and Void
+# ships 0.13, so xcyOS repackages the official 0.17 release build (a static
+# binary plus its standard library) under its own name: it never shadows
+# Void's zig, and it is a build-only host dependency of `ly`.
+pkgname=zig0.17
+version=0.17.1
+revision=1
+archs="x86_64"
+short_desc="Zig 0.17 compiler, official release build (build dependency of Ly)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="MIT"
+homepage="https://ziglang.org"
+distfiles="https://ziglang.org/download/${version}/zig-x86_64-linux-${version}.tar.xz"
+checksum=3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+# ^ the sha256 ziglang.org publishes in download/index.json (2026-12-05)
+nostrip=yes
+noshlibprovides=yes
+
+do_install() {
+	vmkdir usr/lib/zig0.17
+	cp -a zig lib ${DESTDIR}/usr/lib/zig0.17/
+	vmkdir usr/bin
+	ln -s /usr/lib/zig0.17/zig ${DESTDIR}/usr/bin/zig0.17
+	vlicense LICENSE
+}

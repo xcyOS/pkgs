@@ -1,0 +1,41 @@
+# autostart -- session daemons of the labwc desktop (SYSTEM TIER, ADR-X24)
+#
+# labwc runs this with sh once it has read its config (from
+# /etc/xdg/labwc/autostart, a symlink to /usr/share/xcyos/defaults/labwc).
+# With merge-config labwc also runs a ~/.config/labwc/autostart: put only
+# your own additions there, never these lines again.
+#
+# The session model of every xcyOS desktop: the LAUNCHER (xcyos-session)
+# owns the seat and the D-Bus session; the COMPOSITOR owns its user
+# daemons. The same steps as niri, Hyprland and mango; every long-running
+# one ends in '&'.
+
+# the desktop is up: boot QA and the boot guard read this marker
+xcyos-session --ready &
+# apps D-Bus starts (portals) need the session's display (Odyssey's lesson)
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE &
+# audio and the update check are Turnstile user services (`xcy usvc`)
+xcy usvc ensure &
+# the desktop shell: bar, launcher, notifications, lock, OSD, settings
+# (ADR-X20; `xcy shell use` chooses which; Waybar + dunst are the classic
+# fallback, installed but not started here). Without 3D it runs with
+# QT_QUICK_BACKEND=software, which xcyos-session set.
+xcy shell launch labwc &
+xcy wallpaper restore &
+# idle: dim, lock, suspend (timeouts: `xcy power idle`)
+xcy power idle run labwc &
+# polkit agent: the password prompt of auth_* actions (xcy gate, ADR-X15)
+xcy shell polkit-agent &
+wl-paste --watch cliphist store &
+xcy nightlight session &
+# the keyboard, pointer and monitors the settings pages kept (ADR-X26)
+xcy input apply &
+xcy display watch &
+# the packages' XDG autostart entries, once; what this tier starts is
+# refused (ADR-X21)
+xcy session autostart &
+# first login: the welcome guide, once per user
+xcy welcome --autostart &
+# once the shell answers: why this desktop draws in software (when it
+# does), and on the live medium how to install
+xcy session notice &

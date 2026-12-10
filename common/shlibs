@@ -1,0 +1,11 @@
+# shared libraries of the packages the overlay shadows or adds:
+# `xcy bootstrap` replaces Void's lines for these libraries in
+# void-packages common/shlibs. One line per soname, as in Void's file.
+libhyprutils.so.13 hyprutils-0.14.4_1
+libhyprlang.so.2 hyprlang-0.6.8_1
+libhyprcursor.so.0 hyprcursor-0.1.14_1
+libhyprgraphics.so.6 hyprgraphics-0.7.0_1
+libaquamarine.so.15 aquamarine-0.16.0_1
+libhyprwire.so.3 hyprwire-0.3.1_1
+libhyprtoolkit.so.7 hyprtoolkit-0.7.0_1
+libcava.so.1 libcava-1.0.0_1

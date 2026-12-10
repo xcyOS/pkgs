@@ -1,0 +1,30 @@
+# Template file for 'hyprpolkitagent'
+# =============================================================================
+# Hyprland's polkit authentication agent
+# C++23. Since 0.2.x this is a Qt-FREE agent rendered through the
+# toolkit stack (pass-3 verified: no Qt pkg-config deps -- only
+# hyprutils, hyprtoolkit, hyprgraphics, hyprlang, pixman-1, libdrm,
+# sdbus-c++>=2). The polkit daemon itself comes from Void.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.2.0, sha256 verified against the release tarball).
+pkgname=hyprpolkitagent
+version=0.2.0
+revision=1
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake ninja pkg-config"
+makedepends="hyprutils-devel hyprtoolkit-devel hyprgraphics-devel hyprlang-devel pixman-devel libdrm-devel sdbus-c++-devel aquamarine-devel"
+short_desc="Hyprland polkit authentication agent"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprpolkitagent"
+distfiles="https://github.com/hyprwm/hyprpolkitagent/archive/refs/tags/v${version}.tar.gz"
+checksum=dcb1147e28efe03f308513f9dad69ab54e3cb9eca38795c4498d968b4f5ec602
+
+post_install() {
+	# upstream installs the agent outside PATH (libexec); the Hyprland
+	# tier starts it by name, so expose it in /usr/bin (which the package
+	# has no other reason to create: the first Void build failed there)
+	vmkdir usr/bin
+	ln -sf /usr/libexec/hyprpolkitagent ${DESTDIR}/usr/bin/hyprpolkitagent
+}

@@ -1,0 +1,32 @@
+# Template file for 'xcyos-base-system'
+# =============================================================================
+# Metapackage consumed by the ISO build (mklive -b xcyos-base-system), the
+# installer, and users installing "the xcyOS layer" on a stock Void machine.
+#
+# It carries Void's base-system dependency list (base-system 0.114) WITHOUT
+# `linux`: depending on base-system itself pulled Void's stock kernel
+# (linux -> linux6.18) onto every xcyOS image and install next to
+# xcyos-kernel. `xcy selftest` compares this list with Void's current
+# base-system so a change upstream is noticed. The desktop layer is not in
+# the base, so servers and minimal images can use the kernel layer alone.
+pkgname=xcyos-base-system
+version=1.2
+revision=2
+metapackage=yes
+short_desc="xcyOS base system metapackage (kernel + runtime defaults)"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-2-Clause"
+homepage="https://os.xcy.cx"
+
+depends="base-files ncurses coreutils findutils diffutils libgcc dash bash
+ grep gzip file sed gawk less util-linux which tar man-pages mdocml shadow
+ e2fsprogs btrfs-progs xfsprogs f2fs-tools dosfstools procps-ng tzdata
+ pciutils usbutils iana-etc openssh dhcpcd kbd iproute2 iputils iw
+ wpa_supplicant xbps nvi sudo wifi-firmware void-artwork traceroute ethtool
+ kmod acpid eudev runit-void removed-packages glibc-locales linux-base
+ xcyos-kernel xcyos-defaults xcy xcyos-keyring"
+# xcyos-keyring (2026-12-06): the repository key as a package, so a key
+# rotation reaches installed systems as an update (Ryoku: ryoku-keyring).
+# xcy joined in v5: the toolchain (doctor, migrate, theme, menu, svc) is part
+# of "the xcyOS layer" -- `xcy doctor` is the post-install acceptance test
+# and /etc/profile.d/xcyos-migrate.sh expects it on PATH.

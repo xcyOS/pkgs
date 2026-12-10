@@ -1,0 +1,57 @@
+# Template file for 'hyprland'
+# =============================================================================
+# Highly customizable dynamic tiling Wayland compositor
+# C++26 (CMAKE_CXX_STANDARD 26). Void ships gcc 14.2 / libstdc++ 14, which
+# lacks several C++26 library features Hyprland uses (std::string_view
+# subview, std::variant::visit member, vector::insert_range, #embed).
+# xcyOS (ADR-X01, revised 2026-12-05) carries the C++23 compatibility
+# patch set from the OCO community repository (oco/srcpkgs/hyprland,
+# hyprland 0.57.2_4, BSD-2-Clause like void-packages), which builds this
+# exact version on stock Void. #embed is replaced by an xxd-generated header
+# in pre_configure. Built with clang 21 (upstream CI compiler). CMake >= 3.30.
+# VERIFY-AT-BUILD: first xcyOS build of this patch set.
+# Runs scripts/generateShaderIncludes.sh at configure (python3) and
+# stamps git info when available (git).
+# Required pkg-config deps verified from v0.57.2 CMakeLists:
+# lua>=5.5 <5.6 (line 292 pkg_search_module LUA REQUIRED -- the embedded
+#   config interpreter; MISSED in v5, caught in pass 6; Void ships lua55),
+# aquamarine>=0.15.0, hyprlang>=0.6.7, hyprcursor>=0.1.7,
+# hyprutils>=0.14.3, hyprgraphics>=0.5.1, hyprland-protocols>=0.8.0,
+# xkbcommon, uuid, wayland-server, wayland-protocols, cairo, pango,
+# pangocairo, pixman-1, xcursor, libdrm, libinput, libeis-1.0, gbm,
+# gio-2.0, re2, muparser, lcms2, libcanberra, udis86>=1.7.2,
+# epoll-shim+libinotify (BSD-only, auto-skipped on Linux),
+# glslang (find_package CONFIG; VERIFY-AT-BUILD: Void's glslang-devel
+# must ship glslangConfig.cmake), glaze (ours, v7.2.0).
+# udis86 falls back to vendored subprojects/ if the .pc is absent.
+# Version + checksum refreshed by scripts/sync-hyprland.sh (pass 3,
+# 2026-11-26: 0.57.2, sha256 verified against the release tarball).
+pkgname=hyprland
+version=0.57.2
+revision=2
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++"
+hostmakedepends="cmake ninja pkg-config python3 git clang xxd glslang-devel SPIRV-Tools-devel udis86-devel hyprwayland-scanner hyprland-protocols"
+makedepends="lua55-devel aquamarine-devel hyprlang-devel hyprcursor-devel hyprgraphics-devel hyprutils-devel hyprland-protocols glaze libxkbcommon-devel libuuid-devel wayland-devel wayland-protocols cairo-devel pango-devel pixman-devel libXcursor-devel libdrm-devel libinput-devel libei-devel libglvnd-devel libgbm-devel glib-devel re2-devel muparser-devel lcms2-devel libcanberra-devel
+ libxcb-devel xcb-util-wm-devel xcb-util-errors-devel gtest-devel hyprwire-devel
+ tomlplusplus-devel readline-devel"
+depends="xdg-desktop-portal-hyprland"
+short_desc="Dynamic tiling Wayland compositor"
+maintainer="xcyOS Project <https://github.com/xcycx/xcyOS-pkgs>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/Hyprland"
+distfiles="https://github.com/hyprwm/Hyprland/archive/refs/tags/v${version}.tar.gz"
+checksum=0cdb163cb560bef78b24a9b54d23a5ebe96028a614eb215ea13ecfcc82d305fb
+
+pre_configure() {
+	# patches/03-fix-embed-hyprland.lua.patch replaces #embed with this header
+	xxd -i -n EXAMPLE_CONFIG_BYTES_LUA example/hyprland.lua > src/config/lua/example_config_lua_data.h
+}
+
+post_install() {
+	# one login entry per desktop: xcyos-defaults ships xcyos-hyprland.desktop
+	# (through xcyos-session); hyprland-uwsm.desktop needs systemd, and the
+	# bare hyprland.desktop skips the xcyOS session setup
+	rm -f ${DESTDIR}/usr/share/wayland-sessions/hyprland.desktop
+	rm -f ${DESTDIR}/usr/share/wayland-sessions/hyprland-uwsm.desktop
+}
