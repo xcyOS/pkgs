@@ -16,9 +16,9 @@
 #     --locked builds exactly that.
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=xcywm
-version=0.22.1.1
+version=0.22.1.2
 revision=1
-_commit=dfb9d92b66eca1d736e603a0a5c1695db4d5bf2d
+_commit=f5a4c76f9c9bf7b66a447686f8adc7014c199946
 build_style=cargo
 build_helper="qemu"
 hostmakedepends="pkg-config"
@@ -31,7 +31,7 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/xcyOS/xcywm"
 wrksrc="xcywm-${_commit}"
 distfiles="https://github.com/xcyOS/xcywm/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=9794b0df1b04ba625aa9aa2078451dda8b18bc40da4e928ac63f8bb004e53e9c
+checksum=e721d5dbb5ae4e680676505f0e8e3662f0846f39ce6a97d8726eca9feeb0c8f1
 # ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/xcywm/template
 
 pre_check() {

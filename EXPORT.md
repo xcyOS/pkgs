@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `e6366f4f67d007d92142562758f6556e81e84c98`
+* source commit: `5837a04528589ea8372c3982114f84e73d34f810`
 * files: 268
 
 ## SHA-256 of every file
@@ -62,7 +62,7 @@ c40a39e8377210d242a9c10a2664340c03c704034fcae461c30349d73a3333f0  srcpkgs/qt6-m3
 401128fc6b13f617f2a787fdb740a5e0b0cc2d4363657dc7caff881b04d8d633  srcpkgs/walker/template
 4717fce15a170d4adc11967a96ad385e0ff268abbb0286a2b3fc12ba380382e6  srcpkgs/xcy-apps/template
 2f5f77a4734e375d2f93ae5fe4e6756788483b1ab9ed50bb49a3c12dd7550e0a  srcpkgs/xcy-files
-66d4b460f2bf3ff7c1adbd31d1ac3d241085476d732c5c2f64a39b362cbfea93  srcpkgs/xcy-login/template
+7b2ea6c5cba30683a75a4abd9158b0b8ccf6ec1972d5576a2cb0b59b06131972  srcpkgs/xcy-login/template
 2f5f77a4734e375d2f93ae5fe4e6756788483b1ab9ed50bb49a3c12dd7550e0a  srcpkgs/xcy-play
 2f5f77a4734e375d2f93ae5fe4e6756788483b1ab9ed50bb49a3c12dd7550e0a  srcpkgs/xcy-shot
 2f5f77a4734e375d2f93ae5fe4e6756788483b1ab9ed50bb49a3c12dd7550e0a  srcpkgs/xcy-view
@@ -274,7 +274,7 @@ acdb36be8d7076c6aef6d5c2b97cf0a0bcc479e8ac86aa5ccb78efb3e437752e  srcpkgs/xcyos-
 17317f6b8a6ffc1176287ba4624258df3d99d73d82ee45327b8375f3a2f6df8b  srcpkgs/xcyos-niri/template
 62c90423883286cd8c42e435bde31d0c16d5a4cfbfec21c76a4d476316a914a8  srcpkgs/xcyos-xcywm/template
 0f26ae77332154432dbd7d94fd4feb3a499f1776fd39523404acb5454197f993  srcpkgs/xcyshell/template
-6754a63c893319352ad89dd80c51ec3579e60b2e8da0a2468e5cfda169752e50  srcpkgs/xcywm/template
+9245151e991e3d0a2256cb5b24672c1f3046119986643c6cafc28572c0740446  srcpkgs/xcywm/template
 a0d906ebcea5e83f98c77dd3a09cc54d376668bb29dc54a553c031a7dcaac380  srcpkgs/xdg-desktop-portal-hyprland/template
 7f7a72981a6de385c56a60c34eb14cf7c77b80f77d7fd21e7329847bf2902a97  srcpkgs/zig0.17/template
 ```
