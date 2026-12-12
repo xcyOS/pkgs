@@ -1,48 +1,50 @@
-# Template file for 'xcywm'
+# Template file for 'syndr'
 # =============================================================================
-# xcywm: the xcyOS compositor, a fork of driftwm (Klim Kostiuk, GPL-3.0-or-later)
-# kept at github.com/xcyOS/xcywm. The fork is runit-native: a system config
-# tier in $XDG_CONFIG_DIRS (xcyos-defaults ships /etc/xdg/xcywm/config.toml),
+# syndr: the xcyOS compositor, a fork of driftwm (Klim Kostiuk, GPL-3.0-or-later)
+# kept at github.com/xcyOS/syndr. The fork is runit-native: a system config
+# tier in $XDG_CONFIG_DIRS (xcyos-defaults ships /etc/xdg/syndr/config.toml),
 # session variables handed to Turnstile's user services, and the systemd user
 # units left out (`make install SYSTEMD=1` is for systemd distributions).
 #
-#   * NO xcywm.desktop: xcyos-defaults ships the one login entry,
-#     xcyos-xcywm.desktop -> `xcyos-session xcywm`, like niri's.
-#     xcywm-session stays installed for a plain Void system.
-#   * xcywm-portals.conf is installed where upstream puts it
+#   * NO syndr.desktop: xcyos-defaults ships the one login entry,
+#     xcyos-syndr.desktop -> `xcyos-session syndr`, like niri's.
+#     syndr-session stays installed for a plain Void system.
+#   * syndr-portals.conf is installed where upstream puts it
 #     (/usr/share/xdg-desktop-portal); the xcyOS choice is xcyos-defaults'
 #     copy in /etc/xdg, read first (the mango lesson: never the same path).
 #   * smithay is a pinned git dependency: Cargo.lock holds the revision, and
 #     --locked builds exactly that.
 #   * distfiles pin a commit until the fork tags its own releases.
-pkgname=xcywm
-version=0.22.1.2
+pkgname=syndr
+version=0.22.1.3
 revision=1
-_commit=f5a4c76f9c9bf7b66a447686f8adc7014c199946
+_commit=53e9f5b98aa4d01a4bf1960bdc259badca628648
 build_style=cargo
 build_helper="qemu"
 hostmakedepends="pkg-config"
 makedepends="eudev-libudev-devel libxkbcommon-devel libinput-devel libgbm-devel
  libdisplay-info-devel libseat-devel pixman-devel wayland-devel"
 depends="dbus xwayland-satellite"
+# renamed 2026-12-12 (ADR-X54): installing syndr takes the old package off
+replaces="xcywm>=0"
 short_desc="Trackpad-first infinite canvas Wayland compositor (the xcyOS desktop)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-3.0-or-later"
-homepage="https://github.com/xcyOS/xcywm"
-wrksrc="xcywm-${_commit}"
-distfiles="https://github.com/xcyOS/xcywm/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=e721d5dbb5ae4e680676505f0e8e3662f0846f39ce6a97d8726eca9feeb0c8f1
-# ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/xcywm/template
+homepage="https://github.com/xcyOS/syndr"
+wrksrc="syndr-${_commit}"
+distfiles="https://github.com/xcyOS/syndr/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
+checksum=89cecc497c020a5de9945f359112494688e21fd857b21b085ffc00918f4d2d5c
+# ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/syndr/template
 
 pre_check() {
 	export XDG_RUNTIME_DIR=$(mktemp -d "$wrksrc/runtime.XXXXXX")
 }
 
 do_install() {
-	vbin target/${RUST_TARGET}/release/xcywm
-	vbin resources/xcywm-session
-	vinstall resources/xcywm-portals.conf 644 usr/share/xdg-desktop-portal
-	vinstall config.reference.toml 644 usr/share/xcywm
+	vbin target/${RUST_TARGET}/release/syndr
+	vbin resources/syndr-session
+	vinstall resources/syndr-portals.conf 644 usr/share/xdg-desktop-portal
+	vinstall config.reference.toml 644 usr/share/syndr
 	local f rel dir
 	for f in extras/wallpapers/*.glsl extras/wallpapers/*/*.glsl; do
 		[ -e "$f" ] || continue
@@ -51,7 +53,7 @@ do_install() {
 		*/*) dir="/${rel%/*}" ;;
 		*) dir= ;;
 		esac
-		vinstall "$f" 644 "usr/share/xcywm/wallpapers${dir}"
+		vinstall "$f" 644 "usr/share/syndr/wallpapers${dir}"
 	done
 	vlicense LICENSE
 	vdoc NOTICE

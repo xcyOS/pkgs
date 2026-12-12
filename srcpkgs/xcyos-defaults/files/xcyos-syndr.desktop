@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xcyOS (syndr)
+Comment=The xcyOS desktop — syndr (infinite canvas) and yarro via the native session wrapper
+Exec=xcyos-session syndr
+Type=Application
+DesktopNames=syndr

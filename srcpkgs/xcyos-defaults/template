@@ -1,7 +1,7 @@
 # Template file for 'xcyos-defaults'
 pkgname=xcyos-defaults
 version=0.11
-revision=39
+revision=40
 # xcy (>=0.8): the session launcher, kernel hooks and runit services are
 # xcy APPLET SYMLINKS (v6 multi-call binary, ADR-036) -- the binary must
 # be present for the symlinks to resolve. runit-void ships vlogger, the
@@ -15,7 +15,7 @@ conf_files="/etc/sv/xcyos-zram/conf /etc/sv/xcyos-firstboot/conf
  /etc/xdg/xdg-desktop-portal/hyprland-portals.conf
  /etc/xdg/xdg-desktop-portal/labwc-portals.conf
  /etc/xdg/xdg-desktop-portal/mango-portals.conf
- /etc/xdg/xdg-desktop-portal/xcywm-portals.conf
+ /etc/xdg/xdg-desktop-portal/syndr-portals.conf
  /etc/nvidia/nvidia-application-profiles-rc.d/50-xcyos-wayland-compositors.json"
 short_desc="xcyOS runtime defaults (identity, sysctl, services, session autostart, desktop tiers, desktop shell, menu, themes)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
@@ -250,18 +250,18 @@ do_install() {
         # the labwc package's bare session entry stays out of the greeters
         vinstall ${FILESDIR}/xbps-d-noextract-labwc.conf 644 usr/share/xbps.d 18-xcyos-labwc.conf
 
-        # ---- the XCYWM tier (the xcyOS desktop, 2026-12-10) ------------------
-        # xcywm reads one config file: ~/.config/xcywm/config.toml, else the
-        # first xcywm/config.toml in $XDG_CONFIG_DIRS (the fork's system
+        # ---- the SYNDR tier (the xcyOS desktop, 2026-12-10) ------------------
+        # syndr reads one config file: ~/.config/syndr/config.toml, else the
+        # first syndr/config.toml in $XDG_CONFIG_DIRS (the fork's system
         # tier). Like labwc's, the file lives with the other tiers and
-        # /etc/xdg/xcywm/config.toml links to it (a file there replaces it
+        # /etc/xdg/syndr/config.toml links to it (a file there replaces it
         # for every user). It carries the session autostart.
-        vinstall ${FILESDIR}/xcywm/config.toml 644 usr/share/xcyos/defaults/xcywm config.toml
-        vmkdir etc/xdg/xcywm
-        ln -sf /usr/share/xcyos/defaults/xcywm/config.toml ${DESTDIR}/etc/xdg/xcywm/config.toml
-        # its portals (wlr screencast, the keyring), read before the xcywm
+        vinstall ${FILESDIR}/syndr/config.toml 644 usr/share/xcyos/defaults/syndr config.toml
+        vmkdir etc/xdg/syndr
+        ln -sf /usr/share/xcyos/defaults/syndr/config.toml ${DESTDIR}/etc/xdg/syndr/config.toml
+        # its portals (wlr screencast, the keyring), read before the syndr
         # package's own file in /usr/share
-        vinstall ${FILESDIR}/xcywm-portals.conf 644 etc/xdg/xdg-desktop-portal xcywm-portals.conf
+        vinstall ${FILESDIR}/syndr-portals.conf 644 etc/xdg/xdg-desktop-portal syndr-portals.conf
 
         # ---- v7: the session selection plane (ADR-046) ----------------------
         # Both compositors get wayland-sessions entries (greetd/DM list
@@ -271,7 +271,7 @@ do_install() {
         vinstall ${FILESDIR}/xcyos-hyprland.desktop 644 usr/share/wayland-sessions xcyos-hyprland.desktop
         vinstall ${FILESDIR}/xcyos-niri.desktop 644 usr/share/wayland-sessions xcyos-niri.desktop
         vinstall ${FILESDIR}/xcyos-mango.desktop 644 usr/share/wayland-sessions xcyos-mango.desktop
-        vinstall ${FILESDIR}/xcyos-xcywm.desktop 644 usr/share/wayland-sessions xcyos-xcywm.desktop
+        vinstall ${FILESDIR}/xcyos-syndr.desktop 644 usr/share/wayland-sessions xcyos-syndr.desktop
         vinstall ${FILESDIR}/xcyos-labwc.desktop 644 usr/share/wayland-sessions xcyos-labwc.desktop
         vinstall ${FILESDIR}/session.conf 644 etc/xcyos session.conf
 
