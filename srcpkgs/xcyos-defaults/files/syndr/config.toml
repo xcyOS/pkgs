@@ -1,28 +1,28 @@
-# xcywm system config -- the xcyOS desktop (SYSTEM TIER)
+# syndr system config -- the xcyOS desktop (SYSTEM TIER)
 #
-# Installed as /usr/share/xcyos/defaults/xcywm/config.toml; /etc/xdg/xcywm/
+# Installed as /usr/share/xcyos/defaults/syndr/config.toml; /etc/xdg/syndr/
 # config.toml is a symlink to it (replace the link with a file to change it
-# for every user). xcywm reads this file only while ~/.config/xcywm/
+# for every user). syndr reads this file only while ~/.config/syndr/
 # config.toml does not exist: a user config replaces it whole, so copy this
 # file there and keep the autostart list when you start your own.
-# Every other setting is xcywm's default: /usr/share/xcywm/config.reference.toml
+# Every other setting is syndr's default: /usr/share/syndr/config.reference.toml
 # documents them all.
 #
 # The session model of every xcyOS desktop: the LAUNCHER (xcyos-session
-# xcywm) owns the seat and the D-Bus session; the COMPOSITOR owns its user
-# daemons. xcywm itself hands WAYLAND_DISPLAY, XDG_CURRENT_DESKTOP and
+# syndr) owns the seat and the D-Bus session; the COMPOSITOR owns its user
+# daemons. syndr itself hands WAYLAND_DISPLAY, XDG_CURRENT_DESKTOP and
 # XDG_SESSION_TYPE to D-Bus activation and to Turnstile's user services.
 autostart = [
     # the desktop is up: boot QA and the boot guard read this marker
     "xcyos-session --ready",
     # audio and the update check are Turnstile user services
     "xcy usvc ensure",
-    # the desktop shell (`xcy shell use` chooses which). Until xcyshell
-    # speaks to xcywm (plan Phase 3) this is the xcyOS Quickshell shell.
-    "xcy shell launch xcywm",
+    # the desktop shell (`xcy shell use` chooses which). Until yarro
+    # speaks to syndr (plan Phase 3) this is the xcyOS Quickshell shell.
+    "xcy shell launch syndr",
     "xcy wallpaper restore",
     # idle: dim, lock, suspend (timeouts: `xcy power idle`)
-    "xcy power idle run xcywm",
+    "xcy power idle run syndr",
     # the password prompt of auth_* actions (xcy gate)
     "xcy shell polkit-agent",
     "wl-paste --watch cliphist store",

@@ -1,30 +1,32 @@
-# Template file for 'xcyos-xcywm'
+# Template file for 'xcyos-syndr'
 # =============================================================================
-# The xcyOS desktop flavor: xcywm (the compositor) and xcyshell (the shell),
+# The xcyOS desktop flavor: syndr (the compositor) and yarro (the shell),
 # the premier default desktop of xcyOS (decided 2026-12-10). A flavor is a
 # package set, not a fork (ADR-055): this pulls the session and its
 # companions; xcyos-defaults carries the system tier
-# (/etc/xdg/xcywm/config.toml) and the login entry (xcyos-xcywm.desktop).
-pkgname=xcyos-xcywm
-version=0.1
-revision=2
+# (/etc/xdg/syndr/config.toml) and the login entry (xcyos-syndr.desktop).
+pkgname=xcyos-syndr
+version=0.2
+revision=1
 metapackage=yes
+# renamed 2026-12-12 (ADR-X54)
+replaces="xcyos-xcywm>=0"
 # The same session stack as the mango flavor, so every `xcy` piece works:
-# xdg-desktop-portal-wlr for ScreenCast/Screenshot (xcywm speaks the
-# wlroots screencopy protocols), wlr-randr for `xcy display` (xcywm speaks
-# wlr-output-management), Quickshell as the shell until xcyshell talks to
-# xcywm (plan Phase 3), Waybar + dunst + hyprlock as the classic fallback.
+# xdg-desktop-portal-wlr for ScreenCast/Screenshot (syndr speaks the
+# wlroots screencopy protocols), wlr-randr for `xcy display` (syndr speaks
+# wlr-output-management), Quickshell as the shell until yarro talks to
+# syndr (plan Phase 3), Waybar + dunst + hyprlock as the classic fallback.
 # qt6ct, adwaita-icon-theme, gsettings-desktop-schemas and dconf: the
 # toolkit glue of `xcy theme set` (ADR-X22).
-depends="xcywm xcyshell xcy-apps xwayland-satellite Waybar hyprlock swayidle swaybg
+depends="syndr>=0.22.1.3 yarro>=3.4.3.2 xcy-apps xwayland-satellite Waybar hyprlock swayidle swaybg
  fuzzel foot dunst grim slurp wl-clipboard cliphist wlsunset wlr-randr
  xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
  polkit-gnome brightnessctl playerctl quickshell qt6-declarative qt6-wayland
  qt6-svg qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
- xcyos-defaults>=0.11_33 xcy>=0.9.0"
-short_desc="xcyOS desktop flavor (xcywm canvas compositor + xcyshell)"
+ xcyos-defaults>=0.11_40 xcy>=0.9.0"
+short_desc="xcyOS desktop flavor (syndr canvas compositor + yarro)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
 homepage="https://os.xcy.cx"
 # The audio stack (pipewire, wireplumber, alsa-pipewire) belongs in the
-# flavor manifest (xcyos-mklive/packages.xcywm.txt, Phase 6), not here.
+# flavor manifest (xcyos-mklive/packages.syndr.txt, Phase 6), not here.

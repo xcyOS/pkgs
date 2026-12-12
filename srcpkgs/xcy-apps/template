@@ -9,9 +9,9 @@
 #   * package-managed: the apps never update themselves.
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=xcy-apps
-version=3.4.3.1
-revision=2
-_commit=b46c558d372e78951aec89708b1e4c871ec10342
+version=3.4.3.2
+revision=1
+_commit=b7afa652bf13b126a46b3e0e00b0ec525c212a34
 build_style=cargo
 build_helper="qemu"
 configure_args="--workspace"
@@ -25,7 +25,7 @@ license="MIT"
 homepage="https://github.com/xcyOS/apps"
 wrksrc="apps-${_commit}"
 distfiles="https://github.com/xcyOS/apps/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=6e3b3ec40b29d86b80728ba10de7bedfba154b4108f45f8db8afb5a9569e2a1e
+checksum=44be4e3b63b7cd6dd9ffe4e58867a4b875ab6d1913b74064e27b235e717dabe1
 
 do_install() {
 	local b

@@ -49,6 +49,7 @@ srcpkgs/niri/template
 srcpkgs/noctalia/template
 srcpkgs/python3-materialyoucolor/template
 srcpkgs/qt6-m3shapes/template
+srcpkgs/syndr/template
 srcpkgs/walker/template
 srcpkgs/xcy-apps/template
 srcpkgs/xcy-files
@@ -176,6 +177,8 @@ srcpkgs/xcyos-defaults/files/shell/widgets/Slider.qml
 srcpkgs/xcyos-defaults/files/shell/widgets/Txt.qml
 srcpkgs/xcyos-defaults/files/sv/xcyos-firstboot/conf
 srcpkgs/xcyos-defaults/files/sv/xcyos-zram/conf
+srcpkgs/xcyos-defaults/files/syndr-portals.conf
+srcpkgs/xcyos-defaults/files/syndr/config.toml
 srcpkgs/xcyos-defaults/files/sysctl-50-xcyos-coredump.conf
 srcpkgs/xcyos-defaults/files/sysctl-99-xcyos.conf
 srcpkgs/xcyos-defaults/files/theme-hooks/README.md
@@ -221,10 +224,8 @@ srcpkgs/xcyos-defaults/files/xcyos-mango.desktop
 srcpkgs/xcyos-defaults/files/xcyos-niri.desktop
 srcpkgs/xcyos-defaults/files/xcyos-session.desktop
 srcpkgs/xcyos-defaults/files/xcyos-settings.desktop
+srcpkgs/xcyos-defaults/files/xcyos-syndr.desktop
 srcpkgs/xcyos-defaults/files/xcyos-terminal.desktop
-srcpkgs/xcyos-defaults/files/xcyos-xcywm.desktop
-srcpkgs/xcyos-defaults/files/xcywm-portals.conf
-srcpkgs/xcyos-defaults/files/xcywm/config.toml
 srcpkgs/xcyos-defaults/files/xdg-terminals.list
 srcpkgs/xcyos-defaults/template
 srcpkgs/xcyos-greetd/files/greetd.conf
@@ -262,8 +263,7 @@ srcpkgs/xcyos-keyring/template
 srcpkgs/xcyos-labwc/template
 srcpkgs/xcyos-mango/template
 srcpkgs/xcyos-niri/template
-srcpkgs/xcyos-xcywm/template
-srcpkgs/xcyshell/template
-srcpkgs/xcywm/template
+srcpkgs/xcyos-syndr/template
 srcpkgs/xdg-desktop-portal-hyprland/template
+srcpkgs/yarro/template
 srcpkgs/zig0.17/template

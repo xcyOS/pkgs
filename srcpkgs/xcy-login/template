@@ -1,32 +1,32 @@
 # Template file for 'xcy-login'
 # =============================================================================
-# The xcyOS login screen, a greetd greeter with the xcyshell pixel face, at
+# The xcyOS login screen, a greetd greeter with the yarro pixel face, at
 # github.com/xcyOS/login (a fork of neri-greet by Hamza Akram, itself a
 # fork of yami-greet by Trendorin, both MIT).
 #   * greetd starts /usr/libexec/xcy-login/greet-session as the greeter user;
 #     the script finds the binary at ../../bin. Two failed starts in a row and
 #     greetd's text greeter (agreety) takes the next login.
-#   * the login screen runs inside its own xcywm (a config with no bindings,
-#     written at every start); niri still works when xcywm is absent.
+#   * the login screen runs inside its own syndr (a config with no bindings,
+#     written at every start); niri still works when syndr is absent.
 #   * this package does not switch the login manager: greetd's config stays
 #     with xcyos-greetd and `xcy greeter`.
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=xcy-login
-version=3.4.3.2
+version=3.4.3.3
 revision=1
-_commit=48c7cf811bbf4294c7629705f1c0b0663fa50dbf
+_commit=74cd40969c89fa1ba3ca00b9368073eccdaf4387
 build_style=cargo
 build_helper="qemu"
 hostmakedepends="pkg-config"
 makedepends="libxkbcommon-devel"
-depends="greetd xcywm>=0.22.1.2"
+depends="greetd syndr>=0.22.1.3"
 short_desc="Login screen of the xcyOS desktop (greetd greeter)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT, OFL-1.1"
 homepage="https://github.com/xcyOS/login"
 wrksrc="login-${_commit}"
 distfiles="https://github.com/xcyOS/login/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=6c4361ac287bee478c529f27260aa8625aaeaf2ea0b50d99633bbefe74fe5e58
+checksum=9d54e8422579d7c0ad3c8668ce246649042f1ac48cf453e36c15062cdb60db6a
 # the greeter's state: who logged in last (private), the log (readable)
 make_dirs="
  /var/lib/xcy-login 0755 root root
