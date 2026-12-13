@@ -12,7 +12,7 @@ version=0.2.0
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
-hostmakedepends="cmake ninja pkg-config"
+hostmakedepends="pkg-config"
 makedepends="hyprutils-devel hyprtoolkit-devel hyprgraphics-devel hyprlang-devel pixman-devel libdrm-devel sdbus-c++-devel aquamarine-devel"
 short_desc="Hyprland polkit authentication agent"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

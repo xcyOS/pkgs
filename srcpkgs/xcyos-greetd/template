@@ -8,14 +8,14 @@
 # xcyos-session, ADR-013), so the config carries no autologin.
 pkgname=xcyos-greetd
 version=0.8
-revision=4
+revision=5
 depends="greetd tuigreet xcy>=0.8.0"
 # the unprivileged account greetd runs tuigreet as ([default_session] user)
 system_accounts="_greeter"
 _greeter_homedir="/var/lib/greeter"
 # the greeter's home must exist (tuigreet runs there)
 make_dirs="/var/lib/greeter 0755 _greeter _greeter"
-conf_files="/etc/greetd/config.toml /etc/sv/greetd/conf"
+conf_files="/etc/greetd/config.toml"
 short_desc="xcyOS greetd login stack (Rust: greetd + tuigreet, runit service)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-2-Clause"
@@ -26,7 +26,6 @@ do_install() {
 	# ADR-036): runsv chdirs into /etc/sv/greetd and execve("./run")
 	vmkdir etc/sv/greetd
 	ln -sf /usr/bin/xcy ${DESTDIR}/etc/sv/greetd/run
-	vinstall ${FILESDIR}/sv/greetd/conf 644 etc/sv/greetd conf
 	vinstall ${FILESDIR}/greetd.conf 644 etc/greetd config.toml
 	# ADR-X30: the optional graphical greeter (`xcy greeter use graphical`),
 	# a small Quickshell config cage runs; `xcy greeter run` falls back to

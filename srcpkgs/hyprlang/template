@@ -9,7 +9,7 @@ version=0.6.8
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
-hostmakedepends="cmake ninja pkg-config"
+hostmakedepends="pkg-config"
 makedepends="hyprutils-devel"
 short_desc="Hyprland configuration language"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

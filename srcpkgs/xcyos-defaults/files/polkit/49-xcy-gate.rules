@@ -5,6 +5,7 @@ polkit.addAdminRule(function (action, subject) {
     return ["unix-group:wheel"];
 });
 
+(function () {
 var R = [
     {"name": "10-wheel-desktop", "result": "YES", "group": "wheel", "active": true, "actions": [
         {"id": "org.freedesktop.NetworkManager.", "prefix": true},
@@ -48,3 +49,4 @@ polkit.addRule(function (action, subject) {
     }
     return polkit.Result.NOT_HANDLED;
 });
+})();

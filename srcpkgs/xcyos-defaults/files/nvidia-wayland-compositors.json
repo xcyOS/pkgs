@@ -1,11 +1,23 @@
 {
     "rules": [
         {
+            "pattern": { "feature": "procname", "matches": "syndr" },
+            "profile": "xcyOS: limit free buffer pool in Wayland compositors"
+        },
+        {
             "pattern": { "feature": "procname", "matches": "niri" },
             "profile": "xcyOS: limit free buffer pool in Wayland compositors"
         },
         {
             "pattern": { "feature": "procname", "matches": "Hyprland" },
+            "profile": "xcyOS: limit free buffer pool in Wayland compositors"
+        },
+        {
+            "pattern": { "feature": "procname", "matches": "mango" },
+            "profile": "xcyOS: limit free buffer pool in Wayland compositors"
+        },
+        {
+            "pattern": { "feature": "procname", "matches": "labwc" },
             "profile": "xcyOS: limit free buffer pool in Wayland compositors"
         }
     ],

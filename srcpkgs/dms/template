@@ -20,7 +20,7 @@
 # then builds with -mod=vendor. go.mod asks for go 1.27.3 (Void: 1.27.4).
 pkgname=dms
 version=2.1.2
-revision=1
+revision=2
 create_wrksrc=yes
 build_style=go
 build_wrksrc="DankMaterialShell-${version}/core"
@@ -32,7 +32,7 @@ go_build_tags="distro_binary withshell"
 go_ldflags="-X main.Version=${version}"
 # quickshell >= 0.3.2 with Hyprland 0.57 (`dms doctor`); cava draws the
 # audio visualiser; matugen is DMS's own wallpaper theming
-depends="quickshell accountsservice matugen dbus elogind mesa-dri"
+depends="quickshell accountsservice matugen cava dbus elogind mesa-dri"
 short_desc="DankMaterialShell: Material 3 desktop shell for Wayland (Quickshell)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT"

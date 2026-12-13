@@ -15,7 +15,6 @@ build_style=cmake
 # developer mode (on for a top-level build) fetches test deps with git,
 # which the build root has no network or git for (first Void build)
 configure_args="-DCMAKE_BUILD_TYPE=Release -Dglaze_DEVELOPER_MODE=OFF -DBUILD_TESTING=OFF -Dglaze_ENABLE_FUZZING=OFF"
-hostmakedepends="cmake ninja"
 makedepends=""
 short_desc="Fast JSON/interface library (headers)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

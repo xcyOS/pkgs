@@ -232,8 +232,6 @@ srcpkgs/xcyos-greetd/files/greetd.conf
 srcpkgs/xcyos-greetd/files/greeter/Cycler.qml
 srcpkgs/xcyos-greetd/files/greeter/LoginCard.qml
 srcpkgs/xcyos-greetd/files/greeter/shell.qml
-srcpkgs/xcyos-greetd/files/sv/greetd/conf
-srcpkgs/xcyos-greetd/files/sv/greetd/run
 srcpkgs/xcyos-greetd/template
 srcpkgs/xcyos-kernel-dbg
 srcpkgs/xcyos-kernel-headers

@@ -17,7 +17,6 @@ build_wrksrc=xcy
 # export, the repository factory): they need a source checkout
 configure_args="--no-default-features"
 make_install_args="--path crates/xcy"
-hostmakedepends="cargo rust"
 depends=""
 short_desc="xcyOS toolchain - the Rust operating plane (std-only, multi-call)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

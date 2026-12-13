@@ -13,7 +13,7 @@ version=0.14.4
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++"
-hostmakedepends="cmake ninja pkg-config clang"
+hostmakedepends="pkg-config clang"
 makedepends="pixman-devel"
 short_desc="Hyprland utility library"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
