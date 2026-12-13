@@ -7,7 +7,7 @@
 # (/etc/xdg/syndr/config.toml) and the login entry (xcyos-syndr.desktop).
 pkgname=xcyos-syndr
 version=0.2
-revision=5
+revision=6
 metapackage=yes
 # renamed 2026-12-12 (ADR-X54)
 replaces="xcyos-xcywm>=0"
@@ -19,7 +19,7 @@ replaces="xcyos-xcywm>=0"
 # Quickshell is not pulled: `xcy shell use quickshell --install` adds it.
 # qt6ct, adwaita-icon-theme, gsettings-desktop-schemas and dconf: the
 # toolkit glue of `xcy theme set` (ADR-X22).
-depends="syndr>=0.22.1.6 yarro>=3.4.3.5 xcy-apps xwayland-satellite Waybar hyprlock swayidle swaybg
+depends="syndr>=0.22.1.7 yarro>=3.4.3.6 xcy-apps xwayland-satellite Waybar hyprlock swayidle swaybg
  fuzzel foot dunst grim slurp wl-clipboard cliphist wlsunset wlr-randr
  xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
  polkit-gnome brightnessctl playerctl qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
