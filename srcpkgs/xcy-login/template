@@ -12,21 +12,21 @@
 #     with xcyos-greetd and `xcy greeter`.
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=xcy-login
-version=3.4.3.3
+version=3.4.3.4
 revision=1
-_commit=74cd40969c89fa1ba3ca00b9368073eccdaf4387
+_commit=a3419fe6ba905df42b4e24bc914c13271886a22f
 build_style=cargo
 build_helper="qemu"
 hostmakedepends="pkg-config"
 makedepends="libxkbcommon-devel"
-depends="greetd syndr>=0.22.1.3"
+depends="greetd syndr>=0.22.1.5"
 short_desc="Login screen of the xcyOS desktop (greetd greeter)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT, OFL-1.1"
 homepage="https://github.com/xcyOS/login"
 wrksrc="login-${_commit}"
 distfiles="https://github.com/xcyOS/login/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=9d54e8422579d7c0ad3c8668ce246649042f1ac48cf453e36c15062cdb60db6a
+checksum=4d1a1e7cde44015e35cfe535cea63614f065fa09f2c45e6d7719dd67056f7c42
 # the greeter's state: who logged in last (private), the log (readable)
 make_dirs="
  /var/lib/xcy-login 0755 root root
