@@ -125,13 +125,28 @@ and compares it before anything is pruned. health is the client-side repo +
 key check.
 .SS Quality
 .TP
-.BI "selftest [-v] [--json] [--skip-rust]"
-The repo quality gate (389 checks): template lint (including real
-checksums), naming, Kconfig triple lockstep, version lockstep, os-info
-completeness, asset lockstep (menu/themes/migrations/skel), the
-whole-repo shell-residue gate, the flavor manifests, and (unless
-skipped) the Rust quality gate: rustfmt, clippy, tests and a release
-build.
+.BI "selftest [-v] [--json] [--list] [--only GATES] [--skip GATES] [--edition E] [--jobs N] [--skip-rust]"
+The repo quality gate: a registry of named gates (template lint with real
+checksums, naming, Kconfig triple lockstep, version lockstep, os-info
+completeness, asset lockstep, the shell-residue gate, the flavor
+manifests, the desktops' tiers, the cargo steps). The gates run side by
+side and print in registry order. --list names them with their area and
+desktops; --only and --skip take gate ids or areas; --edition keeps the
+gates that image needs. A failed run writes an incident.
+.TP
+.BI "incident [list | show [N] | bundle [N] [--output F] | hints [TEXT]] [--json]"
+The failed runs of selftest, iso build and lab cycle, newest first, with
+the likely causes from the table of known failures; show prints one,
+bundle makes a redacted tar for a bug report, hints matches any text (or
+stdin) against the known failures.
+.TP
+.BI "agent [brief | commands | hints] [--json]"
+The toolchain for AI agents: brief is the checkout's state (commit,
+changes, editions, gates, the newest incidents and their likely causes,
+the last lab run) and what to run next; commands lists every toolchain
+command with its safety class (read and local run unattended, root and
+outward wait for a person); hints is the known-failure table. AGENTS.md
+at the repo root holds the rules.
 .TP
 .BI "doctor [--json] [--log] [--fix] [--check <s>] [--trend]"
 Verify every xcyOS layer on the running system: kernel identity, the

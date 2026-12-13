@@ -115,6 +115,8 @@
    "env",
    "hash",
    "selftest",
+   "incident",
+   "agent",
    "doctor",
    "audit",
    "bench",
