@@ -1,6 +1,5 @@
 [Desktop Entry]
-Name=xcyOS Session
-Comment=Hyprland via the xcyOS session wrapper (dbus + seat)
+Name=xcyOS (auto)
+Comment=The desktop /etc/xcyos/session.conf names (xcy session set), via the native session wrapper
 Exec=xcyos-session
 Type=Application
-DesktopNames=Hyprland

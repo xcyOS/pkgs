@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `81f228b8ff19a17ba148ca263fe617c4278559c1`
+* source commit: `85666a74d7b6cc4b7266a53a401ca36f277eff8a`
 * files: 268
 
 ## SHA-256 of every file
@@ -54,7 +54,7 @@ c40a39e8377210d242a9c10a2664340c03c704034fcae461c30349d73a3333f0  srcpkgs/qt6-m3
 46b61b512289f075467cc3b5b65dd2d8f7b4574369d95945327765c147813605  srcpkgs/syndr/template
 401128fc6b13f617f2a787fdb740a5e0b0cc2d4363657dc7caff881b04d8d633  srcpkgs/walker/template
 d036d90129ad112c31845e33f18a3c33059eda55338988c7ee04196c38dd8a53  srcpkgs/xcy-apps/template
-1ca104190f10ef8e8772b8f67418e76ed59312500f2e827b7f5477ebae96a5f9  srcpkgs/xcy-login/template
+70407d8f65e726f566d6ee769d900a5e0f7837f0e088f91ffa583556cb8a9c2f  srcpkgs/xcy-login/template
 3cb32b0e8e3aef82aa381c3740682a7673f86ded75a9b241f8443bca83048c91  srcpkgs/xcy/files/xcy.1
 7def67461e4b979ea636790417e2eeee17e8065e1902a857b603a26e411f4754  srcpkgs/xcy/template
 2f34240254cfa2df721f3cbf9ee21b3f4864339e3ffe4498d2db28e8a6a95138  srcpkgs/xcyos-base-system/template
@@ -123,8 +123,8 @@ ccea5cf2c52e627362e23cd4e71b9aaea04612aad2a5620ea0d60b6af56cb771  srcpkgs/xcyos-
 44a47f8e15ee90a632ed40d22c249c86316a4e20e9e3929705655e622113b21d  srcpkgs/xcyos-defaults/files/polkit-actions/org.freedesktop.timedate1.policy
 75e50637ecb9f10a4da37c52b6b1aad324a928fd6d6846d3e4ff7c7e31425fd4  srcpkgs/xcyos-defaults/files/polkit/49-xcy-gate.rules
 8961adde30cf471a91f150ecdf065a4b38f864ffc8886bf2f637081a857246da  srcpkgs/xcyos-defaults/files/profile.d/xcyos-migrate.sh
-999a886c83ab358b02d63f1f0809abef846853cd1ca3aabaca94532a49eb2e9b  srcpkgs/xcyos-defaults/files/profile.d/xcyos-session.sh
-0cf8bc6ad14c0a131a8f10517dbffb2bade0668a8f97b6531686c155338f6428  srcpkgs/xcyos-defaults/files/session.conf
+a5a08fc41f7bb9b2d30991681eb13bdd503b7f83392faf1678ad01ec3d3fe517  srcpkgs/xcyos-defaults/files/profile.d/xcyos-session.sh
+e1882e246237c6ce5880eb6582768cebf6249dd6366d82c573e6e069662e0a15  srcpkgs/xcyos-defaults/files/session.conf
 a3dcb2425e2b9056d03f084b14b84b37c87e953d0822c21706621c23839af5a3  srcpkgs/xcyos-defaults/files/shell.conf
 d16468120e9b3c493db6f5799d9d8f3eef920fd0d1352b2fb65f2e2ccf8ee06a  srcpkgs/xcyos-defaults/files/shell/bar/Bar.qml
 17c6ad5ea0c8b288ef0cf1c20fb95828f8ac026fd8d8400248fbcc2e7ff4b30d  srcpkgs/xcyos-defaults/files/shell/bar/Clock.qml
@@ -175,7 +175,7 @@ fa2a7cd9b238780ae49dcf4e11c52755ca788a2f6c83e688e1a8a0694fefd59f  srcpkgs/xcyos-
 6bc85779848d1f438762ccd778ec5ac840fcf3e8653aa80e5683f8603f035e62  srcpkgs/xcyos-defaults/files/shell/widgets/Txt.qml
 6cedfd150ec33408fab2f4151e047761e5a195732fa8359e7ccc500e3d6b4dca  srcpkgs/xcyos-defaults/files/sv/xcyos-firstboot/conf
 3fc6eb0fa24f978707f533f7b39e6c7da126c31c263106d3e84762d22c4078f9  srcpkgs/xcyos-defaults/files/sv/xcyos-zram/conf
-de4f6db0f0229b80e717864828325c795b1c213928ec3bcae7adee478d966449  srcpkgs/xcyos-defaults/files/syndr-portals.conf
+1c0dac17cd4ee2aa9e6c1291589f920885c17b044a8d1b224a4a28986404bada  srcpkgs/xcyos-defaults/files/syndr-portals.conf
 bce0e47a9209922b83eb593161fb697221068a451f2fd384358ca5843595e8e1  srcpkgs/xcyos-defaults/files/syndr/config.toml
 079d45f2559d86838443d6906339ecc86d92e59e297a470d794a899ac7a19666  srcpkgs/xcyos-defaults/files/sysctl-50-xcyos-coredump.conf
 891583b588299c260d35f89f4a2c642b15052180bf1609f1b1e9826656dad8bc  srcpkgs/xcyos-defaults/files/sysctl-99-xcyos.conf
@@ -220,13 +220,13 @@ c3087fd516e1f271c7a9ec773ab1a1df2334e04e7f5ea3a4f1fd618c3e7e951a  srcpkgs/xcyos-
 e8f93736b441c1a8eaf23b44236975b9bc1b9fcd39a5438d6ff77c510b144d4a  srcpkgs/xcyos-defaults/files/xcyos-labwc.desktop
 c48e96830da7fd29f36eec7415c0d4a80b739ac3743f516ba3e54901e2e1dae7  srcpkgs/xcyos-defaults/files/xcyos-mango.desktop
 0b9e9ae44f505fceb127d3046825669d47291c6d6fe8f03e354d977291eab60e  srcpkgs/xcyos-defaults/files/xcyos-niri.desktop
-c3fdfc0de0e366508aeab47f31763a43ed905db0922e4933c0d40d6285f85687  srcpkgs/xcyos-defaults/files/xcyos-session.desktop
+1a94d32509d85eb3fd41aaff24ef5e687574e80265fc5b9dcaa2502b03027af6  srcpkgs/xcyos-defaults/files/xcyos-session.desktop
 2d5993d258dedfdc7311d0c1b864100996c3f28ebe58d648fc1ff93a8374c0e0  srcpkgs/xcyos-defaults/files/xcyos-settings.desktop
 5b7782c4a5e11ca9a5954be64299d5ba5581e7900e1a0bac64f4cdf176b931d9  srcpkgs/xcyos-defaults/files/xcyos-syndr.desktop
 d3c6ff500c52644d3fa25b4735fb2bf26d1601520213416ce805022ebb237290  srcpkgs/xcyos-defaults/files/xcyos-terminal.desktop
 b6aa3160ddd70da18ab74142d8c0ce2c753d730633a0aea7fbab0004575ba0b8  srcpkgs/xcyos-defaults/files/xdg-terminals.list
-781dcb1041f7fbfa9c6db7cc42fd988af210fa1b0974f18e9e228bdc63edd1f2  srcpkgs/xcyos-defaults/template
-85acd4142628f7e098d6ae5fb0fe2721d4cd3dd66822085929aab73de737fecb  srcpkgs/xcyos-greetd/files/greetd.conf
+b8a00348bf7af6a701969899d433bbc121f586b1d6d905f4b6ab5af67321647f  srcpkgs/xcyos-defaults/template
+9750e6f656f534e05b0318a7be4f64d3a905dfa2be88585bf38ce41678f97daa  srcpkgs/xcyos-greetd/files/greetd.conf
 723143f0c9a15726b4a6f6d222da719a58f4a3ec74a9f8cefff2ccf5f92bd272  srcpkgs/xcyos-greetd/files/greeter/Cycler.qml
 ace72ab0ad7f5661cf08bca8c32abc096217f15449d23670ed844020c5564b33  srcpkgs/xcyos-greetd/files/greeter/LoginCard.qml
 74ff7476c04501f9d7f423acd71dc902dd216024bb2d9bddb21a16176493087c  srcpkgs/xcyos-greetd/files/greeter/shell.qml
@@ -255,7 +255,7 @@ d7081439977e524882df4a1d6f21836e18abdcdf851de1a14ce29107ee746344  srcpkgs/xcyos-
 acdb36be8d7076c6aef6d5c2b97cf0a0bcc479e8ac86aa5ccb78efb3e437752e  srcpkgs/xcyos-labwc/template
 7ed94f32cfd95908a4eab04385ddd82ca90e5adadc46ceadbe1a3945a311e72a  srcpkgs/xcyos-mango/template
 17317f6b8a6ffc1176287ba4624258df3d99d73d82ee45327b8375f3a2f6df8b  srcpkgs/xcyos-niri/template
-56f38b2f4eab1c0dffdcd965dd043e0ece4d90c8709cc02c0cc97b5aa1f6fe2d  srcpkgs/xcyos-syndr/template
+eaa12ad05fba7505648a62cc15ed442f3b951bc19a4a0bf220c25077798f8e82  srcpkgs/xcyos-syndr/template
 a0d906ebcea5e83f98c77dd3a09cc54d376668bb29dc54a553c031a7dcaac380  srcpkgs/xdg-desktop-portal-hyprland/template
 0f5e7ae28e9e348814d976f29e6239faf16ad543306991d97d58b67e1d2da27c  srcpkgs/yarro/template
 7f7a72981a6de385c56a60c34eb14cf7c77b80f77d7fd21e7329847bf2902a97  srcpkgs/zig0.17/template
