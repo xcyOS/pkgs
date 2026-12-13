@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `1b5fb02ab71210d3284df78d8eebc94591765020`
+* source commit: `3dc109a13da143cc9609d17c635ba342a07f1044`
 * files: 268
 
 ## SHA-256 of every file
@@ -55,7 +55,7 @@ c40a39e8377210d242a9c10a2664340c03c704034fcae461c30349d73a3333f0  srcpkgs/qt6-m3
 401128fc6b13f617f2a787fdb740a5e0b0cc2d4363657dc7caff881b04d8d633  srcpkgs/walker/template
 d036d90129ad112c31845e33f18a3c33059eda55338988c7ee04196c38dd8a53  srcpkgs/xcy-apps/template
 70407d8f65e726f566d6ee769d900a5e0f7837f0e088f91ffa583556cb8a9c2f  srcpkgs/xcy-login/template
-18413449ddfdc53123c0310e66fa0184b3e437a767f2955c5e753561a6c050ce  srcpkgs/xcy/files/xcy.1
+c1ef2f56bfd524149f9c139969dce3a88ee6d2d083ba272534dd93bcedc33fdf  srcpkgs/xcy/files/xcy.1
 7def67461e4b979ea636790417e2eeee17e8065e1902a857b603a26e411f4754  srcpkgs/xcy/template
 2f34240254cfa2df721f3cbf9ee21b3f4864339e3ffe4498d2db28e8a6a95138  srcpkgs/xcyos-base-system/template
 7d874f24e0e2eccbf0fed9ae1547f8d17f55286533a2d54483c99ef3756245fe  srcpkgs/xcyos-defaults/INSTALL
