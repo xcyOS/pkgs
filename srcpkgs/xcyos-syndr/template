@@ -7,22 +7,22 @@
 # (/etc/xdg/syndr/config.toml) and the login entry (xcyos-syndr.desktop).
 pkgname=xcyos-syndr
 version=0.2
-revision=3
+revision=5
 metapackage=yes
 # renamed 2026-12-12 (ADR-X54)
 replaces="xcyos-xcywm>=0"
 # The same session stack as the mango flavor, so every `xcy` piece works:
 # xdg-desktop-portal-wlr for ScreenCast/Screenshot (syndr speaks the
 # wlroots screencopy protocols), wlr-randr for `xcy display` (syndr speaks
-# wlr-output-management), Quickshell as the shell until yarro talks to
-# syndr (plan Phase 3), Waybar + dunst + hyprlock as the classic fallback.
+# wlr-output-management), yarro as the shell (`xcy shell` picks it on
+# syndr, ADR-X55), Waybar + dunst + hyprlock as the classic fallback.
+# Quickshell is not pulled: `xcy shell use quickshell --install` adds it.
 # qt6ct, adwaita-icon-theme, gsettings-desktop-schemas and dconf: the
 # toolkit glue of `xcy theme set` (ADR-X22).
-depends="syndr>=0.22.1.5 yarro>=3.4.3.4 xcy-apps xwayland-satellite Waybar hyprlock swayidle swaybg
+depends="syndr>=0.22.1.6 yarro>=3.4.3.5 xcy-apps xwayland-satellite Waybar hyprlock swayidle swaybg
  fuzzel foot dunst grim slurp wl-clipboard cliphist wlsunset wlr-randr
  xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
- polkit-gnome brightnessctl playerctl quickshell qt6-declarative qt6-wayland
- qt6-svg qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
+ polkit-gnome brightnessctl playerctl qt6ct adwaita-icon-theme gsettings-desktop-schemas dconf
  xcyos-defaults>=0.11_40 xcy>=0.9.0"
 short_desc="xcyOS desktop flavor (syndr canvas compositor + yarro)"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
