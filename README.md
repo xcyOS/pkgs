@@ -20,6 +20,13 @@ configuration (`files/x86_64-dotconfig`) with the xcyOS policy applied on
 top (`files/xcyos-tweaks.cfg`). `files/patchsets.list` is the review of
 other kernels' patches: which were taken, which were not, and why.
 
+The xcyOS desktop's own programs are built from their public
+repositories at a pinned commit: `syndr` ([xcyOS/syndr](https://github.com/xcyOS/syndr)),
+`yarro` ([xcyOS/yarro](https://github.com/xcyOS/yarro)), `xcy-login`
+([xcyOS/login](https://github.com/xcyOS/login)) and `xcy-apps`
+([xcyOS/apps](https://github.com/xcyOS/apps)); `xcyos-syndr` is the
+metapackage of that desktop.
+
 The `xcy` package is the xcyOS toolchain; it is distributed as a binary
 and its template here cannot build it.
 
