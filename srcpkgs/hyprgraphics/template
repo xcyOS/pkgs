@@ -10,7 +10,7 @@ version=0.7.0
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++"
-hostmakedepends="cmake ninja pkg-config clang"
+hostmakedepends="pkg-config clang"
 makedepends="libdrm-devel pixman-devel cairo-devel pango-devel hyprutils-devel libglvnd-devel
  libjpeg-turbo-devel libwebp-devel file-devel libpng-devel librsvg-devel
  libjxl-devel libheif-devel"

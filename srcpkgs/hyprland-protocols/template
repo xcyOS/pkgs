@@ -11,7 +11,7 @@ version=0.8.0
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
-hostmakedepends="cmake ninja pkg-config"
+hostmakedepends="pkg-config"
 makedepends=""
 short_desc="Hyprland-specific Wayland protocols"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

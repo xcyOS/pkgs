@@ -13,7 +13,7 @@ version=0.4.6
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
-hostmakedepends="cmake ninja pkg-config"
+hostmakedepends="pkg-config"
 makedepends="hyprutils-devel pugixml-devel"
 short_desc="Wayland protocol scanner for Hyprland"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

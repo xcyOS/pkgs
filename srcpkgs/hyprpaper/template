@@ -16,7 +16,7 @@ configure_args="-DCMAKE_BUILD_TYPE=Release"
 # FORTIFY 3, zeroed automatic variables, CET branch protection
 CFLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=zero -fcf-protection=full"
 CXXFLAGS="${CFLAGS}"
-hostmakedepends="cmake ninja pkg-config hyprwayland-scanner"
+hostmakedepends="pkg-config hyprwayland-scanner"
 makedepends="hyprlang-devel hyprutils-devel wayland-devel hyprtoolkit-devel hyprwire-devel aquamarine-devel hyprgraphics-devel"
 short_desc="Hyprland wallpaper utility"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"

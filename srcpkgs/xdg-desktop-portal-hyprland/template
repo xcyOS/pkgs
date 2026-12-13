@@ -13,7 +13,7 @@ version=1.5.0
 revision=1
 build_style=meson
 configure_args="-Dsystemd=disabled -Dtests=false"
-hostmakedepends="meson pkg-config hyprwayland-scanner"
+hostmakedepends="pkg-config hyprwayland-scanner"
 makedepends="hyprland-protocols hyprutils-devel hyprlang-devel libglvnd-devel libgbm-devel libdrm-devel pipewire-devel sdbus-c++-devel wayland-devel libuuid-devel hyprtoolkit-devel aquamarine-devel hyprgraphics-devel"
 # no depends on hyprland: hyprland depends on the portal, and the pair
 # formed a cycle xbps-src refuses (first Void build)
