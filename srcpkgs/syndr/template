@@ -16,9 +16,9 @@
 #     --locked builds exactly that.
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=syndr
-version=0.22.1.6
+version=0.22.1.7
 revision=1
-_commit=266394b82ee8a1c150dda1532aba57b185423e7b
+_commit=0080ab1dc7647fda04b362b2733de046ec47f155
 build_style=cargo
 build_helper="qemu"
 hostmakedepends="pkg-config"
@@ -33,7 +33,7 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/xcyOS/syndr"
 wrksrc="syndr-${_commit}"
 distfiles="https://github.com/xcyOS/syndr/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=1136511096d2113915fa734de5d16dd3bb0538b85df7b10c6d54c512617bdb57
+checksum=fdd46e0e240d69b795639cd1e223a72abaad0d318bc2605b14f1ebc04192ec5b
 # ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/syndr/template
 
 pre_check() {
