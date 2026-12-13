@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `43257ea5ce543e7ab01db680690955adbf8c1f43`
+* source commit: `7ba1aef3cbd26eda4709fd87089dcd21abc52e2a`
 * files: 268
 
 ## SHA-256 of every file
@@ -11,7 +11,7 @@ edited by hand, and a change made here is overwritten by the next export.
 ```text
 6572129f4bcd6a9c5f5b6f1c1c5be9964d9104f7d06fedbef68d7af600adbc4b  LICENSE
 96f5aaa7d4cb767a4cd4e95142bb617b8905a16661ab562709d9ddb8eafa57bb  NOTICE
-691f48c6dc16853720dc5c11d7225e4495f5a71a360656c1b25b4ec2fcf92da8  README.md
+e35b9c1a26c18a96075da34ea9b2a335067eea90f34ca3f0faca7676897daaa3  README.md
 9b0a33c5f23ce5281cdf9f04c9d42d3910b6b9d07ad46d730304438c1b3ae433  common/shlibs
 1d5f9c550f5bb3f19cba239cb1914b63a12ac24e3f03d60837a4fc44f7856980  srcpkgs/aquamarine/template
 00a11fc3db15a556bc7614a120af4191ea10cc0b6d4b220ec941ab930f5f2e22  srcpkgs/caelestia-cli/template
