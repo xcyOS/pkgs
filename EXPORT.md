@@ -3,8 +3,8 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `4447d9e3294e097e8ef8b9d4e444a13bafe95455`
-* files: 267
+* source commit: `ee7d13251b68da1089dba75b062523fd577d9f06`
+* files: 268
 
 ## SHA-256 of every file
 
@@ -216,6 +216,7 @@ a340c78d19eb9b512a27b3d12e45e02135f665bdb6598f49d9a3cf7e782f075b  srcpkgs/xcyos-
 14d1ead8349fcea85b0630d3354ffc41df5d636d6e7da913639b3b395104e467  srcpkgs/xcyos-defaults/files/xbps-d-noextract-pam.conf
 d95baa90da3004b5989e4319701772d7106d8fc3540c9846eb2f18024f0616c6  srcpkgs/xcyos-defaults/files/xbps-d-noextract-shell.conf
 c5e13573afe5099a6319a5379badbe74d3d410cfe8175f5e57dcbd54e9dabcd1  srcpkgs/xcyos-defaults/files/xbps-d-noextract.conf
+c4ff96b33b5aa66a1178bf343944ad65b81f3820e49b3decc642d576bc8478ed  srcpkgs/xcyos-defaults/files/xbps-d-repository.conf
 c3087fd516e1f271c7a9ec773ab1a1df2334e04e7f5ea3a4f1fd618c3e7e951a  srcpkgs/xcyos-defaults/files/xbps-kernel-ignore.conf
 1570799848d4139ed474e3805f1aeb26aa440f116530a1573f12f32d0b8a6894  srcpkgs/xcyos-defaults/files/xcyos-hyprland.desktop
 e8f93736b441c1a8eaf23b44236975b9bc1b9fcd39a5438d6ff77c510b144d4a  srcpkgs/xcyos-defaults/files/xcyos-labwc.desktop
@@ -226,7 +227,7 @@ c48e96830da7fd29f36eec7415c0d4a80b739ac3743f516ba3e54901e2e1dae7  srcpkgs/xcyos-
 5b7782c4a5e11ca9a5954be64299d5ba5581e7900e1a0bac64f4cdf176b931d9  srcpkgs/xcyos-defaults/files/xcyos-syndr.desktop
 d3c6ff500c52644d3fa25b4735fb2bf26d1601520213416ce805022ebb237290  srcpkgs/xcyos-defaults/files/xcyos-terminal.desktop
 b6aa3160ddd70da18ab74142d8c0ce2c753d730633a0aea7fbab0004575ba0b8  srcpkgs/xcyos-defaults/files/xdg-terminals.list
-e46b061a2511fabdec2b50a7818a6de49d24c1ad3cc754f5f8aa4b71e9c553e8  srcpkgs/xcyos-defaults/template
+de51825e7d06408c9aa393503ff4f442c2a90a5265ecaa179928293be60936cf  srcpkgs/xcyos-defaults/template
 9750e6f656f534e05b0318a7be4f64d3a905dfa2be88585bf38ce41678f97daa  srcpkgs/xcyos-greetd/files/greetd.conf
 723143f0c9a15726b4a6f6d222da719a58f4a3ec74a9f8cefff2ccf5f92bd272  srcpkgs/xcyos-greetd/files/greeter/Cycler.qml
 ace72ab0ad7f5661cf08bca8c32abc096217f15449d23670ed844020c5564b33  srcpkgs/xcyos-greetd/files/greeter/LoginCard.qml

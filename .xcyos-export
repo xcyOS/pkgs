@@ -218,6 +218,7 @@ srcpkgs/xcyos-defaults/files/xbps-d-noextract-labwc.conf
 srcpkgs/xcyos-defaults/files/xbps-d-noextract-pam.conf
 srcpkgs/xcyos-defaults/files/xbps-d-noextract-shell.conf
 srcpkgs/xcyos-defaults/files/xbps-d-noextract.conf
+srcpkgs/xcyos-defaults/files/xbps-d-repository.conf
 srcpkgs/xcyos-defaults/files/xbps-kernel-ignore.conf
 srcpkgs/xcyos-defaults/files/xcyos-hyprland.desktop
 srcpkgs/xcyos-defaults/files/xcyos-labwc.desktop

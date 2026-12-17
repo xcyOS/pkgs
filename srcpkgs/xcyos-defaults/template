@@ -1,7 +1,7 @@
 # Template file for 'xcyos-defaults'
 pkgname=xcyos-defaults
 version=0.11
-revision=45
+revision=46
 # xcy (>=0.8): the session launcher, kernel hooks and runit services are
 # xcy APPLET SYMLINKS (v6 multi-call binary, ADR-036) -- the binary must
 # be present for the symlinks to resolve. runit-void ships vlogger, the
@@ -41,6 +41,8 @@ do_install() {
         # /etc/os-release and failed the first image build.
         vinstall ${FILESDIR}/os-release 644 usr/lib xcyos-os-release
         vinstall ${FILESDIR}/xbps-d-noextract.conf 644 usr/share/xbps.d 15-xcyos-identity.conf
+        # the xcyOS repository: every install updates from it (ADR-X66)
+        vinstall ${FILESDIR}/xbps-d-repository.conf 644 usr/share/xbps.d 00-00-xcyos-repository.conf
 
         # Machine-readable OS metadata (aerynOS os-info pattern): one JSON
         # file tooling can parse without scraping os-release. `xcy info`
