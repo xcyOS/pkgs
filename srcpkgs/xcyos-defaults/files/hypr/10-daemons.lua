@@ -12,8 +12,7 @@ hl.on("hyprland.start", function()
     -- audio and the update check: Turnstile user services (`xcy usvc`);
     -- ensure installs them, and runs the audio stack itself without Turnstile
     hl.exec_cmd("xcy usvc ensure")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("wl-paste --watch cliphist store")
     -- the desktop shell: bar, launcher, notifications, lock, OSD,
     -- settings (ADR-X20; `xcy shell use` chooses which; Waybar + dunst
     -- are the classic fallback, installed but no longer started here)

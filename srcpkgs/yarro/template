@@ -17,9 +17,9 @@
 #     home copy (OFL texts beside the MIT licence).
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=yarro
-version=3.4.3.8
+version=3.4.3.9
 revision=1
-_commit=4b99435d72b1d362b5a6fc5669a34f7bc4cb4582
+_commit=3f79a49d87e8aaae33a3823cab687bd40fdfe06a
 build_style=cargo
 build_wrksrc=shell
 build_helper="qemu"
@@ -36,7 +36,7 @@ license="MIT"
 homepage="https://github.com/xcyOS/yarro"
 wrksrc="yarro-${_commit}"
 distfiles="https://github.com/xcyOS/yarro/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=47db92cf61195670af040dd6b08b5109ebc4a837888b1dbf4a5a0f3628b0b0b5
+checksum=8a4c80cb3c30de2b281a920682e51af05984fcd2049a61fb2ec2c5e18ebfb67b
 # ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/yarro/template
 
 do_check() {
