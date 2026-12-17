@@ -42,7 +42,7 @@
 # =============================================================================
 pkgname=xcyos-kernel
 version=7.3.8
-revision=3
+revision=4
 _flavor=""                              # XCYOS: empty = portable; znver5 copy sets "znver5"
 _kernver="${version}-xcyos${_flavor:+-${_flavor}}_${revision}"
 short_desc="xcyOS Linux kernel and modules (${version}, BORE + CachyOS sauce + Clang ThinLTO)"
@@ -286,7 +286,7 @@ do_configure() {
                         || msg_error "CONFIG_${sym} missing after olddefconfig - patch layer drift?\n"
         done
         # Debug self-checks that cost every machine (xcyos-tweaks.cfg section 9)
-        for sym in DEBUG_PREEMPT DEBUG_LIST DEBUG_VIRTUAL; do
+        for sym in DEBUG_PREEMPT DEBUG_LIST DEBUG_VIRTUAL DEBUG_SG DEBUG_NOTIFIERS VIRT_CPU_ACCOUNTING_GEN; do
                 if grep -q "^CONFIG_${sym}=y" .config; then
                         msg_error "CONFIG_${sym} still on after olddefconfig - patch layer drift?\n"
                 fi
