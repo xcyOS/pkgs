@@ -17,9 +17,9 @@
 #     home copy (OFL texts beside the MIT licence).
 #   * distfiles pin a commit until the fork tags its own releases.
 pkgname=yarro
-version=3.4.3.7
+version=3.4.3.8
 revision=1
-_commit=cec15a6ac5887bd72d6bc1dab7431a0c58d67979
+_commit=4b99435d72b1d362b5a6fc5669a34f7bc4cb4582
 build_style=cargo
 build_wrksrc=shell
 build_helper="qemu"
@@ -36,7 +36,7 @@ license="MIT"
 homepage="https://github.com/xcyOS/yarro"
 wrksrc="yarro-${_commit}"
 distfiles="https://github.com/xcyOS/yarro/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=59e70c32b84c148215cb58d54642fc87823baae53448e16fafc3eac94fd753b7
+checksum=47db92cf61195670af040dd6b08b5109ebc4a837888b1dbf4a5a0f3628b0b0b5
 # ^ VERIFY-AT-BUILD: refresh with xgensum -i srcpkgs/yarro/template
 
 do_check() {
@@ -64,6 +64,10 @@ do_install() {
 		vinstall "$f" 644 usr/share/fonts/yarro
 	done
 	vinstall ../config/fontconfig/50-yarro-pixel.conf 644 usr/share/yarro
+	# the default wallpaper: yarro reads it here when the home has no copy
+	for f in ../config/wallpapers/*; do
+		vinstall "$f" 644 usr/share/yarro/wallpapers
+	done
 	for f in ../fonts/OFL-*.txt; do
 		vlicense "$f"
 	done

@@ -40,3 +40,10 @@ autostart = [
     # first login: the welcome guide, once per user
     "xcy welcome --autostart",
 ]
+
+# The wallpaper is a layer of the shell (yarro) or of `xcy wallpaper`
+# (swaybg). syndr paints its own canvas background above that layer, so the
+# built-in one stays off: otherwise the dot grid covers every wallpaper
+# picked. Set a type here (shader, tile, wallpaper) to use syndr's own.
+[background]
+type = "none"

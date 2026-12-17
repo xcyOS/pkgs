@@ -13,7 +13,7 @@
 
 binds {
     // essentials -- the same keys on every desktop
-    Mod+Return { spawn "xcy" "term"; }  // foot, alacritty, kitty, xterm: the first that works here
+    Mod+Return { spawn "xcy" "term"; }  // kitty, ghostty, foot, alacritty, xterm: the first that works here
     Mod+T { spawn "xcy" "term"; }       // the same, the old key
     Mod+E { spawn "xcy" "open" "files"; }     // the file manager (xcy apps)
     Mod+B { spawn "xcy" "open" "browser"; }   // the web browser (xcy apps)
