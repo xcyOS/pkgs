@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `93d70fe453aee2241ce5d6e936f1b5673d30998c`
+* source commit: `3c5b223c05cc40f34a322cb26a7b16293403b3da`
 * files: 270
 
 ## SHA-256 of every file
@@ -257,8 +257,8 @@ d7081439977e524882df4a1d6f21836e18abdcdf851de1a14ce29107ee746344  srcpkgs/xcyos-
 acdb36be8d7076c6aef6d5c2b97cf0a0bcc479e8ac86aa5ccb78efb3e437752e  srcpkgs/xcyos-labwc/template
 d0b9c20ad71873b221f8f0c8c5189fd6555755c1d37e925354926e5a6c5b8cbc  srcpkgs/xcyos-mango/template
 17317f6b8a6ffc1176287ba4624258df3d99d73d82ee45327b8375f3a2f6df8b  srcpkgs/xcyos-niri/template
-ab66a2752062a0c1ebbf25db3a95e7eed8e244e5a1a959f7a1e47ae74c0e4362  srcpkgs/xcyos-syndr/template
+54bc2f7d8b952b0f6de50c7127d3823eb0a2eb8d5a2b051b83ed70287bac9023  srcpkgs/xcyos-syndr/template
 6a495f0e2443b07f148abcb6d0fbf4acae1bdd53f7e8642b38c21a133b23fccf  srcpkgs/xdg-desktop-portal-hyprland/template
-033eedbc784b46f1a926b83d21b14d97181fb52dc58ddf1e42a0d02207056da6  srcpkgs/yarro/template
+5602905583f5c6d80bbd7ae966cca85f6627b6a5adc0dc92741b22fe640a1cc9  srcpkgs/yarro/template
 7f7a72981a6de385c56a60c34eb14cf7c77b80f77d7fd21e7329847bf2902a97  srcpkgs/zig0.17/template
 ```
