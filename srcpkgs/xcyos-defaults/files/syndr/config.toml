@@ -30,6 +30,8 @@ autostart = [
     "xcy power idle run syndr",
     # the password prompt of auth_* actions (xcy gate)
     "xcy shell polkit-agent",
+    # clipboard history, one watcher for every type; wl-paste marks a
+    # password manager's copies CLIPBOARD_STATE=sensitive and cliphist skips them
     "wl-paste --watch cliphist store",
     "xcy nightlight session",
     # the keyboard, pointer and monitors the settings pages kept

@@ -3,7 +3,8 @@
 # and `xbps-reconfigure -fa dracut` to regenerate the initramfs.
 #
 #   loglevel=4
-#   amd_pstate=active            # EPP driver on Zen 4/5 (NOT shared_mem —
+#   amd_pstate=active            # AMD CPUs only (the installer adds it there);
+#                                 # EPP driver on Zen 4/5 (NOT shared_mem —
 #                                 # that flag is legacy and wrong for Zen 5)
 #   nowatchdog nmi_watchdog=0    # reclaim watchdog overhead
 #   split_lock_detect=off        # matches kernel.split_lock_mitigate=0

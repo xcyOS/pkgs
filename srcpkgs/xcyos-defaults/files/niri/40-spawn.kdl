@@ -19,7 +19,7 @@ spawn-at-startup "xcy" "wallpaper" "restore"  // the user's wallpaper (default: 
 // idle: dim, lock, screens off, suspend (timeouts: `xcy power idle`)
 spawn-at-startup "xcy" "power" "idle" "run" "niri"
 spawn-at-startup "xcy" "shell" "polkit-agent"   // the shell draws the prompt; else polkit-gnome
-spawn-at-startup "wl-paste" "--watch" "cliphist" "store"   // clipboard history
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"   // clipboard history (cliphist skips CLIPBOARD_STATE=sensitive)
 spawn-at-startup "xcy" "nightlight" "session"   // night light (`xcy nightlight`)
 spawn-at-startup "xcy" "input" "apply"     // the keyboard and pointer of Settings (ADR-X26)
 spawn-at-startup "xcy" "display" "watch"   // the monitors Settings kept, then a profile per monitor set (ADR-X30)
