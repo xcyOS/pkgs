@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `ac199f87439f84917f39b8974cb502111e16d906`
+* source commit: `4447d9e3294e097e8ef8b9d4e444a13bafe95455`
 * files: 267
 
 ## SHA-256 of every file
@@ -51,7 +51,7 @@ cf024aff0ddbec7849aac037dc99e17ff3b10727b2b31255e2ad92a88d3348ea  srcpkgs/libcav
 ca7dcc5a96142df66f413d65cca82b406b068ba857c14c82c73676d30a689e8c  srcpkgs/noctalia/template
 a47c42577cd3afd2d4c20df5b239705770161c790d119dea5784103c193924e5  srcpkgs/python3-materialyoucolor/template
 c40a39e8377210d242a9c10a2664340c03c704034fcae461c30349d73a3333f0  srcpkgs/qt6-m3shapes/template
-2034ad185bcbfe5dab768b15fe741830e9feda0dd8c10af2f233f90f4b718fa8  srcpkgs/syndr/template
+3b357d1a0bd1c0aeb5796f0c010c461ad563310682007d5c605eb322fe0f78a9  srcpkgs/syndr/template
 6825a2d8780f05413c1361ce1e31cdda607a247a2d572551311c66b5dadcab82  srcpkgs/walker/template
 d036d90129ad112c31845e33f18a3c33059eda55338988c7ee04196c38dd8a53  srcpkgs/xcy-apps/template
 70407d8f65e726f566d6ee769d900a5e0f7837f0e088f91ffa583556cb8a9c2f  srcpkgs/xcy-login/template
@@ -254,8 +254,8 @@ d7081439977e524882df4a1d6f21836e18abdcdf851de1a14ce29107ee746344  srcpkgs/xcyos-
 acdb36be8d7076c6aef6d5c2b97cf0a0bcc479e8ac86aa5ccb78efb3e437752e  srcpkgs/xcyos-labwc/template
 d0b9c20ad71873b221f8f0c8c5189fd6555755c1d37e925354926e5a6c5b8cbc  srcpkgs/xcyos-mango/template
 17317f6b8a6ffc1176287ba4624258df3d99d73d82ee45327b8375f3a2f6df8b  srcpkgs/xcyos-niri/template
-259fab47b693e82edaba50bf8ac800b7b1518d4e58caffdeccd1cf58f35bcdfb  srcpkgs/xcyos-syndr/template
+6219b9697518c277486a0f59cef1710470670ab12d6a7596925676d9266f93d0  srcpkgs/xcyos-syndr/template
 6a495f0e2443b07f148abcb6d0fbf4acae1bdd53f7e8642b38c21a133b23fccf  srcpkgs/xdg-desktop-portal-hyprland/template
-8c1be2c72e88df682291092c9139afc85cf5aa194580168ee07092f0571766a1  srcpkgs/yarro/template
+a670d08fd811317084bd8693a7d2e1e2d89394c5947de6804facba61e9afefce  srcpkgs/yarro/template
 7f7a72981a6de385c56a60c34eb14cf7c77b80f77d7fd21e7329847bf2902a97  srcpkgs/zig0.17/template
 ```
