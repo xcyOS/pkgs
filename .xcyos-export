@@ -66,6 +66,8 @@ srcpkgs/xcyos-defaults/files/60-xcyos-iosched.rules
 srcpkgs/xcyos-defaults/files/61-xcyos-input.rules
 srcpkgs/xcyos-defaults/files/61-xcyos-udisks-loop.rules
 srcpkgs/xcyos-defaults/files/90-xcyos-backlight.rules
+srcpkgs/xcyos-defaults/files/cmdline-40-xcyos-no-audit.conf
+srcpkgs/xcyos-defaults/files/cmdline-40-xcyos-rcu.conf
 srcpkgs/xcyos-defaults/files/core-services/01-xcyos-gpu.sh
 srcpkgs/xcyos-defaults/files/core-services/06-xcyos-rshared.sh
 srcpkgs/xcyos-defaults/files/core-services/07-xcyos-firewall.sh
