@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `ee7d13251b68da1089dba75b062523fd577d9f06`
+* source commit: `7fa66bc0764901ceadf7c3e6a7f4614f71a9df0f`
 * files: 268
 
 ## SHA-256 of every file
@@ -248,8 +248,8 @@ c940c3332d2c61f8f8ffdfd5fafe59fc428f9c3416f920f808ad7927a3c9c00d  srcpkgs/xcyos-
 29c63b0fb03eb9e5b68aa86ca697da1ee8988da8d0f037e2534ee7470b1ca01e  srcpkgs/xcyos-kernel/files/upstream.env
 f54513b5759123aa75c7d2266d681d9f0ec2ad138332c3a3b3dae59f0e29b716  srcpkgs/xcyos-kernel/files/upstream.env.example
 ae21d50fa1e183444ed8bdfe5cebfbde44241aeb49c2c30e57e09c153ab65eb8  srcpkgs/xcyos-kernel/files/x86_64-dotconfig
-a4cca0814d46eb859a5756c89dbf638813dac38411699c71ed78d13f614526e6  srcpkgs/xcyos-kernel/files/xcyos-tweaks.cfg
-61c77f0a97a12e2543e4462b032ec4037ff9c3846c7830c469493eb5988a9b64  srcpkgs/xcyos-kernel/template
+eaf7754f7080e36461630d71afb6197507dd2208a69fc8de0c365734fe47d4fb  srcpkgs/xcyos-kernel/files/xcyos-tweaks.cfg
+e80615ab9811126a1793e65dc8a5d6bbb251464b1c36bbe640a6405fbb83e4d8  srcpkgs/xcyos-kernel/template
 193b729f4f1bf37efe09279ef68a59a2463c55798ce50afe382c5dd24288e346  srcpkgs/xcyos-keyring/files/xcyos.plist
 d7081439977e524882df4a1d6f21836e18abdcdf851de1a14ce29107ee746344  srcpkgs/xcyos-keyring/template
 acdb36be8d7076c6aef6d5c2b97cf0a0bcc479e8ac86aa5ccb78efb3e437752e  srcpkgs/xcyos-labwc/template
