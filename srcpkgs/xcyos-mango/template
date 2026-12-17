@@ -6,11 +6,11 @@
 # mango/*.conf); the ISO builds with `xcy iso build --flavor mango`.
 pkgname=xcyos-mango
 version=0.9
-revision=3
+revision=4
 metapackage=yes
 # qt6ct, adwaita-icon-theme (the cursor), gsettings-desktop-schemas and
 # dconf: the toolkit glue of `xcy theme set` (ADR-X22)
-depends="mango Waybar hyprlock swayidle swaybg fuzzel foot dunst grim slurp
+depends="mango Waybar hyprlock swayidle swaybg fuzzel kitty foot dunst grim slurp
  wl-clipboard cliphist wlsunset xdg-desktop-portal xdg-desktop-portal-gtk
  xdg-desktop-portal-wlr polkit-gnome brightnessctl playerctl quickshell
  qt6-declarative qt6-wayland qt6-svg

@@ -193,6 +193,7 @@ srcpkgs/xcyos-defaults/files/themes/templates/dms-theme.json.tpl
 srcpkgs/xcyos-defaults/files/themes/templates/dunstrc-colors.tpl
 srcpkgs/xcyos-defaults/files/themes/templates/foot.ini.tpl
 srcpkgs/xcyos-defaults/files/themes/templates/fuzzel.ini.tpl
+srcpkgs/xcyos-defaults/files/themes/templates/ghostty-theme.tpl
 srcpkgs/xcyos-defaults/files/themes/templates/gtk3.css.tpl
 srcpkgs/xcyos-defaults/files/themes/templates/gtk4.css.tpl
 srcpkgs/xcyos-defaults/files/themes/templates/hypr-colors.lua.tpl

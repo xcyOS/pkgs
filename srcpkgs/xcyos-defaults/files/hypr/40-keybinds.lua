@@ -18,7 +18,7 @@ local mod = "SUPER"
 
 -- launchers / session; the desktop shell only through `xcy shell ipc`
 -- (ADR-X20: whichever shell `xcy shell use` chose answers)
-hl.bind(mod .. " + Return", hl.dsp.exec_cmd("xcy term")) -- foot, then alacritty, kitty, xterm
+hl.bind(mod .. " + Return", hl.dsp.exec_cmd("xcy term")) -- kitty, then ghostty, foot, alacritty, xterm
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("xcy term")) -- the same, the old key of the other desktops
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("xcy open files")) -- the file manager (xcy apps)
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("xcy open browser")) -- the web browser (xcy apps)
