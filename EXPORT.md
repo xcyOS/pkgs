@@ -3,8 +3,8 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `2147c675c88405df7418b218c07e60c3aee5d6a8`
-* files: 316
+* source commit: `5bd95098062aec1d8a4a5f73fb9010d0c490c716`
+* files: 318
 
 ## SHA-256 of every file
 
@@ -19,15 +19,17 @@ c423d0eee5f3985d00ccb06a02424290ff2d153b0ce2fb59e461713b60b4bec1  srcpkgs/aquama
 0353ab6f1b9898a40a9d388c3701a68d5fd3090f7f03c752bd4e6068adcf4666  srcpkgs/caelestia-shell/template
 a49bd3316ded42c8bf347e0241673ac05a12325e20b2cea1f0cb1061fb9cfdee  srcpkgs/claude-desktop-xcyos/files/LICENSE
 004c8a6c62f87d0171e9715ed80dc7fec33a1ae04cd8018993c2d95bea7ab33c  srcpkgs/claude-desktop-xcyos/files/README.md
+96f08d7bd7136c9a30df06317a321627052f36c397178b92f0fb80231bcdee61  srcpkgs/claude-desktop-xcyos/files/baselines/2026-12-17-first-install/DESKTOP.md
 5805a2d2d1653d0a13eb4ac1cbfca22f2d0438c7aa08b2d1d443f1dad27385bd  srcpkgs/claude-desktop-xcyos/files/baselines/2026-12-17-first-install/SUMMARY.md
 8ef5a4dc10b15937628304657e436ce8985b86eefd5090dbac0af4aea595bcc9  srcpkgs/claude-desktop-xcyos/files/build-xbps.sh
+e59ed51e9ed27f6e87b631c36a9c8512445b09d29ba28b5ce60f2b19f0dd2954  srcpkgs/claude-desktop-xcyos/files/docs/CLAUDE.md
 5ca540003e440863ca8f70bfc451f40326726945455f17424a7fa0ff049263c8  srcpkgs/claude-desktop-xcyos/files/docs/cowork.md
 30a3610fe287faa4131a3b0a6659ef41fe4fc897808aa5509fbb40f5924a286f  srcpkgs/claude-desktop-xcyos/files/docs/packaging.md
 9d8bea2f068b3f951d9f187a6002c13905311de96e7743bc2c81a5a5b618054c  srcpkgs/claude-desktop-xcyos/files/docs/troubleshooting.md
 e83b182676fa75baf07ef2d4ef3e6c364917d55e75bfdf0e01b410428fff0750  srcpkgs/claude-desktop-xcyos/files/docs/update-script.md
 bd70a5e4a268002704024ceba7f8446024114e94f3f0bdd11c23a9e592be81c6  srcpkgs/claude-desktop-xcyos/files/keys/claude-desktop-archive-keyring.asc
 633719c3a4c8d0920b88caf0f9f41a8ae4bd55eee7a7d3f3e6731c6160b642d8  srcpkgs/claude-desktop-xcyos/files/package-hooks.sh
-f461b42a8d1650ea174a7d0194e49c1dd24699e4d194c26e079bc7c3914212b2  srcpkgs/claude-desktop-xcyos/files/perf/README.md
+2208788fc68262e5507b4f1ba95ab6a0b94e5d6da84318d2413559439d4334cf  srcpkgs/claude-desktop-xcyos/files/perf/README.md
 5f2deda94a96fe962a1846a219ef728c5529c2825766ccc73923f1c981e70e72  srcpkgs/claude-desktop-xcyos/files/perf/bloat-audit.sh
 848213acec843bb274ba0c103aed8b8391ef4a9c62358f917f6e4b6ed1f0ec3a  srcpkgs/claude-desktop-xcyos/files/perf/boot-services.sh
 6378dbff92adabf33bf25f59f0b40f943fd03da93c2f9ae4abe7583bf8a24451  srcpkgs/claude-desktop-xcyos/files/perf/claude-desktop-perf
@@ -62,7 +64,7 @@ db2aed8cc1b67ab787c6f413fb649e2919906571bcbcb5dd5d07458933336725  srcpkgs/claude
 8d77a6426e3ba89b77bf84e5d6cffcf940aa14ef3541c7c04002566d9b6d2044  srcpkgs/claude-desktop-xcyos/files/xcyos/cowork-hooks.sh
 42f9724fc087acb87b298f86fda184a70166c38839ed0ec1ae108369e4eb7870  srcpkgs/claude-desktop-xcyos/files/xcyos/flags.conf
 61bae7038c5dd310cc898d0711d5365f122cc4f8d1d8d307e4ed8de1bf112077  srcpkgs/claude-desktop-xcyos/files/xcyos/xcy-update-hook.sh
-e9cb7dff699cba6ab875d2f624845427e989d5f3e90219460ef8e8bb8390dd6d  srcpkgs/claude-desktop-xcyos/template
+93e4cc777f213f4834ba1da8e395030b809ee07a7edb305d7e1ccfd6f7786db8  srcpkgs/claude-desktop-xcyos/template
 8d2faf96ad045d80711b0b3c7f43ba45e5f5b4bffd459ce041ac596622277c5b  srcpkgs/dms/template
 d252c299406e78f2fdf5d3d439a62aa10806b2f0202316bcd35a7569911d65d6  srcpkgs/font-material-symbols-ttf/template
 df022379e224ac8c323303393a66f86ac6c6dcadb268a865e4a3c89582ee0cb8  srcpkgs/font-rubik-ttf/template

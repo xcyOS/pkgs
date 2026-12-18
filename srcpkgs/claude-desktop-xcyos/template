@@ -17,7 +17,7 @@
 #   * the scripts never git-pull themselves: the package manager updates them
 pkgname=claude-desktop-xcyos
 version=1.0.0
-revision=3
+revision=4
 archs="x86_64"
 depends="bash curl gnupg binutils xz zstd gawk xbps xcy>=0.9.0"
 short_desc="Claude Desktop builder for xcyOS (downloads from Anthropic, never redistributed)"
@@ -40,6 +40,12 @@ do_install() {
 	vinstall ${FILESDIR}/xcyos/xcy-update-hook.sh 644 usr/share/xcyos/hooks/post-update.d 50-claude-desktop.sh
 	vmkdir usr/share/claude-desktop-xcyos
 	vcopy "${FILESDIR}/baselines" usr/share/claude-desktop-xcyos
+	# one fixed place for the suite, and the note that names it to a
+	# Claude session on the machine (every new user gets it)
+	vmkdir usr/share/xcyos
+	ln -s ../../libexec/claude-desktop-xcyos/perf ${DESTDIR}/usr/share/xcyos/perf
+	vinstall ${FILESDIR}/docs/CLAUDE.md 644 usr/share/xcyos CLAUDE.md
+	vinstall ${FILESDIR}/docs/CLAUDE.md 644 etc/skel/.claude CLAUDE.md
 	vdoc ${FILESDIR}/README.md
 	vcopy "${FILESDIR}/docs" usr/share/doc/${pkgname}
 	vlicense ${FILESDIR}/LICENSE

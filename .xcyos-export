@@ -9,8 +9,10 @@ srcpkgs/caelestia-cli/template
 srcpkgs/caelestia-shell/template
 srcpkgs/claude-desktop-xcyos/files/LICENSE
 srcpkgs/claude-desktop-xcyos/files/README.md
+srcpkgs/claude-desktop-xcyos/files/baselines/2026-12-17-first-install/DESKTOP.md
 srcpkgs/claude-desktop-xcyos/files/baselines/2026-12-17-first-install/SUMMARY.md
 srcpkgs/claude-desktop-xcyos/files/build-xbps.sh
+srcpkgs/claude-desktop-xcyos/files/docs/CLAUDE.md
 srcpkgs/claude-desktop-xcyos/files/docs/cowork.md
 srcpkgs/claude-desktop-xcyos/files/docs/packaging.md
 srcpkgs/claude-desktop-xcyos/files/docs/troubleshooting.md

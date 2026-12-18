@@ -81,7 +81,13 @@ Runs go to `~/.local/state/claude-desktop-perf/<label>/`: `app.json` (and `app-n
 
 `claude-desktop-perf baseline` prints the numbers measured on cx, the first
 real xcyOS install, and `claude-desktop-perf baseline after` compares a run
-with them. See [../baselines/](../baselines/).
+with them. See [../baselines/](../baselines/): `SUMMARY.md` is Claude
+Desktop per process role, `DESKTOP.md` the syndr compositor and the yarro
+shell on the same machine.
+
+On an installed system the suite is at `/usr/share/xcyos/perf/`, and
+`/usr/share/xcyos/CLAUDE.md` (also `~/.claude/CLAUDE.md` of every new user)
+names it to a Claude session.
 
 ## Whole desktop
 
