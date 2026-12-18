@@ -1,0 +1,62 @@
+#!/bin/sh
+# Claude Desktop launcher (xcyOS). /usr/bin/claude-desktop points here.
+#
+# - On a Wayland session it runs Electron's Wayland backend, so the window is
+#   a native toplevel of the compositor and not an X11 window copied through
+#   Xwayland (on cx that copy cost Xwayland ~55 MB and a GPU submission per
+#   frame for every X11 client).
+#   CLAUDE_DESKTOP_X11=1 forces X11 for one run, to compare.
+# - Then the flags in /etc/claude-desktop/flags.conf and in
+#   ${XDG_CONFIG_HOME:-~/.config}/claude-desktop-flags.conf, one or more per
+#   line, '#' starts a comment. The user file comes last, so it wins.
+# - The keyring. Claude Desktop asks Chromium for the Secret Service
+#   (--password-store=gnome-libsecret) only when XDG_CURRENT_DESKTOP is one
+#   it knows (GNOME, KDE, Xfce, ...). On syndr, niri, Hyprland, mango or
+#   labwc it got the "basic" store: safeStorage was unavailable, sign-in
+#   tokens did not persist and main.log filled with "Encryption not
+#   available" (cx, 2026-12-17: 114 warnings). So when a Secret Service can
+#   answer (gnome-keyring or KeePassXC running, or D-Bus can start one), the
+#   launcher asks for it; the app keeps --password-store across its own
+#   relaunches. CLAUDE_DESKTOP_PASSWORD_STORE=basic|gnome-libsecret|kwallet6
+#   overrides; an explicit --password-store= argument wins.
+# - CLAUDE_DESKTOP_BIN runs another binary (tests).
+bin=${CLAUDE_DESKTOP_BIN:-/usr/lib/claude-desktop/claude-desktop}
+
+flags=''
+add_file() {
+  [ -r "$1" ] || return 0
+  flags="$flags $(sed -e 's/#.*//' -e 's/^[[:space:]]*//' -e '/^$/d' "$1" | tr '\n' ' ')"
+}
+
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ "${CLAUDE_DESKTOP_X11:-0}" != 1 ]; then
+  flags='--ozone-platform=wayland --enable-features=WaylandWindowDecorations'
+elif [ "${CLAUDE_DESKTOP_X11:-0}" = 1 ]; then
+  flags='--ozone-platform=x11'
+fi
+add_file /etc/claude-desktop/flags.conf
+add_file "${XDG_CONFIG_HOME:-$HOME/.config}/claude-desktop-flags.conf"
+
+# the desktops the app itself already maps to a password store
+known_desktop() {
+  printf '%s' "${XDG_CURRENT_DESKTOP:-}" | tr 'A-Z' 'a-z' \
+    | grep -qE 'cinnamon|cosmic|deepin|gnome|kde|mate|pantheon|plasma|ukui|unity|xfce|xubuntu'
+}
+secret_service() {
+  [ -e "${CLAUDE_DESKTOP_SECRETS_SERVICE:-/usr/share/dbus-1/services/org.freedesktop.secrets.service}" ] && return 0
+  pgrep -u "$(id -u)" -x gnome-keyring-d >/dev/null 2>&1 && return 0
+  pgrep -u "$(id -u)" -x keepassxc >/dev/null 2>&1
+}
+case " $flags $* " in
+  *' --password-store='*) ;;
+  *)
+    if [ -n "${CLAUDE_DESKTOP_PASSWORD_STORE:-}" ]; then
+      flags="$flags --password-store=$CLAUDE_DESKTOP_PASSWORD_STORE"
+    elif ! known_desktop && secret_service; then
+      flags="$flags --password-store=gnome-libsecret"
+    fi
+    ;;
+esac
+
+# word splitting of $flags is intended: one flag per word
+# shellcheck disable=SC2086
+exec "$bin" $flags "$@"
