@@ -11,7 +11,9 @@ revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
 hostmakedepends="pkg-config"
-makedepends="hyprlang-devel hyprutils-devel libzip-devel cairo-devel librsvg-devel tomlplusplus-devel"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel hyprlang-devel hyprutils-devel libzip-devel cairo-devel librsvg-devel tomlplusplus-devel"
 short_desc="Hyprland cursor format library"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-3-Clause"

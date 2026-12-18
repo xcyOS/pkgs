@@ -16,7 +16,9 @@ configure_args="-DCMAKE_BUILD_TYPE=Release"
 CFLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=zero -fcf-protection=full"
 CXXFLAGS="${CFLAGS}"
 hostmakedepends="pkg-config hyprwayland-scanner"
-makedepends="wayland-devel wayland-protocols hyprlang-devel hyprutils-devel sdbus-c++-devel hyprland-protocols"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel wayland-devel wayland-protocols hyprlang-devel hyprutils-devel sdbus-c++-devel hyprland-protocols"
 short_desc="Hyprland idle daemon"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-3-Clause"

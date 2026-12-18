@@ -15,7 +15,9 @@ revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
 hostmakedepends="pkg-config hyprwayland-scanner"
-makedepends="aquamarine-devel hyprgraphics-devel hyprutils-devel wayland-devel wayland-protocols libglvnd-devel libgbm-devel hyprlang-devel pixman-devel libdrm-devel libxkbcommon-devel pango-devel cairo-devel iniparser-devel abseil-cpp-devel"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel aquamarine-devel hyprgraphics-devel hyprutils-devel wayland-devel wayland-protocols libglvnd-devel libgbm-devel hyprlang-devel pixman-devel libdrm-devel libxkbcommon-devel pango-devel cairo-devel iniparser-devel abseil-cpp-devel"
 short_desc="Hyprland toolkit library"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="GPL-2.0-only"

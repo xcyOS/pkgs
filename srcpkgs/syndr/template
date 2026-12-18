@@ -22,7 +22,9 @@ _commit=4a49bbcfaef37cb5060881ba1a6da3379baa67bc
 build_style=cargo
 build_helper="qemu"
 hostmakedepends="pkg-config"
-makedepends="eudev-libudev-devel libxkbcommon-devel libinput-devel libgbm-devel
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel eudev-libudev-devel libxkbcommon-devel libinput-devel libgbm-devel
  libdisplay-info-devel libseat-devel pixman-devel wayland-devel"
 depends="dbus xwayland-satellite"
 # renamed 2026-12-12 (ADR-X54): installing syndr takes the old package off

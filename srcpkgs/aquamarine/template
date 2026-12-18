@@ -14,7 +14,9 @@ revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
 hostmakedepends="pkg-config hyprwayland-scanner"
-makedepends="hyprutils-devel libinput-devel wayland-devel wayland-protocols libseat-devel pixman-devel libdrm-devel libglvnd-devel libgbm-devel eudev-libudev-devel libdisplay-info-devel hwids"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel hyprutils-devel libinput-devel wayland-devel wayland-protocols libseat-devel pixman-devel libdrm-devel libglvnd-devel libgbm-devel eudev-libudev-devel libdisplay-info-devel hwids"
 short_desc="Hyprland Wayland backend library"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-3-Clause"

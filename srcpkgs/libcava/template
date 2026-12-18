@@ -20,7 +20,9 @@ wrksrc="cava-${version}"
 # example_files/config" in the first lab build.
 configure_args="-Dbuild_target=lib -Dcava_font=false -Db_lto=false"
 hostmakedepends="pkg-config"
-makedepends="fftw-devel iniparser-devel pipewire-devel"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel fftw-devel iniparser-devel pipewire-devel"
 short_desc="Audio visualiser core of cava as a library"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="MIT"

@@ -13,7 +13,9 @@ revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release"
 hostmakedepends="pkg-config"
-makedepends="hyprutils-devel hyprtoolkit-devel hyprgraphics-devel hyprlang-devel pixman-devel libdrm-devel sdbus-c++-devel aquamarine-devel"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel hyprutils-devel hyprtoolkit-devel hyprgraphics-devel hyprlang-devel pixman-devel libdrm-devel sdbus-c++-devel aquamarine-devel"
 short_desc="Hyprland polkit authentication agent"
 maintainer="xcyOS Project <https://github.com/xcyOS/pkgs>"
 license="BSD-3-Clause"

@@ -19,7 +19,9 @@ configure_args="-Dxwayland=enabled"
 # FORTIFY 3, zeroed automatic variables, CET branch protection
 CFLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -ftrivial-auto-var-init=zero -fcf-protection=full"
 hostmakedepends="pkg-config wayland-devel"
-makedepends="wlroots0.20-devel scenefx-devel cJSON-devel pcre2-devel
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel wlroots0.20-devel scenefx-devel cJSON-devel pcre2-devel
  pango-devel libdrm-devel libinput-devel libxkbcommon-devel pixman-devel
  wayland-protocols libglvnd-devel libxcb-devel xcb-util-wm-devel"
 depends="xorg-server-xwayland"

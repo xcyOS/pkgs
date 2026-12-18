@@ -21,7 +21,9 @@ configure_args="-DVERSION=${version}
  -DDISTRIBUTOR=xcyOS
  -DINSTALL_QSCONFDIR=/etc/xdg/quickshell/caelestia"
 hostmakedepends="pkg-config qt6-base qt6-declarative-devel qt6-shadertools"
-makedepends="qt6-base-devel qt6-declarative-devel qt6-shadertools-devel
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel qt6-base-devel qt6-declarative-devel qt6-shadertools-devel
  libqalculate-devel pipewire-devel aubio-devel libcava-devel fftw-devel
  libsensors-devel"
 # the cli (`caelestia shell`, schemes, clipboard), the M3Shapes QML module,

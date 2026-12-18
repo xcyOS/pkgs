@@ -14,7 +14,9 @@ revision=1
 build_style=meson
 configure_args="-Dsystemd=disabled -Dtests=false"
 hostmakedepends="pkg-config hyprwayland-scanner"
-makedepends="hyprland-protocols hyprutils-devel hyprlang-devel libglvnd-devel libgbm-devel libdrm-devel pipewire-devel sdbus-c++-devel wayland-devel libuuid-devel hyprtoolkit-devel aquamarine-devel hyprgraphics-devel"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel hyprland-protocols hyprutils-devel hyprlang-devel libglvnd-devel libgbm-devel libdrm-devel pipewire-devel sdbus-c++-devel wayland-devel libuuid-devel hyprtoolkit-devel aquamarine-devel hyprgraphics-devel"
 # no depends on hyprland: hyprland depends on the portal, and the pair
 # formed a cycle xbps-src refuses (first Void build)
 short_desc="xdg-desktop-portal backend for Hyprland"

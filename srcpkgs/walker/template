@@ -12,7 +12,9 @@ version=2.9.3
 revision=1
 build_style="cargo"
 hostmakedepends="pkg-config protobuf"
-makedepends="gtk4-devel gtk4-layer-shell-devel pango-devel cairo-devel gdk-pixbuf-devel protobuf-devel poppler-glib-devel"
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel gtk4-devel gtk4-layer-shell-devel pango-devel cairo-devel gdk-pixbuf-devel protobuf-devel poppler-glib-devel"
 
 pre_build() {
 	# protoc-bin-vendored would otherwise download a protoc binary at build

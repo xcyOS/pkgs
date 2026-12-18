@@ -32,7 +32,9 @@ revision=2
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++"
 hostmakedepends="pkg-config python3 git clang xxd glslang-devel SPIRV-Tools-devel udis86-devel hyprwayland-scanner hyprland-protocols"
-makedepends="lua55-devel aquamarine-devel hyprlang-devel hyprcursor-devel hyprgraphics-devel hyprutils-devel hyprland-protocols glaze libxkbcommon-devel libuuid-devel wayland-devel wayland-protocols cairo-devel pango-devel pixman-devel libXcursor-devel libdrm-devel libinput-devel libei-devel libglvnd-devel libgbm-devel glib-devel re2-devel muparser-devel lcms2-devel libcanberra-devel
+# libffi-devel: gobject-2.0.pc requires libffi, and Void's libglib-devel 2.88.3_2
+# (2026-12-18) no longer pulls it in; drop it here when Void does again
+makedepends="libffi-devel lua55-devel aquamarine-devel hyprlang-devel hyprcursor-devel hyprgraphics-devel hyprutils-devel hyprland-protocols glaze libxkbcommon-devel libuuid-devel wayland-devel wayland-protocols cairo-devel pango-devel pixman-devel libXcursor-devel libdrm-devel libinput-devel libei-devel libglvnd-devel libgbm-devel glib-devel re2-devel muparser-devel lcms2-devel libcanberra-devel
  libxcb-devel xcb-util-wm-devel xcb-util-errors-devel gtest-devel hyprwire-devel
  tomlplusplus-devel readline-devel"
 depends="xdg-desktop-portal-hyprland"

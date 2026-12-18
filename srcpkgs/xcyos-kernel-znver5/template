@@ -48,8 +48,8 @@
 #   kernel is built with clang anyway (LLVM=1), so the flags ride clang.
 # =============================================================================
 pkgname=xcyos-kernel-znver5
-version=7.3.8
-revision=4
+version=7.3.9
+revision=1
 _flavor="znver5"
 _kernver="${version}-xcyos${_flavor:+-${_flavor}}_${revision}"
 short_desc="xcyOS Linux kernel and modules (${version}, znver5-locked, BORE + Clang ThinLTO)"
