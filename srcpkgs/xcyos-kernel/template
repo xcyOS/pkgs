@@ -42,7 +42,7 @@
 # =============================================================================
 pkgname=xcyos-kernel
 version=7.3.9
-revision=1
+revision=2
 _flavor=""                              # XCYOS: empty = portable; znver5 copy sets "znver5"
 _kernver="${version}-xcyos${_flavor:+-${_flavor}}_${revision}"
 short_desc="xcyOS Linux kernel and modules (${version}, BORE + CachyOS sauce + Clang ThinLTO)"
@@ -279,9 +279,14 @@ do_configure() {
         # SCHED_CLASS_EXT and DEBUG_INFO_BTF are asserted since 2026-12-10: the
         # old no-debug policy dropped both without a word (xcyos-tweaks.cfg
         # section 9).
+        # (the hybrid and preferred-core scheduling, both vendors' P-state
+        # drivers, lz4 beside zstd for zram and the DMA-BUF heaps joined the
+        # list on 2026-12-18: a source bump must not drop them unseen)
         for sym in SCHED_BORE LTO_CLANG_THIN NO_HZ_IDLE HZ_1000 PREEMPT LRU_GEN \
                 ZRAM_BACKEND_ZSTD TCP_CONG_BBR NTSYNC AMD_3D_VCACHE IKCONFIG_PROC \
-                DEBUG_INFO_BTF SCHED_CLASS_EXT CGROUP_DMEM RCU_LAZY; do
+                DEBUG_INFO_BTF SCHED_CLASS_EXT CGROUP_DMEM RCU_LAZY \
+                SCHED_MC_PRIO INTEL_HFI_THERMAL X86_AMD_PSTATE X86_INTEL_PSTATE \
+                ZRAM_BACKEND_LZ4 SYNC_FILE DMABUF_HEAPS DMABUF_HEAPS_SYSTEM; do
                 grep -q "^CONFIG_${sym}=y" .config \
                         || msg_error "CONFIG_${sym} missing after olddefconfig - patch layer drift?\n"
         done

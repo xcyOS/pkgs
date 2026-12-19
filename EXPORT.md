@@ -3,8 +3,8 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `f1ffc05aeac8be188f1294a306068b1eef83222f`
-* files: 318
+* source commit: `d8034aa627fd1bfbf0096ce7c2cc2ae0d96a6351`
+* files: 322
 
 ## SHA-256 of every file
 
@@ -297,12 +297,16 @@ ace72ab0ad7f5661cf08bca8c32abc096217f15449d23670ed844020c5564b33  srcpkgs/xcyos-
 3a10dbc8a601256b9722b4c4abc0c440bebc2bac8e03c4dcb273ff443b5c43db  srcpkgs/xcyos-greetd/template
 62a286133d5606e490e4a30d479852d21ac4eef190a574862ab8f30699da45fe  srcpkgs/xcyos-kernel-dbg
 62a286133d5606e490e4a30d479852d21ac4eef190a574862ab8f30699da45fe  srcpkgs/xcyos-kernel-headers
+e26254322237901ee050e1a3e8c69b569ac20c811a13db7d994a7fa773fdc97e  srcpkgs/xcyos-kernel-tuning/files/60-xcyos-kernel-iosched.rules
+c8b2c545278ccc8135bd3d67a3597f1578092267353cbfd793451b4655fc9e0e  srcpkgs/xcyos-kernel-tuning/files/60-xcyos-kernel.conf
+4cd38cd7cfca6eb3a166f182d5a446e29b5c356f6c171f393533b4eaf8ecea4f  srcpkgs/xcyos-kernel-tuning/files/README.md
+281229131430ec6d022c05210d01421b0c81130de61a4db630a49ff087b760f2  srcpkgs/xcyos-kernel-tuning/template
 5644db5360c3c95b6258562614cad2188c12ae28cf00fe7996d9427cdbd1e1f8  srcpkgs/xcyos-kernel-v3-dbg
 5644db5360c3c95b6258562614cad2188c12ae28cf00fe7996d9427cdbd1e1f8  srcpkgs/xcyos-kernel-v3-headers
-a18596252381163d518238132c84728c1be5db8650dee821354f19d4daec21a5  srcpkgs/xcyos-kernel-v3/template
+c27c54480f7a2f70a82051f4a0c8603d8c0425a9b6f3c1910557e92c7343a868  srcpkgs/xcyos-kernel-v3/template
 52701d995010787e5a082794218cb0c1afda4e1a4afcb538aa85951db54d9dae  srcpkgs/xcyos-kernel-znver5-dbg
 52701d995010787e5a082794218cb0c1afda4e1a4afcb538aa85951db54d9dae  srcpkgs/xcyos-kernel-znver5-headers
-f860777f731f9c095bd19cb03242bcbe9e603e828be5b9d6ac4916607b1797e4  srcpkgs/xcyos-kernel-znver5/template
+061f79e9e81a2a0c7962ad6812ad7fc8538ef9683b5d3c437747f33680294b9b  srcpkgs/xcyos-kernel-znver5/template
 d944a128e70bbc2a015e5d4274245d03049d3560dc76d39c821fe00bbab304b0  srcpkgs/xcyos-kernel/files/mv-debug
 314664150701d748f9dcbbd32bedc73e47a123ce492984d8cbb5a9569dc68367  srcpkgs/xcyos-kernel/files/patches/0001-bore-cachy.patch
 1f9a2fbfcddb9e07e787259568a2cfc9e5d9f3d5f0c6db8b3c15ae5504b06361  srcpkgs/xcyos-kernel/files/patches/README.md
@@ -316,8 +320,8 @@ c940c3332d2c61f8f8ffdfd5fafe59fc428f9c3416f920f808ad7927a3c9c00d  srcpkgs/xcyos-
 59e082786c849602dfaf666fe512ddc37dc2847b534ac8bf457486d3852e68fa  srcpkgs/xcyos-kernel/files/upstream.env
 f54513b5759123aa75c7d2266d681d9f0ec2ad138332c3a3b3dae59f0e29b716  srcpkgs/xcyos-kernel/files/upstream.env.example
 ae21d50fa1e183444ed8bdfe5cebfbde44241aeb49c2c30e57e09c153ab65eb8  srcpkgs/xcyos-kernel/files/x86_64-dotconfig
-e57b98caaf4247ea79d50456b77e96b6bdcbfb2f5cd42d83e4a63f43a2408fa8  srcpkgs/xcyos-kernel/files/xcyos-tweaks.cfg
-5cf28fe64d1ac302774fc09d1adceb6ce5f3f06aba13a10c86ef54ab59d87ab0  srcpkgs/xcyos-kernel/template
+735abdbc152d5b58c908dfa414a772497a917eaebd31ea4103c7527823da7fd3  srcpkgs/xcyos-kernel/files/xcyos-tweaks.cfg
+625a106a3bc2417a0e87f91d1f57e9e5cc831796b9e0951f1ba4cc7abfd42dcf  srcpkgs/xcyos-kernel/template
 193b729f4f1bf37efe09279ef68a59a2463c55798ce50afe382c5dd24288e346  srcpkgs/xcyos-keyring/files/xcyos.plist
 d7081439977e524882df4a1d6f21836e18abdcdf851de1a14ce29107ee746344  srcpkgs/xcyos-keyring/template
 acdb36be8d7076c6aef6d5c2b97cf0a0bcc479e8ac86aa5ccb78efb3e437752e  srcpkgs/xcyos-labwc/template

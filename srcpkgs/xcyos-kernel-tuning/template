@@ -1,0 +1,22 @@
+# Template file for 'xcyos-kernel-tuning'
+# =============================================================================
+# Runtime settings that go with the xcyOS kernel on STOCK Void Linux: a
+# sysctl file and udev rules, nothing else. No program, no service, nothing
+# of xcyOS is needed or pulled in. On xcyOS itself the same values come
+# with xcyos-defaults, so the two do not install together.
+pkgname=xcyos-kernel-tuning
+version=1.0
+revision=1
+conflicts="xcyos-defaults>=0"
+short_desc="Runtime settings for the xcyOS kernel on Void Linux (sysctl, I/O schedulers)"
+maintainer="xcyOS Project <https://github.com/xcyOS/kernel>"
+license="BSD-2-Clause"
+homepage="https://github.com/xcyOS/kernel"
+
+do_install() {
+	# packages own /usr/lib/sysctl.d and /usr/lib/udev/rules.d; a file of
+	# the same name in /etc/sysctl.d or /etc/udev/rules.d overrides ours
+	vinstall ${FILESDIR}/60-xcyos-kernel.conf 644 usr/lib/sysctl.d 60-xcyos-kernel.conf
+	vinstall ${FILESDIR}/60-xcyos-kernel-iosched.rules 644 usr/lib/udev/rules.d 60-xcyos-kernel-iosched.rules
+	vdoc ${FILESDIR}/README.md
+}

@@ -287,6 +287,10 @@ srcpkgs/xcyos-greetd/files/greeter/shell.qml
 srcpkgs/xcyos-greetd/template
 srcpkgs/xcyos-kernel-dbg
 srcpkgs/xcyos-kernel-headers
+srcpkgs/xcyos-kernel-tuning/files/60-xcyos-kernel-iosched.rules
+srcpkgs/xcyos-kernel-tuning/files/60-xcyos-kernel.conf
+srcpkgs/xcyos-kernel-tuning/files/README.md
+srcpkgs/xcyos-kernel-tuning/template
 srcpkgs/xcyos-kernel-v3-dbg
 srcpkgs/xcyos-kernel-v3-headers
 srcpkgs/xcyos-kernel-v3/template

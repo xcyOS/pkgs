@@ -1,0 +1,14 @@
+# /usr/lib/udev/rules.d/60-xcyos-kernel-iosched.rules -- I/O scheduler by
+# kind of disk, for the xcyOS kernel (which has ADIOS built in).
+#
+# Whole disks only (DEVTYPE): a partition has no queue of its own, and
+# without the match udev logs an error for every partition at every boot.
+# On a kernel without ADIOS the write fails and the kernel's default stays.
+#
+# NVMe and SATA or USB flash: ADIOS, which keeps the latency of small reads
+# low while large writes run.
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="adios"
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="adios"
+# Rotating disks: BFQ, which orders requests so that one large copy does
+# not starve everything else behind the heads.
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
