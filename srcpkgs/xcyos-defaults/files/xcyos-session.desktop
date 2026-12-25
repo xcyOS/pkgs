@@ -1,5 +1,0 @@
-[Desktop Entry]
-Name=xcyOS (auto)
-Comment=The desktop /etc/xcyos/session.conf names (xcy session set), via the native session wrapper
-Exec=xcyos-session
-Type=Application

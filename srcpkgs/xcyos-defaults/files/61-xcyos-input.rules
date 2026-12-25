@@ -1,3 +1,0 @@
-# xcyOS: virtual input devices for the session (gamepad mappers, remote
-# desktops, dictation typing); backlight control is 90-xcyos-backlight.rules
-KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"
