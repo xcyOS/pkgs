@@ -4,10 +4,10 @@
 
 The signed packages of [xcyOS](https://github.com/xcyOS), served as GitHub
 [releases](https://github.com/xcyOS/pkgs/releases). An xcyOS install follows
-`stable` by itself. The first release is
+`stable` by itself. The current release is
 [v0.1.0](https://github.com/xcyOS/pkgs/releases/tag/v0.1.0). There is also
 [a small install image](https://github.com/xcyOS/pkgs/releases/tag/image-2026-12-26),
-239 MB, which downloads the system while it installs. It is a first test: it has
+239 MB, which downloads the system while it installs. It is a test image: it has
 run in virtual machines only.
 
 ## Channels
@@ -49,9 +49,6 @@ anyone who asks, for no more than the cost of providing it:
 | [infra](https://github.com/xcyOS/infra) | how the image is made |
 | [web](https://github.com/xcyOS/web) | the source of [os.xcy.cx](https://os.xcy.cx) |
 | [apps](https://github.com/xcyOS/apps) | side apps: the Claude Desktop installer and appbench |
-
-The package templates in this repository's history belonged to an earlier version
-of the system.
 
 ## Licence
 
