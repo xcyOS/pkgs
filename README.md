@@ -29,6 +29,14 @@ An xcyOS install has the key from the start, so there is nothing to add by hand.
 The public key itself is in
 [xcyOS/infra](https://github.com/xcyOS/infra/blob/main/system/srcpkgs/oxcy-keyring/files/oxcy.plist).
 
+## Source code
+
+Every GPL package we build is published with its complete source beside it, in
+the same release: `<package>-<version>_<revision>-source.tar`. For at least three
+years after we distribute a package or an image we also give that source to
+anyone who asks, for no more than the cost of providing it:
+[open an issue](https://github.com/xcyOS/pkgs/issues). Bugs in xcyOS go there too.
+
 ## Where the rest is
 
 | Repository | What it is |
@@ -36,6 +44,14 @@ The public key itself is in
 | [kernel](https://github.com/xcyOS/kernel) | the kernel recipe and experiments |
 | [infra](https://github.com/xcyOS/infra) | how the image is made |
 | [web](https://github.com/xcyOS/web) | the source of [os.xcy.cx](https://os.xcy.cx) |
+| [apps](https://github.com/xcyOS/apps) | side apps: the Claude Desktop installer and appbench |
 
 The package templates in this repository's history belonged to an earlier version
 of the system.
+
+## Licence
+
+Each package keeps its own licence; `xbps-query -p license PACKAGE` names it.
+This page and the drawings in `assets/` are GPL-3.0-or-later, see
+[LICENSE](LICENSE); the letters in the drawings are outlines of the fonts Geist,
+Geist Mono and Doto (OFL-1.1). Copyright (c) 2026 xCy and the xcyOS contributors.
