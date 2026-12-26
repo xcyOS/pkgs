@@ -2,9 +2,11 @@
 
 # xcyOS packages
 
-The signed packages of [xcyOS](https://github.com/xcyOS) will be served from
-here, as GitHub releases. **Nothing is published yet.** The pictures show how it
-will work.
+The signed packages of [xcyOS](https://github.com/xcyOS), served as GitHub
+[releases](https://github.com/xcyOS/pkgs/releases). An xcyOS install follows
+`stable` by itself. The first release is
+[v0.1.0](https://github.com/xcyOS/pkgs/releases/tag/v0.1.0). There is no image to
+download yet.
 
 ## Channels
 
